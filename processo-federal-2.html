@@ -103,8 +103,13 @@ img { max-width: 100%; }
 @media (min-width: 76rem) { #b-secoes { display: none; } }
 @media (max-width: 30rem) {
   .onde { display: none; }
-  .barra-dentro { flex-wrap: wrap; justify-content: space-between; gap: .2rem; }
-  .barra-dentro > .b, .ajustes > summary { padding-inline: .45rem; }
+  .barra-dentro {
+    flex-wrap: wrap; justify-content: space-between; gap: .1rem;
+    padding-left: max(.5rem, env(safe-area-inset-left, 0px)); padding-right: max(.5rem, env(safe-area-inset-right, 0px));
+  }
+  .volta { padding-right: 0; }
+  .barra-dentro > .b, .ajustes > summary { padding-inline: .25rem; }
+  .ajustes { margin-left: auto; }
 }
 
 /* o palco */
@@ -1003,8 +1008,11 @@ blockquote.trecho { margin: 0; font-family: var(--texto); font-size: 1rem; line-
     if (id !== atualId) {
       if (atualId && itensRota[atualId]) itensRota[atualId].classList.remove("aqui");
       atualId = id;
-      if (atual && atual.classList.contains("secao") && (pronto || !iniciouTempo || window.scrollY || window.location.hash))
-        mudarBloco(atual.getAttribute("data-bloco"));
+      if (atual && !document.body.classList.contains("material-fechado") &&
+          (pronto || !iniciouTempo || window.scrollY || window.location.hash)) {
+        var parada = st.p[atual.getAttribute("data-p")];
+        if (!parada || !parada.conferido) mudarBloco(atual.getAttribute("data-bloco"));
+      }
       if (id && itensRota[id]) itensRota[id].classList.add("aqui");
       if (pronto && id) { posicao({pos: id, quando: hoje()}); if (visitar[id]) visitar[id](true); }
     }
