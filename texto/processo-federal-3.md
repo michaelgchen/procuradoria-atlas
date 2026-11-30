@@ -100,6 +100,8 @@ De agosto, quando o processo chegou à respectiva Corte de Contas. A tese cuida 
 
 No texto municipal, procure o limite contado da produção do ato, a decadência do direito de anular atos favoráveis e a oportunidade de o destinatário se manifestar.
 
+**Leitura do autor · inferência**
+
 **Em Curitiba — limite de tempo para anular**
 
 Na municipal, o “salvo se” do art. 52 inclui o inciso I: ultrapassado o prazo de 5 anos, contados da produção do ato (art. 52, I — Lei nº 16.466/2024 (Curitiba)). A regra não distingue ato favorável e não ressalva a má-fé. Na federal, o limite de tempo é o da decadência do art. 54 (cinco anos, contados da data em que os atos foram praticados (salvo comprovada má-fé) (art. 54, caput)), e só para os atos de que decorram efeitos favoráveis aos destinatários. A municipal tem também essa decadência, no art. 53.
@@ -112,6 +114,8 @@ Municipal: a decadência fica afastada em caso de comprovada má-fé ou ato com 
 
 **Armadilha.** Dizer que, na municipal, só a má-fé afasta a decadência.
 
+**Leitura do autor · inferência**
+
 **Em Curitiba — ouvir antes o destinatário**
 
 Municipal: ao decidir anular, revogar ou convalidar, a Administração deve assegurar ao destinatário do ato a oportunidade de se manifestar previamente (art. 52, parágrafo único — Lei nº 16.466/2024 (Curitiba)) (art. 52, parágrafo único). Federal: não há regra própria que garanta a manifestação prévia em toda decisão de anular, revogar ou convalidar. A manifestação prévia que ela liga a anular e revogar é a do recurso: pelo art. 64, caput, o órgão que decide o recurso pode, quanto à decisão recorrida, confirmá-la, modificá-la, anulá-la ou revogá-la, total ou parcialmente (se a matéria for de sua competência) (art. 64, caput); se daí puder decorrer gravame à situação do recorrente, é preciso cientificar o recorrente, para que formule suas alegações antes da decisão (art. 64, parágrafo único). Essa regra vale, portanto, para a anulação e a revogação da decisão recorrida, só quando delas puder decorrer gravame ao recorrente, e não para a convalidação, que o art. 64 não prevê. Fora daí, resta o direito geral do administrado de formular alegações e apresentar documentos (art. 3º, III): antes da decisão; o órgão competente deve considerá-los (art. 3º, III). O art. 38, caput, dá o mesmo ao interessado na fase instrutória, e o destinatário do ato, cujos direitos a decisão pode afetar, é interessado mesmo sem ter iniciado o processo (art. 9º, II).
@@ -122,15 +126,19 @@ Municipal: ao decidir anular, revogar ou convalidar, a Administração deve asse
 
 E se mudou a interpretação da norma? Na lei federal a aplicação retroativa de nova interpretação é vedada (art. 2º, parágrafo único, XIII). Veja como a lei municipal trata a situação já constituída e a passagem para uma orientação nova.
 
+**Leitura do autor · inferência**
+
 **Em Curitiba — mudança de orientação**
 
 Na municipal, a revisão da validade de atos já completados leva em conta as orientações gerais da época; mudança posterior de orientação geral não invalida situações plenamente constituídas (art. 59, caput — Lei nº 16.466/2024 (Curitiba)). Na federal, pelo critério do art. 2º, parágrafo único, XIII, a aplicação retroativa de nova interpretação é vedada (art. 2º, parágrafo único, XIII). As duas protegem o passado da nova leitura da norma, com fórmulas diferentes: a municipal fala de orientações gerais e de situações plenamente constituídas; a federal, de nova interpretação.
 
 **Armadilha.** Citar na municipal a fórmula federal da vedação da aplicação retroativa de nova interpretação, que ela não usa.
 
+**Leitura do autor · inferência**
+
 **Em Curitiba — interpretação nova**
 
-Na municipal, diante de interpretação ou orientação nova sobre norma de conteúdo indeterminado que imponha novo dever ou condicionamento: a decisão deve prever regime de transição, quando indispensável (art. 68 — Lei nº 16.466/2024 (Curitiba)). Na federal, a aplicação retroativa de nova interpretação é vedada (art. 2º, parágrafo único, XIII). Os dois dispositivos cuidam de momentos diferentes: o art. 68 da municipal, da passagem para o novo dever (o regime de transição); o art. 2º, parágrafo único, XIII, da federal, do que veio antes da nova interpretação. A municipal também protege o que veio antes, em outro artigo: o art. 59 (par da mudança de orientação).
+Em Curitiba, se a decisão adotar interpretação ou orientação nova sobre norma de conteúdo indeterminado e impuser novo dever ou novo condicionamento de direito, deve prever regime de transição quando ele for indispensável ao cumprimento proporcional, equânime e eficiente da nova exigência, sem prejuízo aos interesses gerais (art. 68 — Lei nº 16.466/2024 (Curitiba)). Na lei federal, a aplicação retroativa de nova interpretação é vedada (art. 2º, parágrafo único, XIII). O regime municipal de transição trata da passagem para a nova exigência. O par anterior trata das situações já constituídas.
 
 **Teste rápido**
 
@@ -422,6 +430,8 @@ Municipal: cabe um único (art. 46, caput — Lei nº 16.466/2024 (Curitiba)) re
 
 **Armadilha.** Admitir, na municipal, um segundo recurso, contando as instâncias da federal.
 
+**Leitura do autor · inferência**
+
 **Em Curitiba — caminho do recurso**
 
 Federal: dirigido a quem decidiu, que pode reconsiderar; se não reconsiderar no prazo, encaminha o recurso à autoridade superior (art. 56, § 1º). Municipal: o recurso é dirigido à autoridade imediatamente superior (art. 46, caput — Lei nº 16.466/2024 (Curitiba)), e a lei não prevê, dentro do recurso, o juízo de reconsideração de quem decidiu. Nela, a autoridade recorrida só aparece para dar efeito suspensivo ao recurso (art. 46, § 1º), poder que a federal também lhe dá; o pedido de reconsideração do art. 50 é outra via, contra a decisão originária da autoridade máxima.
@@ -431,6 +441,8 @@ Federal: dirigido a quem decidiu, que pode reconsiderar; se não reconsiderar no
 **Em Curitiba**
 
 O prazo para julgar o pedido municipal de reconsideração pertence a uma via própria. Compare-o com o prazo federal para a autoridade reconsiderar dentro do recurso.
+
+**Leitura do autor · inferência**
 
 **Em Curitiba — duas reconsiderações**
 
