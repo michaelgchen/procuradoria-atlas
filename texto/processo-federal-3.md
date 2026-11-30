@@ -458,30 +458,66 @@ Na municipal, o pedido de reconsideração deve ser julgado em até 15 dias úte
 
 ### Os prazos da série
 
-Escolha um ato na primeira coluna. Antes de consultar o prazo, tente recuperar também o que faz a contagem começar e as ressalvas daquele dispositivo.
+Escolha um assunto e tente lembrar o prazo de cada ato. Depois confira quando começa a contagem e se o artigo traz alguma ressalva.
 
 **Prazos**
 
-| O quê | Prazo | Artigo |
-| --- | --- | --- |
-| Prazo geral para os atos do órgão ou autoridade responsável pelo processo e dos administrados que dele participem, inexistindo disposição específica | cinco dias (salvo motivo de força maior) | (art. 24, caput) |
-| Prazo geral do art. 24: como pode ser dilatado | até o dobro, mediante comprovada justificação | (art. 24, parágrafo único) |
-| Intimação: antecedência mínima em relação à data de comparecimento | três dias úteis | (art. 26, § 2º) |
-| Consulta pública: prazo para oferecimento de alegações escritas | o que se fixar ao divulgar a abertura | (art. 31, § 1º) |
-| Intimação de prova ou diligência ordenada: antecedência mínima | três dias úteis | (art. 41) |
-| Parecer de órgão consultivo de oitiva obrigatória: prazo máximo para emissão | quinze dias (salvo norma especial ou comprovada necessidade de maior prazo) | (art. 42, caput) |
-| Manifestação do interessado, encerrada a instrução: prazo máximo | dez dias (salvo outro prazo legalmente fixado) | (art. 44) |
-| Prazo da Administração para decidir, concluída a instrução | até trinta dias (salvo prorrogação por igual período, expressamente motivada) | (art. 49) |
-| Prazo para decidir depois da instrução: prorrogação | por igual período, expressamente motivada | (art. 49) |
-| Fundamentação da decisão de autoridade ou agente na decisão coordenada: até quando pode ser complementada | até a assinatura da ata | (art. 49-G, § 1º) |
-| Direito da Administração de anular atos de que decorram efeitos favoráveis para os destinatários: prazo | cinco anos, contados da data em que os atos foram praticados (salvo comprovada má-fé) | (art. 54, caput) |
-| Decadência do direito de anular, no caso de efeitos patrimoniais contínuos: termo inicial | a percepção do primeiro pagamento | (art. 54, § 1º) |
-| Reconsideração pela autoridade que proferiu a decisão recorrida: prazo | cinco dias | (art. 56, § 1º) |
-| Interposição de recurso administrativo: prazo | dez dias, contados a partir da ciência ou divulgação oficial da decisão recorrida (salvo disposição legal específica) | (art. 59, caput) |
-| Decisão do recurso administrativo: prazo máximo | trinta dias, a partir do recebimento dos autos pelo órgão competente (quando a lei não fixar prazo diferente) | (art. 59, § 1º) |
-| Prazo para decidir o recurso administrativo: como pode ser prorrogado | por igual período, ante justificativa explícita | (art. 59, § 2º) |
-| Alegações dos demais interessados, depois de interposto o recurso: prazo | cinco dias úteis | (art. 62) |
-| Revisão do processo de que resultem sanções: até quando | a qualquer tempo | (art. 65, caput) |
+#### Forma, tempo e lugar dos atos
+
+- Prazo geral para os atos do órgão ou autoridade responsável pelo processo e dos administrados que dele participem, inexistindo disposição específica
+  - cinco dias (salvo motivo de força maior) (art. 24, caput)
+- Prazo geral do art. 24: como pode ser dilatado
+  - até o dobro, mediante comprovada justificação (art. 24, parágrafo único)
+
+#### Comunicação dos atos
+
+- Intimação: antecedência mínima em relação à data de comparecimento
+  - três dias úteis (art. 26, § 2º)
+
+#### Instrução
+
+- Consulta pública: prazo para oferecimento de alegações escritas
+  - o que se fixar ao divulgar a abertura (art. 31, § 1º)
+- Intimação de prova ou diligência ordenada: antecedência mínima
+  - três dias úteis (art. 41)
+- Parecer de órgão consultivo de oitiva obrigatória: prazo máximo para emissão
+  - quinze dias (salvo norma especial ou comprovada necessidade de maior prazo) (art. 42, caput)
+- Manifestação do interessado, encerrada a instrução: prazo máximo
+  - dez dias (salvo outro prazo legalmente fixado) (art. 44)
+
+#### Dever de decidir
+
+- Prazo da Administração para decidir, concluída a instrução
+  - até trinta dias (salvo prorrogação por igual período, expressamente motivada) (art. 49)
+- Prazo para decidir depois da instrução: prorrogação
+  - por igual período, expressamente motivada (art. 49)
+
+#### Decisão coordenada
+
+- Fundamentação da decisão de autoridade ou agente na decisão coordenada: até quando pode ser complementada
+  - até a assinatura da ata (art. 49-G, § 1º)
+
+#### Anulação, revogação e convalidação
+
+- Direito da Administração de anular atos de que decorram efeitos favoráveis para os destinatários: prazo
+  - cinco anos, contados da data em que os atos foram praticados (salvo comprovada má-fé) (art. 54, caput)
+- Decadência do direito de anular, no caso de efeitos patrimoniais contínuos: termo inicial
+  - a percepção do primeiro pagamento (art. 54, § 1º)
+
+#### Recurso administrativo e revisão
+
+- Reconsideração pela autoridade que proferiu a decisão recorrida: prazo
+  - cinco dias (art. 56, § 1º)
+- Interposição de recurso administrativo: prazo
+  - dez dias, contados a partir da ciência ou divulgação oficial da decisão recorrida (salvo disposição legal específica) (art. 59, caput)
+- Decisão do recurso administrativo: prazo máximo
+  - trinta dias, a partir do recebimento dos autos pelo órgão competente (quando a lei não fixar prazo diferente) (art. 59, § 1º)
+- Prazo para decidir o recurso administrativo: como pode ser prorrogado
+  - por igual período, ante justificativa explícita (art. 59, § 2º)
+- Alegações dos demais interessados, depois de interposto o recurso: prazo
+  - cinco dias úteis (art. 62)
+- Revisão do processo de que resultem sanções: até quando
+  - a qualquer tempo (art. 65, caput)
 
 **Teste rápido**
 
