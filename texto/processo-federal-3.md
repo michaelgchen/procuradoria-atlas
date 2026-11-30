@@ -328,10 +328,10 @@ A revisão não pode agravar a sanção (art. 65, parágrafo único). A frase ap
 - Reclamação acolhida pelo STF por violação de súmula vinculante: a quem se dá ciência
   - **Resposta:** à autoridade prolatora e ao órgão competente para o julgamento do recurso (art. 64-B)
 
-- O STF acolheu reclamação fundada em violação de enunciado de súmula vinculante. Em casos semelhantes, que dever têm a autoridade prolatora e o órgão julgador do recurso?
+- Reclamação acolhida pelo STF por violação de enunciado de súmula vinculante — dever da autoridade prolatora e do órgão julgador do recurso em casos semelhantes
   - **Resposta:** adequar as futuras decisões administrativas em casos semelhantes (art. 64-B)
 
-- O STF acolheu reclamação fundada em violação de enunciado de súmula vinculante. Qual é a consequência de deixar de adequar as futuras decisões administrativas em casos semelhantes?
+- Reclamação acolhida pelo STF por violação de enunciado de súmula vinculante — consequência de deixar de adequar as futuras decisões administrativas em casos semelhantes
   - **Resposta:** responsabilização pessoal nas esferas cível, administrativa e penal (art. 64-B)
 
 - Revisão: processos que podem ser revistos
