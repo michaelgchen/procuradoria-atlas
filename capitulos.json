@@ -6,7 +6,7 @@
   "parte": "1 de 3",
   "titulo": "Quem entra no processo, quem decide e como ele começa",
   "abertura": "Seis perguntas abrem qualquer processo administrativo: que lei o rege, que critérios o prendem, quem é parte, quem decide, quem está proibido de decidir e como ele se instaura. Ao fim do capítulo você responde às seis diante de um caso, com o artigo na mão.",
-  "minutos": 91,
+  "minutos": 96,
   "blocos": 3,
   "regras": 76,
   "estado": "rascunho",
@@ -47,9 +47,9 @@
   "avisos_da_camada": 6,
   "perguntas": 13,
   "minutos_por_bloco": [
-   31,
-   34,
-   26
+   33,
+   36,
+   27
   ]
  },
  {
@@ -59,7 +59,7 @@
   "parte": "2 de 3",
   "titulo": "Do primeiro ato à decisão: forma, intimação, prova e o dever de decidir",
   "abertura": "O processo foi aberto; agora ele precisa andar. Os atos têm forma e hora, o interessado tem de ser chamado do jeito certo, a prova tem dono, e a decisão tem prazo e tem de dizer por quê. Ao fim do capítulo você monta a linha do tempo de um processo, do primeiro ato à decisão, com cada prazo no lugar.",
-  "minutos": 91,
+  "minutos": 96,
   "blocos": 3,
   "regras": 100,
   "estado": "rascunho",
@@ -95,9 +95,9 @@
   "avisos_da_camada": 3,
   "perguntas": 10,
   "minutos_por_bloco": [
-   26,
-   30,
-   35
+   27,
+   32,
+   37
   ]
  },
  {
@@ -107,7 +107,7 @@
   "parte": "3 de 3",
   "titulo": "A gratificação pode ser cortada? Anulação, recurso e prazos",
   "abertura": "O primeiro contracheque de Helena ajuda a decidir se o ministério ainda pode desfazer a concessão. Se ele decidir pelo corte, quem poderá reexaminar a decisão? Vamos seguir o recurso, contar o prazo e ver o que muda quando há uma sanção ou um pedido de prioridade.",
-  "minutos": 85,
+  "minutos": 90,
   "blocos": 4,
   "regras": 75,
   "estado": "rascunho",
@@ -138,10 +138,10 @@
   "avisos_da_camada": 5,
   "perguntas": 9,
   "minutos_por_bloco": [
-   25,
-   25,
-   20,
-   15
+   26,
+   27,
+   21,
+   16
   ]
  }
 ]
