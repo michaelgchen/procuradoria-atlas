@@ -1,0 +1,147 @@
+[
+ {
+  "id": "processo-federal-1",
+  "arquivo": "processo-federal-1.html",
+  "serie": "O processo administrativo federal",
+  "parte": "1 de 3",
+  "titulo": "Quem entra no processo, quem decide e como ele começa",
+  "abertura": "Seis perguntas abrem qualquer processo administrativo: que lei o rege, que critérios o prendem, quem é parte, quem decide, quem está proibido de decidir e como ele se instaura. Ao fim do capítulo você responde às seis diante de um caso, com o artigo na mão.",
+  "minutos": 91,
+  "blocos": 3,
+  "regras": 76,
+  "estado": "rascunho",
+  "secoes": [
+   {
+    "n": 1,
+    "titulo": "Para que serve a lei e a quem ela alcança",
+    "id": "s1"
+   },
+   {
+    "n": 2,
+    "titulo": "Princípios que viram critérios",
+    "id": "s2"
+   },
+   {
+    "n": 3,
+    "titulo": "Quem está no processo",
+    "id": "s3"
+   },
+   {
+    "n": 4,
+    "titulo": "Quem decide: competência, delegação e avocação",
+    "id": "s4"
+   },
+   {
+    "n": 5,
+    "titulo": "Quem não pode decidir: impedimento e suspeição",
+    "id": "s5"
+   },
+   {
+    "n": 6,
+    "titulo": "Como o processo começa",
+    "id": "s6"
+   }
+  ],
+  "norma": "Lei nº 9.784/1999",
+  "consulta": "2026-11-25",
+  "avisos_da_camada": 6,
+  "perguntas": 13,
+  "minutos_por_bloco": [
+   31,
+   34,
+   26
+  ]
+ },
+ {
+  "id": "processo-federal-2",
+  "arquivo": "processo-federal-2.html",
+  "serie": "O processo administrativo federal",
+  "parte": "2 de 3",
+  "titulo": "Do primeiro ato à decisão: forma, intimação, prova e o dever de decidir",
+  "abertura": "O processo foi aberto; agora ele precisa andar. Os atos têm forma e hora, o interessado tem de ser chamado do jeito certo, a prova tem dono, e a decisão tem prazo e tem de dizer por quê. Ao fim do capítulo você monta a linha do tempo de um processo, do primeiro ato à decisão, com cada prazo no lugar.",
+  "minutos": 91,
+  "blocos": 3,
+  "regras": 100,
+  "estado": "rascunho",
+  "secoes": [
+   {
+    "n": 7,
+    "titulo": "Forma, tempo e lugar dos atos",
+    "id": "s7"
+   },
+   {
+    "n": 8,
+    "titulo": "A intimação",
+    "id": "s8"
+   },
+   {
+    "n": 9,
+    "titulo": "A instrução",
+    "id": "s9"
+   },
+   {
+    "n": 10,
+    "titulo": "Decidir: o dever, o prazo e os motivos",
+    "id": "s10"
+   },
+   {
+    "n": 11,
+    "titulo": "Desistir e extinguir",
+    "id": "s11"
+   }
+  ],
+  "norma": "Lei nº 9.784/1999",
+  "consulta": "2026-11-25",
+  "avisos_da_camada": 3,
+  "perguntas": 10,
+  "minutos_por_bloco": [
+   26,
+   30,
+   35
+  ]
+ },
+ {
+  "id": "processo-federal-3",
+  "arquivo": "processo-federal-3.html",
+  "serie": "O processo administrativo federal",
+  "parte": "3 de 3",
+  "titulo": "A gratificação pode ser cortada? Anulação, recurso e prazos",
+  "abertura": "O primeiro contracheque de Helena ajuda a decidir se o ministério ainda pode desfazer a concessão. Se ele decidir pelo corte, quem poderá reexaminar a decisão? Vamos seguir o recurso, contar o prazo e ver o que muda quando há uma sanção ou um pedido de prioridade.",
+  "minutos": 85,
+  "blocos": 4,
+  "regras": 75,
+  "estado": "rascunho",
+  "secoes": [
+   {
+    "n": 12,
+    "titulo": "Anular, revogar ou convalidar",
+    "id": "s12"
+   },
+   {
+    "n": 13,
+    "titulo": "Recorrer de uma decisão e rever uma sanção",
+    "id": "s13"
+   },
+   {
+    "n": 14,
+    "titulo": "Contar os prazos",
+    "id": "s14"
+   },
+   {
+    "n": 15,
+    "titulo": "Sanções e prioridade de tramitação",
+    "id": "s15"
+   }
+  ],
+  "norma": "Lei nº 9.784/1999",
+  "consulta": "2026-11-25",
+  "avisos_da_camada": 5,
+  "perguntas": 9,
+  "minutos_por_bloco": [
+   25,
+   25,
+   20,
+   15
+  ]
+ }
+]

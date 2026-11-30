@@ -1,0 +1,2298 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlas da Procuradoria</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&amp;family=Literata:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<script>
+  const chaveTema = "estudos-procuradorias:tema";
+  let tema = "auto";
+  try {
+    const guardado = window.localStorage.getItem(chaveTema);
+    if (guardado === "claro" || guardado === "escuro") tema = guardado;
+  } catch {}
+
+  function aplicarTema() {
+    const raiz = document.documentElement;
+    if (tema === "auto") raiz.removeAttribute("data-theme");
+    else raiz.setAttribute("data-theme", tema === "claro" ? "light" : "dark");
+  }
+  aplicarTema();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --papel: #f6f3ec;
+  --superficie: #fdfbf6;
+  --tinta: #22201b;
+  --apagado: #625d54;
+  --fio: #ddd6c8;
+  --fio-forte: #b3ab9b;
+  --foco: #22201b;
+  --aura: #c9973a;
+  --federal: #1f5696;
+  --sans: "Bricolage Grotesque", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  --texto: "Literata", "Charter", "Iowan Old Style", "Noto Serif", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --papel: #191816;
+    --superficie: #23211e;
+    --tinta: #ebe5d9;
+    --apagado: #a69f93;
+    --fio: #3a3631;
+    --fio-forte: #5c574e;
+    --foco: #f5f0e6;
+    --aura: #d9b46a;
+    --federal: #88b7ef;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --papel: #191816;
+  --superficie: #23211e;
+  --tinta: #ebe5d9;
+  --apagado: #a69f93;
+  --fio: #3a3631;
+  --fio-forte: #5c574e;
+  --foco: #f5f0e6;
+  --aura: #d9b46a;
+  --federal: #88b7ef;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  color: var(--tinta);
+  background: var(--papel);
+  background: radial-gradient(64rem 24rem at 92% -12%, color-mix(in oklab, var(--aura) 13%, transparent), transparent 72%), var(--papel);
+  background-repeat: no-repeat;
+  font-family: var(--sans);
+  line-height: 1.5;
+}
+main {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 8vw, 5rem) max(1rem, env(safe-area-inset-right)) max(3rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  overflow-wrap: anywhere;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  margin-bottom: 2.5rem;
+}
+h1, h2, h3, p { margin: 0; }
+h1 {
+  font-size: clamp(2.25rem, 7.5vw, 4rem);
+  letter-spacing: -.045em;
+  line-height: 1;
+  text-wrap: balance;
+}
+h2 {
+  font: 600 clamp(1.25rem, 4vw, 1.65rem)/1.35 var(--texto);
+  margin-bottom: 1rem;
+}
+h3 { font-size: clamp(1.125rem, 3.5vw, 1.45rem); line-height: 1.2; }
+a { color: var(--federal); text-underline-offset: .16em; }
+button, select, textarea { font: inherit; color: inherit; max-width: 100%; }
+button, select {
+  background: var(--superficie);
+  border: 1px solid var(--fio-forte);
+  border-radius: 999px;
+  min-height: 2.75rem;
+  padding: .3rem .75rem;
+}
+button, select, summary { cursor: pointer; }
+button:hover, select:hover { border-color: var(--tinta); }
+:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 3px;
+}
+.tema { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; color: var(--apagado); }
+.tema select { color: var(--tinta); }
+
+ol { margin: 0; padding-inline-start: 1.6rem; }
+ol > li {
+  margin-bottom: .75rem;
+  padding: 1rem clamp(.75rem, 4vw, 1.4rem);
+  background: var(--superficie);
+  border: 1px solid var(--fio);
+  border-radius: .75rem;
+}
+ol > li::marker { color: var(--apagado); font-weight: 600; }
+.meta, [role="status"] { color: var(--apagado); font-size: .9rem; margin-top: .35rem; }
+[role="status"]:empty { margin: 0; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .9rem; margin-top: .55rem; }
+.acoes a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 9rem;
+  margin-top: .75rem;
+  padding: .75rem;
+  border: 1px solid var(--fio-forte);
+  border-radius: .4rem;
+  background: var(--papel);
+  resize: vertical;
+}
+details {
+  margin-top: 1.5rem;
+  padding: .25rem .9rem;
+  border: 1px solid var(--fio);
+  border-radius: .75rem;
+}
+summary { min-height: 2.75rem; padding-block: .6rem; font-weight: 600; }
+dl { margin: 0 0 .9rem; }
+dt { margin-top: .55rem; font-weight: 600; }
+dd { margin-inline-start: 0; color: var(--apagado); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Atlas da Procuradoria</h1>
+    <label class="tema" hidden>Tema
+      <select>
+        <option value="auto">Auto</option>
+        <option value="claro">Claro</option>
+        <option value="escuro">Escuro</option>
+      </select>
+    </label>
+  </header>
+<section><h2>O processo administrativo federal</h2>
+<ol>
+<li><h3 id="titulo-processo-federal-1"><a href="processo-federal-1.html">Quem entra no processo, quem decide e como ele começa</a></h3><p class="meta">Cerca de 91 min · Rascunho</p><div class="acoes"><a href="texto/processo-federal-1.md" aria-describedby="titulo-processo-federal-1">Versão em texto</a><button type="button" data-copiar aria-describedby="titulo-processo-federal-1">Copiar para o ChatGPT</button></div><textarea hidden readonly aria-label="Pedido e texto do capítulo para copiar">Trabalhe só com o capítulo colado abaixo. Não invente regras nem complete o texto com outras fontes.
+
+Ofereça três práticas e espere que eu escolha uma delas.
+1. Dê um ponto de partida e peça que eu explique a ideia.
+2. Apresente uma resposta com um único erro anunciado e peça que eu o encontre.
+3. Mude um fato de um caso e pergunte o que muda na conclusão.
+
+Faça uma pergunta curta e exigente por vez. Espere minha resposta antes de seguir. Corrija só o que foi perguntado. Cite o artigo que consta do capítulo ou, se a pergunta tratar de um enunciado, a referência que o acompanha. Se o capítulo não resolver a questão, diga isso.
+
+# Quem entra no processo, quem decide e como ele começa
+
+Rascunho · Lei nº 9.784/1999
+
+O verificador do Codex leu o capítulo inteiro. Em 30/11/2026, outro leitor do Codex conferiu as correções. O alcance da revisão está nos limites do capítulo.
+
+Seis perguntas abrem qualquer processo administrativo: que lei o rege, que critérios o prendem, quem é parte, quem decide, quem está proibido de decidir e como ele se instaura. Ao fim do capítulo você responde às seis diante de um caso, com o artigo na mão.
+
+## Seção 1 — Para que serve a lei e a quem ela alcança
+
+**O caso**
+
+Helena é analista de um ministério. Há seis anos recebe, todo mês, uma gratificação. Hoje a área de pessoal concluiu que a parcela foi concedida por engano e quer cortá-la.
+
+O caso é inventado e vai nos acompanhar pelos três capítulos. Ele traz quatro perguntas:
+
+- Que lei rege a conversa entre Helena e o ministério?
+- Helena é parte nesse processo, se quem o abriu foi a Administração?
+- Quem pode decidir o corte, e quem está proibido de decidir?
+- A Administração ainda pode cortar? Tem de ouvi-la antes? A quem ela recorre?
+
+As três primeiras se resolvem neste capítulo. Da quarta, você já leva daqui o que o Supremo fixou sobre ouvir antes; o prazo para anular e o recurso ficam para os capítulos seguintes.
+
+A Lei nº 9.784, de 1999, cuida do processo administrativo da União. O objeto dela é o processo administrativo da Administração Federal direta e indireta (normas básicas) (art. 1º, caput). E ela mesma diz para que existe: a proteção dos direitos dos administrados e o melhor cumprimento dos fins da Administração (art. 1º, caput).
+
+**Explique com as suas palavras**
+
+Ponto de partida: na mesma frase, a lei põe lado a lado dois fins que parecem puxar para lados opostos. Explique por que uma lei de processo precisa dos dois.
+
+**Resposta**
+
+Os dois fins são a proteção dos direitos dos administrados e o melhor cumprimento dos fins da Administração (art. 1º, caput). Uma explicação possível:
+
+**Leitura do autor · inferência**
+
+O processo é o lugar em que a Administração forma a sua decisão. As regras dele servem a quem será atingido, que ganha o direito de saber, de falar e de recorrer. E servem à própria Administração, que decide melhor quando ouviu, instruiu e motivou. A lei não escolhe um lado: declara os dois fins juntos.
+
+A lei não fica só no Executivo. Ela também se aplica aos órgãos do Legislativo e do Judiciário da União, mas quando no desempenho de função administrativa (art. 1º, § 1º). Exemplo do autor: o tribunal que julga uma causa exerce jurisdição, e disso esta lei não cuida; o mesmo tribunal, quando decide o pedido de férias de um servidor seu, exerce função administrativa.
+
+Três palavras voltam o tempo todo, e a lei as define:
+
+- **Órgão:** a unidade de atuação integrante da estrutura da Administração direta e da estrutura da Administração indireta (art. 1º, § 2º, I).
+- **Entidade:** a unidade de atuação dotada de personalidade jurídica (art. 1º, § 2º, II).
+- **Autoridade:** o servidor ou agente público dotado de poder de decisão (art. 1º, § 2º, III).
+
+**Leitura do autor · inferência**
+
+Do par órgão e entidade sai uma distinção que vale guardar. Só a entidade é definida pela personalidade jurídica. O órgão é definido por integrar uma estrutura, e essa estrutura tanto pode ser a da Administração direta quanto a da indireta. Exemplo do autor: o departamento de uma autarquia é órgão; a autarquia é entidade.
+
+E quando o assunto já tem lei de processo própria? Esta lei não a desloca: os processos administrativos específicos continuam regidos pela lei deles, e a aplicação desta é apenas subsidiária (art. 69).
+
+**No caso de Helena**
+
+Se o corte da gratificação tiver rito em lei própria, vale esse rito, e a Lei nº 9.784 preenche o que ele não disser. Se não tiver, ela rege o processo inteiro.
+
+A lei entrou em vigor na data de sua publicação (art. 70). Pelo aviso do Planalto ao fim do texto, a publicação foi em 1º de fevereiro de 1999 (aviso do Planalto no fim do texto (fora do articulado)).
+
+**Mude um fato do caso**
+
+Mude um fato do caso: quem quer cortar a parcela não é um ministério, é um município que não tem lei de processo administrativo. A Lei nº 9.784 serve para alguma coisa ali?
+
+**Resposta**
+
+Pelo texto dela, não diretamente: o seu objeto é o processo administrativo da Administração Federal direta e indireta (normas básicas) (art. 1º, caput). Mas o STJ tem súmula sobre o ponto:
+
+**Jurisprudência — Súmula 633 do STJ**
+
+&gt; “A Lei n. 9.784/1999, especialmente no que diz respeito ao prazo decadencial para a revisão de atos administrativos no âmbito da Administração Pública federal, pode ser aplicada, de forma subsidiária, aos estados e municípios, se inexistente norma local e específica que regule a matéria.”
+
+Página oficial do STJ consultada em 30/11/2026.
+
+O enunciado traz duas condições, e as duas contam: a aplicação é subsidiária, e só cabe se não houver norma local e específica sobre a matéria.
+
+**Em Curitiba**
+
+Curitiba tem a sua própria lei de processo administrativo. Onde ela fala, é ela que se estuda para a prova. O que segue é o que ela faz diferente da federal neste ponto.
+
+**Em Curitiba — a que Administração a lei se aplica**
+
+A municipal se aplica à Administração Pública Direta, Autárquica e Fundacional do Município de Curitiba (art. 1º, caput — Lei nº 16.466/2024 (Curitiba)). A federal estabelece normas para o processo administrativo da Administração Federal direta e indireta (normas básicas) (art. 1º, caput). A municipal não fala em Administração indireta: ao lado da direta, nomeia só a autárquica e a fundacional.
+
+**Armadilha.** Estender a lei municipal a toda a Administração indireta, empresas estatais incluídas, porque a federal fala em direta e indireta.
+
+**Em Curitiba — outros Poderes, na função administrativa**
+
+Nas duas, a lei alcança órgãos de outro Poder quando no desempenho de função administrativa (art. 1º, § 1º — Lei nº 16.466/2024 (Curitiba)). A municipal nomeia só o Poder Legislativo do Município; a federal nomeia os Poderes Legislativo e Judiciário da União.
+
+**Armadilha.** Incluir o Judiciário na lei municipal, copiando a federal.
+
+**Em Curitiba — sociedades de economia mista**
+
+Na municipal, as sociedades de economia mista ficam fora do âmbito do art. 1º, caput, e só seguem a lei por ato de sua Diretoria Executiva (a Lei as autoriza a adotá-la) (art. 1º, § 2º — Lei nº 16.466/2024 (Curitiba)). A federal não trata delas à parte: o âmbito dela é o processo administrativo da Administração Federal direta e indireta (normas básicas) (art. 1º, caput).
+
+**Armadilha.** Aplicar a lei municipal a sociedade de economia mista que não a adotou.
+
+**Em Curitiba — processo especial: normas ou lei próprias**
+
+Na municipal, processos especiais são os disciplinados por normas próprias distintas das aplicáveis aos processos comuns (art. 18, caput — Lei nº 16.466/2024 (Curitiba)). Na federal, os processos administrativos específicos “continuarão a reger-se por lei própria” (art. 69). A municipal diz normas próprias; a federal, lei própria.
+
+**Armadilha.** Dizer que, na municipal, o processo especial é o regido por lei própria.
+
+**Leitura do autor · inferência**
+
+Lida junto com a Súmula 633 do STJ: como Curitiba tem norma local e específica, a condição do enunciado não se cumpre nas matérias que a lei municipal regula.
+
+**Teste rápido**
+
+- Âmbito de aplicação da Lei, no caput do art. 1º
+  - **Resposta:** o processo administrativo da Administração Federal direta e indireta (normas básicas) (art. 1º, caput)
+
+- Finalidades da Lei, em especial
+  - **Resposta:** a proteção dos direitos dos administrados e o melhor cumprimento dos fins da Administração (art. 1º, caput)
+
+- Aplicação da Lei aos órgãos dos Poderes Legislativo e Judiciário da União: quando
+  - **Resposta:** quando no desempenho de função administrativa (art. 1º, § 1º)
+
+- Órgão, para os fins da Lei
+  - **Resposta:** a unidade de atuação integrante da estrutura da Administração direta e da estrutura da Administração indireta (art. 1º, § 2º, I)
+
+- Entidade, para os fins da Lei
+  - **Resposta:** a unidade de atuação dotada de personalidade jurídica (art. 1º, § 2º, II)
+
+- Autoridade, para os fins da Lei
+  - **Resposta:** o servidor ou agente público dotado de poder de decisão (art. 1º, § 2º, III)
+
+- Processos administrativos específicos, regidos por lei própria: aplicação desta Lei
+  - **Resposta:** apenas subsidiária (art. 69)
+
+- Entrada em vigor da Lei
+  - **Resposta:** na data de sua publicação (art. 70)
+
+## Seção 2 — Princípios que viram critérios
+
+Um só artigo guarda duas listas. A primeira nomeia princípios: legalidade, finalidade, motivação, razoabilidade, proporcionalidade, moralidade, ampla defesa, contraditório, segurança jurídica, interesse público e eficiência (“dentre outros”) (art. 2º, caput). A segunda, no parágrafo único, fixa critérios: condutas que se podem exigir num processo concreto.
+
+As duas listas são abertas. A dos princípios diz “dentre outros”; a dos critérios, pelo seu caput, não exclui outros critérios (“entre outros”) (art. 2º, parágrafo único, caput).
+
+**Explique com as suas palavras**
+
+Ponto de partida: “motivação” está na lista dos princípios. Explique como você verificaria, lendo uma decisão, se ele foi cumprido. Que critério da segunda lista dá a medida?
+
+**Resposta**
+
+O critério que dá a medida manda indicar os pressupostos de fato e de direito que a determinarem (art. 2º, parágrafo único, VII). Uma decisão motivada mostra as duas coisas: os fatos que considerou e a regra que aplicou a eles.
+
+**Leitura do autor · inferência**
+
+É este o uso dos critérios: transformar um princípio, que orienta, numa pergunta que se responde com sim ou não diante de um ato.
+
+Os critérios vêm abaixo em três grupos. O agrupamento é do autor; a lei os dá em sequência.
+
+### Freios ao poder
+
+- O parâmetro é a atuação conforme a lei e o Direito (art. 2º, parágrafo único, I).
+- A renúncia total ou parcial de poderes ou competências é vedada, salvo autorização em lei (critério do atendimento a fins de interesse geral) (art. 2º, parágrafo único, II).
+- A promoção pessoal de agentes ou autoridades é vedada (critério da objetividade no atendimento do interesse público) (art. 2º, parágrafo único, III).
+- Obrigações, restrições e sanções têm teto: a medida a estritamente necessária ao atendimento do interesse público (adequação entre meios e fins) (art. 2º, parágrafo único, VI).
+- A aplicação retroativa de nova interpretação é vedada (art. 2º, parágrafo único, XIII).
+
+### Garantias de quem está no processo
+
+- Observam-se as formalidades as essenciais à garantia dos direitos dos administrados (art. 2º, parágrafo único, VIII).
+- Adotam-se formas simples, suficientes para propiciar adequado grau de certeza, segurança e respeito aos direitos dos administrados (art. 2º, parágrafo único, IX).
+- Nos processos de que possam resultar sanções e nas situações de litígio, garantem-se os direitos a comunicação, apresentação de alegações finais, produção de provas e interposição de recursos (art. 2º, parágrafo único, X).
+- A cobrança de despesas processuais é proibida, ressalvadas as previstas em lei (art. 2º, parágrafo único, XI).
+- Os atos têm divulgação oficial, com uma ressalva: as hipóteses de sigilo previstas na Constituição (art. 2º, parágrafo único, V).
+
+### Como o processo anda e se decide
+
+- Os padrões éticos são probidade, decoro e boa-fé (art. 2º, parágrafo único, IV).
+- A decisão indica os pressupostos de fato e de direito que a determinarem (art. 2º, parágrafo único, VII).
+- O impulso do processo é de ofício, sem prejuízo da atuação dos interessados (art. 2º, parágrafo único, XII).
+- O critério para interpretar a norma administrativa é a forma que melhor garanta o atendimento do fim público a que se dirige (art. 2º, parágrafo único, XIII).
+
+**Cuidado**
+
+- As duas listas são abertas: “dentre outros” nos princípios (art. 2º, caput), “entre outros” nos critérios (art. 2º, parágrafo único, caput).
+- As garantias de comunicação, alegações finais, provas e recursos estão escritas para os processos de que possam resultar sanções e para as situações de litígio (art. 2º, parágrafo único, X).
+- O texto veda a aplicação retroativa da interpretação nova (art. 2º, parágrafo único, XIII). Não veda a interpretação nova.
+
+**Resposta com erro intencional · ache o erro**
+
+“Pelos critérios da lei federal, é proibido cobrar despesas processuais do administrado, ressalvadas as que estiverem previstas em lei ou em decreto.”
+
+**Resposta**
+
+O erro está no fim: “ou em decreto”. Na lei federal, a cobrança é proibida, ressalvadas as previstas em lei (art. 2º, parágrafo único, XI). Só a lei abre a exceção.
+
+A versão correta: é proibida a cobrança de despesas processuais, ressalvadas as previstas em lei.
+
+**Em Curitiba**
+
+A frase errada do exercício acima é, quase palavra por palavra, a regra de Curitiba. É o tipo de troca que uma prova de lei local pode fazer.
+
+**Em Curitiba — despesas processuais**
+
+Municipal: é proibida a cobrança, ressalvadas as despesas previstas em lei ou decreto (art. 7º, VII — Lei nº 16.466/2024 (Curitiba)). Federal: proibida, ressalvadas as previstas em lei (art. 2º, parágrafo único, XI). Só a municipal admite a despesa prevista em decreto.
+
+**Armadilha.** Dizer que, na municipal, só a lei pode prever despesa processual.
+
+**Em Curitiba — princípios nomeados**
+
+Municipal: primazia no atendimento ao interesse público, boa governança pública, finalidade, economicidade, eficiência, legalidade, motivação, razoabilidade, proporcionalidade, moralidade, ampla defesa, contraditório, segurança jurídica, verdade material, impessoalidade e publicidade, entre outros (art. 7º, caput — Lei nº 16.466/2024 (Curitiba)). Federal: legalidade, finalidade, motivação, razoabilidade, proporcionalidade, moralidade, ampla defesa, contraditório, segurança jurídica, interesse público e eficiência (“dentre outros”) (art. 2º, caput). Só a municipal nomeia a boa governança pública, a economicidade, a verdade material, a impessoalidade e a publicidade; onde a federal diz interesse público, a municipal diz primazia no atendimento ao interesse público.
+
+**Armadilha.** Dar como não expressos na lei municipal a verdade material, a economicidade, a impessoalidade, a publicidade ou a boa governança pública, por não estarem no art. 2º da federal.
+
+**Em Curitiba — direitos garantidos no processo**
+
+Municipal: comunicação, produção de provas na forma da Lei e interposição de recursos (art. 7º, VI — Lei nº 16.466/2024 (Curitiba)), sem limitar a algum tipo de processo. Federal: comunicação, apresentação de alegações finais, produção de provas e interposição de recursos (art. 2º, parágrafo único, X), só nos processos de que possam resultar sanções e nas situações de litígio. A municipal não fala em alegações finais.
+
+**Armadilha.** Restringir a garantia municipal aos processos sancionatórios e de litígio, ou pôr nela as alegações finais.
+
+**Teste rápido**
+
+- Princípios que a Administração Pública obedecerá, nomeados no art. 2º
+  - **Resposta:** legalidade, finalidade, motivação, razoabilidade, proporcionalidade, moralidade, ampla defesa, contraditório, segurança jurídica, interesse público e eficiência (“dentre outros”) (art. 2º, caput)
+
+- Rol de critérios dos processos administrativos no art. 2º, parágrafo único: alcance
+  - **Resposta:** não exclui outros critérios (“entre outros”) (art. 2º, parágrafo único, caput)
+
+- Critério do processo quanto ao parâmetro de atuação
+  - **Resposta:** atuação conforme a lei e o Direito (art. 2º, parágrafo único, I)
+
+- Renúncia total ou parcial de poderes ou competências
+  - **Resposta:** vedada, salvo autorização em lei (critério do atendimento a fins de interesse geral) (art. 2º, parágrafo único, II)
+
+- Promoção pessoal de agentes ou autoridades
+  - **Resposta:** vedada (critério da objetividade no atendimento do interesse público) (art. 2º, parágrafo único, III)
+
+- Padrões éticos da atuação no processo
+  - **Resposta:** probidade, decoro e boa-fé (art. 2º, parágrafo único, IV)
+
+- Divulgação oficial dos atos administrativos: ressalva
+  - **Resposta:** as hipóteses de sigilo previstas na Constituição (art. 2º, parágrafo único, V)
+
+- Imposição de obrigações, restrições e sanções: medida máxima
+  - **Resposta:** a estritamente necessária ao atendimento do interesse público (adequação entre meios e fins) (art. 2º, parágrafo único, VI)
+
+- Formalidades que devem ser observadas no processo
+  - **Resposta:** as essenciais à garantia dos direitos dos administrados (art. 2º, parágrafo único, VIII)
+
+- Formas a adotar no processo
+  - **Resposta:** simples, suficientes para propiciar adequado grau de certeza, segurança e respeito aos direitos dos administrados (art. 2º, parágrafo único, IX)
+
+- Direitos garantidos nos processos de que possam resultar sanções e nas situações de litígio
+  - **Resposta:** comunicação, apresentação de alegações finais, produção de provas e interposição de recursos (art. 2º, parágrafo único, X)
+
+- Cobrança de despesas processuais
+  - **Resposta:** proibida, ressalvadas as previstas em lei (art. 2º, parágrafo único, XI)
+
+- Impulso do processo administrativo
+  - **Resposta:** de ofício, sem prejuízo da atuação dos interessados (art. 2º, parágrafo único, XII)
+
+- Interpretação da norma administrativa: critério
+  - **Resposta:** a forma que melhor garanta o atendimento do fim público a que se dirige (art. 2º, parágrafo único, XIII)
+
+- Nova interpretação de norma administrativa: aplicação retroativa
+  - **Resposta:** vedada (art. 2º, parágrafo único, XIII)
+
+**Ponto de parada — Fim do bloco 1 · seções 1 e 2**
+
+O que ficou sobre o alcance da lei e sobre os critérios?
+
+- O objeto da lei é o processo administrativo da Administração Federal direta e indireta (normas básicas) (art. 1º, caput); nos outros Poderes da União, ela vale quando no desempenho de função administrativa (art. 1º, § 1º).
+- Havendo lei própria para o processo, a aplicação desta é apenas subsidiária (art. 69).
+- Princípios e critérios são listas abertas (art. 2º, caput) (art. 2º, parágrafo único, caput).
+- A decisão indica os pressupostos de fato e de direito que a determinarem (art. 2º, parágrafo único, VII).
+- A cobrança de despesas processuais é proibida, ressalvadas as previstas em lei (art. 2º, parágrafo único, XI).
+- A aplicação retroativa de nova interpretação é vedada (art. 2º, parágrafo único, XIII).
+
+## Seção 3 — Quem está no processo
+
+Volte a Helena. Foi a Administração que abriu o processo; ela não pediu nada.
+
+**Responda antes de abrir**
+
+Helena é interessada nesse processo, com os direitos que isso traz? Responda sim ou não e diga de onde tira a resposta.
+
+**Resposta**
+
+Sim. A lei legitima como interessados não só quem inicia o processo, mas também aqueles que têm direitos ou interesses que possam ser afetados pela decisão a ser adotada (art. 9º, II), e diz isso justamente de quem não o iniciou. A decisão pode tirar de Helena uma parcela da remuneração: o interesse dela é o que o inciso descreve.
+
+São quatro as portas de entrada:
+
+- Quem inicia: pessoas físicas ou jurídicas que o iniciem como titulares de direitos ou interesses individuais ou no exercício do direito de representação (art. 9º, I).
+- Quem pode ser atingido, sem ter iniciado: aqueles que têm direitos ou interesses que possam ser afetados pela decisão a ser adotada (art. 9º, II).
+- Pelos direitos e interesses coletivos: as organizações e associações representativas (art. 9º, III).
+- Pelos direitos ou interesses difusos: as pessoas ou as associações legalmente constituídas (art. 9º, IV).
+
+A lei fixa a capacidade para o processo administrativo: são capazes os maiores de dezoito anos (ressalvada previsão especial em ato normativo próprio) (art. 10).
+
+**Cuidado**
+
+Coletivos e difusos não têm os mesmos legitimados. Para os coletivos, a lei fala em organizações e associações *representativas* (art. 9º, III). Para os difusos, em pessoas ou associações *legalmente constituídas* (art. 9º, IV): aqui entram as pessoas, e o adjetivo muda.
+
+### O que o interessado pode exigir
+
+O rol de direitos não exclui outros que lhe sejam assegurados (art. 3º, caput). Ele nomeia quatro:
+
+- Respeito: das autoridades e dos servidores, o administrado tem o direito de ser tratado com respeito; eles devem facilitar o exercício de seus direitos e o cumprimento de suas obrigações (art. 3º, I).
+- Informação: ter ciência da tramitação, ter vista dos autos, obter cópias de documentos neles contidos e conhecer as decisões proferidas (art. 3º, II).
+- Voz: alegações e documentos entram antes da decisão; o órgão competente deve considerá-los (art. 3º, III).
+- Advogado: a assistência é facultativa, salvo quando a representação for obrigatória por força de lei (art. 3º, IV).
+
+**No caso de Helena**
+
+Dois desses direitos são os primeiros movimentos dela: ver os autos e saber o que há contra a parcela (art. 3º, II), e falar antes que se decida, com o órgão obrigado a considerar o que ela disser (art. 3º, III).
+
+**Responda antes de abrir**
+
+Helena se defende sozinha e perde. Depois alega que o processo é nulo, porque nenhum advogado a assistiu. O argumento se sustenta?
+
+**Resposta**
+
+Pela lei, não: a assistência por advogado é facultativa, salvo quando a representação for obrigatória por força de lei (art. 3º, IV). Sobre o processo disciplinar, o Supremo tem súmula vinculante:
+
+**Jurisprudência — Súmula Vinculante 5 do STF**
+
+&gt; “A falta de defesa técnica por advogado no processo administrativo disciplinar não ofende a Constituição.”
+
+**Observação da página oficial.** Observação ● A PSV 58, que requereu o cancelamento da Súmula Vinculante 5, foi rejeitada pelo Plenário do STF em 30-11-2016.
+
+publicação em 16/05/2008; Página oficial do STF consultada em 30/11/2026.
+
+**Leitura do autor · inferência**
+
+Repare no alcance literal do enunciado: ele fala do processo administrativo disciplinar. O processo de Helena não é disciplinar; para ele, quem responde é o artigo da lei. A súmula diz, do processo disciplinar, que a falta de defesa técnica não ofende a Constituição. A lei diz, dos processos que ela rege, que a assistência por advogado é facultativa, salvo quando a representação for obrigatória por força de lei (art. 3º, IV).
+
+### O que se exige do interessado
+
+O rol de deveres não exclui outros previstos em ato normativo (art. 4º, caput). Ele também nomeia quatro:
+
+- Quanto aos fatos: expô-los conforme a verdade (art. 4º, I).
+- Quanto ao modo de proceder: com lealdade, urbanidade e boa-fé (art. 4º, II).
+- A conduta temerária é vedada: é dever não agir de modo temerário (art. 4º, III).
+- Quanto às informações: prestar as informações que lhe forem solicitadas e colaborar para o esclarecimento dos fatos (art. 4º, IV).
+
+**Cuidado**
+
+Os dois róis são abertos, mas não com a mesma fórmula. O dos direitos não exclui outros que lhe sejam assegurados (art. 3º, caput). O dos deveres não exclui outros previstos em ato normativo (art. 4º, caput): os outros deveres são os previstos em ato normativo.
+
+**Em Curitiba**
+
+**Em Curitiba — representação e advogado**
+
+Municipal: direito de ser representado por mandatário ou advogado constituído (art. 14, III — Lei nº 16.466/2024 (Curitiba)). Federal: a assistência por advogado é facultativa, salvo quando a representação for obrigatória por força de lei (art. 3º, IV). A municipal admite mandatário que não seja advogado e não diz que a assistência é facultativa nem ressalva a representação obrigatória por lei.
+
+**Armadilha.** Copiar para a municipal a fórmula federal da assistência facultativa por advogado.
+
+**Em Curitiba — quem inicia o processo ou nele figura**
+
+Na municipal, quem inicia o processo ou nele figura precisa comprovar interesse jurídico (art. 23, caput e I — Lei nº 16.466/2024 (Curitiba)). Na federal, são legitimadas pessoas físicas ou jurídicas que o iniciem como titulares de direitos ou interesses individuais ou no exercício do direito de representação (art. 9º, I), sem a exigência de comprovar interesse jurídico.
+
+**Armadilha.** Dispensar, na municipal, a prova do interesse jurídico de quem inicia o processo.
+
+**Em Curitiba — interesses coletivos**
+
+Para os direitos e interesses coletivos, a municipal legitima as pessoas, organizações e associações regularmente constituídas (art. 23, III — Lei nº 16.466/2024 (Curitiba)); a federal, as organizações e associações representativas (art. 9º, III). A municipal junta coletivos e difusos num inciso só.
+
+**Em Curitiba — rol de deveres**
+
+Na federal, o rol de deveres não exclui outros previstos em ato normativo (art. 4º, caput). O art. 15 da municipal não traz essa ressalva (o rol de direitos do art. 14, sim: “entre outros”).
+
+**Teste rápido**
+
+- Rol de direitos do administrado no art. 3º: alcance
+  - **Resposta:** não exclui outros que lhe sejam assegurados (art. 3º, caput)
+
+- Direito do administrado quanto ao tratamento por autoridades e servidores
+  - **Resposta:** ser tratado com respeito; eles devem facilitar o exercício de seus direitos e o cumprimento de suas obrigações (art. 3º, I)
+
+- Direitos do administrado nos processos em que tenha a condição de interessado
+  - **Resposta:** ter ciência da tramitação, ter vista dos autos, obter cópias de documentos neles contidos e conhecer as decisões proferidas (art. 3º, II)
+
+- Alegações e documentos do administrado: momento e tratamento
+  - **Resposta:** antes da decisão; o órgão competente deve considerá-los (art. 3º, III)
+
+- Assistência por advogado no processo administrativo
+  - **Resposta:** facultativa, salvo quando a representação for obrigatória por força de lei (art. 3º, IV)
+
+- Rol de deveres do administrado no art. 4º: alcance
+  - **Resposta:** não exclui outros previstos em ato normativo (art. 4º, caput)
+
+- Dever do administrado ao expor os fatos
+  - **Resposta:** expô-los conforme a verdade (art. 4º, I)
+
+- Dever do administrado quanto ao modo de proceder
+  - **Resposta:** com lealdade, urbanidade e boa-fé (art. 4º, II)
+
+- Conduta temerária do administrado
+  - **Resposta:** vedada: é dever não agir de modo temerário (art. 4º, III)
+
+- Dever do administrado quanto às informações pedidas e ao esclarecimento dos fatos
+  - **Resposta:** prestar as informações que lhe forem solicitadas e colaborar para o esclarecimento dos fatos (art. 4º, IV)
+
+- Interessados legitimados no processo (inciso I): quem o inicia
+  - **Resposta:** pessoas físicas ou jurídicas que o iniciem como titulares de direitos ou interesses individuais ou no exercício do direito de representação (art. 9º, I)
+
+- Interessados legitimados no processo (inciso II): quem não o iniciou
+  - **Resposta:** aqueles que têm direitos ou interesses que possam ser afetados pela decisão a ser adotada (art. 9º, II)
+
+- Interessados legitimados no processo (inciso III): direitos e interesses coletivos
+  - **Resposta:** as organizações e associações representativas (art. 9º, III)
+
+- Interessados legitimados no processo (inciso IV): direitos ou interesses difusos
+  - **Resposta:** as pessoas ou as associações legalmente constituídas (art. 9º, IV)
+
+- Capacidade para o processo administrativo: idade
+  - **Resposta:** maiores de dezoito anos (ressalvada previsão especial em ato normativo próprio) (art. 10)
+
+## Seção 4 — Quem decide: competência, delegação e avocação
+
+A competência não é de quem ocupa o cargo: foi atribuída a um órgão. Daí a primeira regra. Ela é irrenunciável (art. 11), e quem a exerce são os órgãos a que foi atribuída como própria, salvo delegação e avocação legalmente admitidas (art. 11).
+
+O próprio artigo aponta as duas saídas: a delegação, que leva parte da competência a outro órgão, e a avocação, que a busca num órgão inferior. Leia cada uma pelo roteiro que serve a qualquer regra: quem pode, o quê, em que condição, com que exceção.
+
+### Delegar
+
+- **Quem pode:** um órgão administrativo e seu titular, se não houver impedimento legal (art. 12, caput).
+- **O quê:** parte da competência do delegante (art. 12, caput). A lei diz parte.
+- **A quem:** a outros órgãos ou titulares, ainda que não sejam hierarquicamente subordinados ao delegante (art. 12, caput).
+- **Em que condição:** quando for conveniente, em razão de circunstâncias de índole técnica, social, econômica, jurídica ou territorial (art. 12, caput).
+- **Nos colegiados:** a delegação ao respectivo presidente é admitida, nos termos do caput do art. 12 (art. 12, parágrafo único).
+
+Três matérias ficam fora de qualquer delegação: a edição de atos de caráter normativo, a decisão de recursos administrativos e as matérias de competência exclusiva do órgão ou autoridade (art. 13, I a III).
+
+A delegação tem forma. O ato e a sua revogação pedem publicação no meio oficial (art. 14, caput). O ato especifica as matérias e poderes transferidos, os limites da atuação do delegado, a duração e os objetivos da delegação e o recurso cabível (art. 14, § 1º); a ressalva de exercício da atribuição delegada é permitida (o ato pode contê-la) (art. 14, § 1º). Quem o revoga: a autoridade delegante, a qualquer tempo (art. 14, § 2º). E a decisão tomada por delegação menciona essa qualidade, explicitamente (art. 14, § 3º) e considera-se editada pelo delegado (art. 14, § 3º).
+
+**Explique com as suas palavras**
+
+Ponto de partida: entre as três matérias que não se delegam está a decisão de recursos administrativos. A lei só enuncia a proibição. Explique que estrago a delegação faria aqui.
+
+**Resposta**
+
+A regra é texto de lei (art. 13, I a III). A razão é leitura:
+
+**Leitura do autor · inferência**
+
+O recurso existe para que outra autoridade reexamine a decisão: ele é dirigido a quem decidiu e, sem reconsideração, sobe à autoridade superior (art. 56, § 1º). Se a autoridade superior pudesse delegar o julgamento do recurso, nada impediria que ele voltasse às mãos de quem proferiu a decisão recorrida, e o reexame por outro deixaria de existir.
+
+**Responda antes de abrir**
+
+O ministro delega ao secretário a decisão sobre a parcela de Helena. O secretário decide cortar. Helena vai ao Judiciário com mandado de segurança. Contra quem: o ministro, titular da competência, ou o secretário, que assinou?
+
+**Resposta**
+
+Contra o secretário. Pela lei, a decisão tomada por delegação considera-se editada pelo delegado (art. 14, § 3º). E o Supremo tem súmula no mesmo sentido:
+
+**Jurisprudência — Súmula 510 do STF**
+
+&gt; “Praticado o ato por autoridade, no exercício de competência delegada, contra ela cabe o mandado de segurança ou a medida judicial.”
+
+publicação em 12/12/1969; Página oficial do STF consultada em 30/11/2026.
+
+**Resposta com erro intencional · ache o erro**
+
+“A delegação só existe dentro da hierarquia: o superior transfere parte da sua competência a um órgão subordinado e pode revogar o ato quando quiser.”
+
+**Resposta**
+
+O erro: “só existe dentro da hierarquia”. A lei admite delegar a outros órgãos ou titulares, ainda que não sejam hierarquicamente subordinados ao delegante (art. 12, caput). O resto está certo: delega-se parte, e a revogação cabe a qualquer tempo (art. 14, § 2º).
+
+Quem exige hierarquia é a avocação, que só alcança órgão inferior. A frase troca os papéis dos dois institutos.
+
+### Avocar
+
+A avocação é o movimento contrário, e a lei a cerca de condições: pede caráter excepcional e motivos relevantes devidamente justificados (art. 15), e só permite avocar temporariamente, competência atribuída a órgão hierarquicamente inferior (art. 15).
+
+Em duas linhas. A delegação é parcial (art. 12, caput), pode ir a quem não é subordinado (art. 12, caput) e cai a qualquer tempo (art. 14, § 2º). A avocação é excepcional (art. 15), temporária e só busca competência de órgão inferior (art. 15).
+
+Por fim, uma regra de transparência: os órgãos e entidades divulgam publicamente os locais das respectivas sedes e, quando conveniente, a unidade fundacional competente em matéria de interesse especial (art. 16).
+
+**Leitura do autor · inferência**
+
+Dois textos da lei tratam de renúncia. Aqui, a competência é irrenunciável (art. 11). Entre os critérios, a renúncia de poderes ou competências é vedada, “salvo autorização em lei” (art. 2º, parágrafo único, II). Lidos juntos: a regra é não renunciar, e só a lei pode abrir exceção.
+
+**Em Curitiba**
+
+**Em Curitiba — quem pode avocar**
+
+Na municipal, podem avocar só o Prefeito, o Procurador-Geral, o Corregedor-Geral, o Controlador-Geral, os Secretários Municipais e os Presidentes de Autarquias e Fundações (art. 26 — Lei nº 16.466/2024 (Curitiba)). A federal não nomeia quem avoca: permite avocar temporariamente, competência atribuída a órgão hierarquicamente inferior (art. 15).
+
+**Armadilha.** Admitir, na municipal, avocação por qualquer superior hierárquico.
+
+**Em Curitiba — quem exerce a competência**
+
+Municipal: a competência é irrenunciável e exercida como própria pelo agente a que foi atribuída, salvo delegação e avocação legalmente admitidas (observada a Lei Orgânica do Município) (art. 24 — Lei nº 16.466/2024 (Curitiba)). Federal: exercem-na os órgãos a que foi atribuída como própria, salvo delegação e avocação legalmente admitidas (art. 11). A municipal fala do agente público (a federal, dos órgãos) e manda observar a Lei Orgânica do Município.
+
+**Em Curitiba — renúncia de competência**
+
+Na municipal, a competência é irrenunciável (art. 24), sem ressalva. A federal também a diz irrenunciável (art. 11), mas o critério do art. 2º, parágrafo único, II, diz que a renúncia total ou parcial de poderes ou competências é vedada, salvo autorização em lei (critério do atendimento a fins de interesse geral) (art. 2º, parágrafo único, II). A municipal não tem a ressalva da autorização em lei.
+
+**Teste rápido**
+
+- Competência administrativa: renúncia
+  - **Resposta:** irrenunciável (art. 11)
+
+- Competência administrativa: quem a exerce
+  - **Resposta:** os órgãos a que foi atribuída como própria, salvo delegação e avocação legalmente admitidas (art. 11)
+
+- Delegação de competência: quem pode delegar
+  - **Resposta:** um órgão administrativo e seu titular, se não houver impedimento legal (art. 12, caput)
+
+- Delegação de competência: extensão
+  - **Resposta:** parte da competência do delegante (art. 12, caput)
+
+- Delegação de competência: a quem
+  - **Resposta:** a outros órgãos ou titulares, ainda que não sejam hierarquicamente subordinados ao delegante (art. 12, caput)
+
+- Delegação de competência: quando cabe
+  - **Resposta:** quando for conveniente, em razão de circunstâncias de índole técnica, social, econômica, jurídica ou territorial (art. 12, caput)
+
+- Delegação de competência de órgão colegiado ao respectivo presidente
+  - **Resposta:** admitida, nos termos do caput do art. 12 (art. 12, parágrafo único)
+
+- Matérias que não podem ser objeto de delegação
+  - **Resposta:** a edição de atos de caráter normativo, a decisão de recursos administrativos e as matérias de competência exclusiva do órgão ou autoridade (art. 13, I a III)
+
+- Ato de delegação e sua revogação: publicidade
+  - **Resposta:** publicação no meio oficial (art. 14, caput)
+
+- Ato de delegação: o que deve especificar
+  - **Resposta:** as matérias e poderes transferidos, os limites da atuação do delegado, a duração e os objetivos da delegação e o recurso cabível (art. 14, § 1º)
+
+- Ato de delegação: ressalva de exercício da atribuição delegada
+  - **Resposta:** permitida (o ato pode contê-la) (art. 14, § 1º)
+
+- Revogação do ato de delegação: quem e quando
+  - **Resposta:** a autoridade delegante, a qualquer tempo (art. 14, § 2º)
+
+- Decisões adotadas por delegação: menção obrigatória
+  - **Resposta:** essa qualidade, explicitamente (art. 14, § 3º)
+
+- Decisões adotadas por delegação: por quem se consideram editadas
+  - **Resposta:** pelo delegado (art. 14, § 3º)
+
+- Avocação: pressupostos
+  - **Resposta:** caráter excepcional e motivos relevantes devidamente justificados (art. 15)
+
+- Avocação: o que pode ser avocado e por quanto tempo
+  - **Resposta:** temporariamente, competência atribuída a órgão hierarquicamente inferior (art. 15)
+
+- Divulgação pública pelos órgãos e entidades administrativas
+  - **Resposta:** os locais das respectivas sedes e, quando conveniente, a unidade fundacional competente em matéria de interesse especial (art. 16)
+
+**Ponto de parada — Fim do bloco 2 · seções 3 e 4**
+
+O que ficou sobre quem está no processo e sobre quem decide?
+
+- É interessado também quem não iniciou o processo: aqueles que têm direitos ou interesses que possam ser afetados pela decisão a ser adotada (art. 9º, II).
+- Alegações e documentos entram antes da decisão; o órgão competente deve considerá-los (art. 3º, III).
+- A assistência por advogado é facultativa, salvo quando a representação for obrigatória por força de lei (art. 3º, IV).
+- A competência é irrenunciável (art. 11) e é exercida por os órgãos a que foi atribuída como própria, salvo delegação e avocação legalmente admitidas (art. 11).
+- Não se delegam a edição de atos de caráter normativo, a decisão de recursos administrativos e as matérias de competência exclusiva do órgão ou autoridade (art. 13, I a III).
+- A decisão por delegação considera-se editada pelo delegado (art. 14, § 3º).
+- A avocação pede caráter excepcional e motivos relevantes devidamente justificados (art. 15).
+
+## Seção 5 — Quem não pode decidir: impedimento e suspeição
+
+A lei tem dois filtros para afastar quem não deve atuar, e eles funcionam de modos diferentes. No impedimento, ela lista situações objetivas, e o dever de agir é do próprio servidor. Na suspeição, o motivo é a relação pessoal, e a lei diz que ela pode ser arguida.
+
+### Impedimento
+
+É impedido de atuar no processo o servidor ou a autoridade que:
+
+- tenha interesse direto ou indireto (art. 18, I) na matéria;
+- tenha participado ou venha a participar como perito, testemunha ou representante (art. 18, II). A mesma regra vale para a participação passada ou futura de cônjuge, companheiro ou parente e afins até o terceiro grau (art. 18, II);
+- esteja litigando, judicial ou administrativamente, com o interessado ou o respectivo cônjuge ou companheiro (art. 18, III).
+
+Quem incorre em impedimento tem um dever: comunicar o fato à autoridade competente e abster-se de atuar (art. 19, caput). Calar tem preço: a omissão é falta grave, para efeitos disciplinares (art. 19, parágrafo único).
+
+### Suspeição
+
+Pode ser arguida a suspeição de quem tenha amizade íntima ou inimizade notória (art. 20) com algum dos interessados ou os respectivos cônjuges, companheiros, parentes e afins até o terceiro grau (art. 20). Se a alegação for indeferida, o recurso cabe, sem efeito suspensivo (art. 21).
+
+**Responda antes de abrir**
+
+O chefe que vai decidir o caso de Helena move, na Justiça, uma ação contra o marido dela. É impedimento, suspeição ou nada?
+
+**Resposta**
+
+Impedimento. O litígio que impede é o travado com o interessado ou o respectivo cônjuge ou companheiro (art. 18, III), e o marido é o cônjuge da interessada. O chefe tem o dever de comunicar o fato à autoridade competente e abster-se de atuar (art. 19, caput).
+
+**Mude um fato do caso**
+
+Mude um fato: a ação do chefe não é contra o marido de Helena, é contra o irmão dela. A resposta continua a mesma?
+
+**Resposta**
+
+Pelo texto federal, não. O inciso do litígio fala só em o interessado ou o respectivo cônjuge ou companheiro (art. 18, III); o irmão não está ali. Parentes e afins aparecem em outros dois lugares: no inciso do perito, da testemunha e do representante (art. 18, II) e na suspeição (art. 20).
+
+**Leitura do autor · inferência**
+
+Sobra, então, a suspeição, e ela pede amizade íntima ou inimizade notória (art. 20). O texto não diz que a ação contra um parente a configura: é preciso mostrar a inimizade.
+
+**Em Curitiba**
+
+No exercício acima, a lei de Curitiba dá outra resposta. Nela, impede o litígio judicial ou administrativo com o interessado ou com o cônjuge, companheiro, parentes e afins dele até o terceiro grau (art. 27, II — Lei nº 16.466/2024 (Curitiba)).
+
+**Em Curitiba — impedimento: litígio**
+
+Municipal: impede o litígio judicial ou administrativo com o interessado ou com o cônjuge, companheiro, parentes e afins dele até o terceiro grau (art. 27, II — Lei nº 16.466/2024 (Curitiba)). Federal: impede o litígio com o interessado ou o respectivo cônjuge ou companheiro (art. 18, III). Só a municipal estende o impedimento aos parentes e afins.
+
+**Armadilha.** Limitar o impedimento municipal por litígio ao cônjuge ou companheiro, como na federal.
+
+**Em Curitiba — impedimento: interesse na matéria**
+
+Municipal: impede o interesse direto ou indireto na matéria, de caráter pessoal ou do cônjuge, companheiro, parentes e afins até o terceiro grau (art. 27, caput e I — Lei nº 16.466/2024 (Curitiba)). Federal: impede o interesse direto ou indireto (art. 18, I) na matéria, sem estender ao cônjuge e aos parentes.
+
+**Armadilha.** Restringir o impedimento municipal ao interesse do próprio servidor, como no art. 18, I, da federal.
+
+**Em Curitiba — recurso contra o indeferimento da suspeição**
+
+Municipal: o indeferimento da alegação de suspeição pode ser objeto de um único recurso, sem efeito suspensivo (art. 29, parágrafo único — Lei nº 16.466/2024 (Curitiba)). Federal: o recurso cabe, sem efeito suspensivo (art. 21). Só a municipal diz “um único”.
+
+**Cuidado**
+
+A diferença de verbo é a diferença de regime. O impedido *deve* comunicar e abster-se, e a omissão é falta grave (art. 19, caput) (art. 19, parágrafo único). A suspeição *pode* ser arguida (art. 20). E o recurso contra o indeferimento da suspeição não suspende o processo (art. 21).
+
+**Teste rápido**
+
+- Impedimento por interesse na matéria: alcance
+  - **Resposta:** interesse direto ou indireto (art. 18, I)
+
+- Impedimento por atuação como perito, testemunha ou representante: alcance no tempo
+  - **Resposta:** quem tenha participado ou venha a participar (art. 18, II)
+
+- Impedimento quando a atuação como perito, testemunha ou representante é de familiar: quem alcança
+  - **Resposta:** cônjuge, companheiro ou parente e afins até o terceiro grau (art. 18, II)
+
+- Impedimento por litígio judicial ou administrativo: com quem
+  - **Resposta:** o interessado ou o respectivo cônjuge ou companheiro (art. 18, III)
+
+- Autoridade ou servidor que incorre em impedimento: dever
+  - **Resposta:** comunicar o fato à autoridade competente e abster-se de atuar (art. 19, caput)
+
+- Omissão do dever de comunicar o impedimento: consequência
+  - **Resposta:** falta grave, para efeitos disciplinares (art. 19, parágrafo único)
+
+- Suspeição que pode ser arguida: hipóteses
+  - **Resposta:** amizade íntima ou inimizade notória (art. 20)
+
+- Suspeição: com quem a amizade íntima ou a inimizade notória a caracteriza
+  - **Resposta:** algum dos interessados ou os respectivos cônjuges, companheiros, parentes e afins até o terceiro grau (art. 20)
+
+- Indeferimento de alegação de suspeição: recurso
+  - **Resposta:** cabe, sem efeito suspensivo (art. 21)
+
+## Seção 6 — Como o processo começa
+
+O processo administrativo começa de ofício ou a pedido de interessado (art. 5º). O de Helena começa de ofício: é a Administração que quer rever o que paga.
+
+E começa onde? Se nenhuma lei disser qual é a autoridade competente, o processo deve ser iniciado perante a autoridade de menor grau hierárquico para decidir (art. 17).
+
+### O pedido do interessado
+
+Quando é o interessado quem provoca, a forma do requerimento é escrita, salvo os casos em que for admitida solicitação oral (art. 6º, caput), e ele deve conter: órgão ou autoridade a que se dirige; identificação do interessado ou de quem o represente; domicílio do requerente ou local para comunicações; pedido, com exposição dos fatos e fundamentos; data e assinatura do requerente ou do representante (art. 6º, I a V).
+
+A Administração não pode fechar o guichê. A recusa imotivada de recebimento de documentos é vedada (art. 6º, parágrafo único), e o servidor tem o dever de orientar o interessado quanto ao suprimento das falhas (art. 6º, parágrafo único).
+
+Duas regras de economia completam o início. Os órgãos e entidades devem elaborar modelos ou formulários padronizados para assuntos que importem pretensões equivalentes (art. 7º). E vários interessados podem pedir juntos, num único requerimento, quando os pedidos tiverem conteúdo e fundamentos idênticos, salvo preceito legal em contrário (art. 8º).
+
+**Resposta com erro intencional · ache o erro**
+
+“Dez servidores na mesma situação querem pedir a mesma coisa. Só podem fazê-lo num requerimento único se uma lei autorizar expressamente; sem essa lei, cada um apresenta o seu.”
+
+**Resposta**
+
+O erro inverte a exceção. A lei permite o requerimento único quando os pedidos tiverem conteúdo e fundamentos idênticos, salvo preceito legal em contrário (art. 8º). A permissão é a regra; o que o texto reserva é a possibilidade de um preceito legal dizer o contrário.
+
+A versão correta: podem pedir juntos se o conteúdo e os fundamentos forem idênticos, a menos que um preceito legal o proíba.
+
+**Responda antes de abrir**
+
+A área de pessoal quer simplesmente parar de pagar a gratificação no mês que vem, sem abrir processo: o ato era ilegal, e ato ilegal não gera direito. Pode?
+
+**Resposta**
+
+Não, e quem responde é o Supremo, em tese de repercussão geral:
+
+**Jurisprudência — Tema 138 de Repercussão Geral do STF**
+
+Anulação de ato administrativo pela Administração, com reflexo em interesses individuais, sem a instauração de procedimento administrativo.
+
+&gt; “Ao Estado é facultada a revogação de atos que repute ilegalmente praticados; porém, se de tais atos já tiverem decorrido efeitos concretos, seu desfazimento deve ser precedido de regular processo administrativo.”
+
+Situação, nas palavras da página: Há Repercussão? Sim. Andamento de 29/02/2012: Transitado(a) em julgado em 23/02/2012.; julgado em 21/09/2011; publicação em 13/02/2012; processo: RE 594296; Página oficial do STF consultada em 30/11/2026.
+
+Helena recebe a parcela há anos: os efeitos concretos estão dados. Desfazer o ato pede processo regular, e nele ela entra como interessada, com vista dos autos e voz antes da decisão ([seção 3](../processo-federal-1.html#s3)).
+
+**Leitura do autor · inferência**
+
+Um detalhe de vocabulário: a tese fala em “revogação” de atos ilegais. Na lei, desfazer ato com vício de legalidade é anular (art. 53); revogar é outra coisa. O capítulo 3 trata dos dois.
+
+**Em Curitiba**
+
+**Em Curitiba — dados do requerimento**
+
+Municipal: órgão ou autoridade a que se dirige; identificação do interessado e, se for o caso, do representante; endereço, inclusive o eletrônico, e telefone; pedido com os fatos, os fundamentos e os documentos que entender necessários para comprovar o seu direito; data e assinatura do requerente ou do representante (art. 19, caput e I a V — Lei nº 16.466/2024 (Curitiba)). Federal: órgão ou autoridade a que se dirige; identificação do interessado ou de quem o represente; domicílio do requerente ou local para comunicações; pedido, com exposição dos fatos e fundamentos; data e assinatura do requerente ou do representante (art. 6º, I a V). Mudam três pontos: a municipal pede endereço, inclusive o eletrônico, e telefone, onde a federal pede domicílio ou local para comunicações; pede a anexação dos documentos que o interessado entender necessários para comprovar o seu direito; e diz “identificação do interessado e, quando for o caso, de quem o represente”, onde a federal diz “ou de quem o represente”.
+
+**Armadilha.** Aceitar, na municipal, requerimento só com domicílio ou local para comunicações, sem endereço eletrônico e telefone.
+
+### O caso, até aqui
+
+Das quatro perguntas de Helena, três já têm resposta:
+
+- A lei: a nº 9.784 rege o processo, ou completa a lei própria, se houver (art. 69).
+- A posição dela: é interessada, embora não tenha iniciado o processo (art. 9º, II); tem ciência, vista e cópias (art. 3º, II) e fala antes da decisão (art. 3º, III).
+- Quem decide: o órgão a que a competência foi atribuída (art. 11), ou o delegado, se houver delegação regular. O julgamento de um recurso não se delega (art. 13, I a III). E quem litiga com ela ou com o marido dela não atua (art. 18, III).
+
+Da quarta, uma parte: o corte não se faz sem processo regular. Faltam a forma dos atos, a intimação e os prazos, no capítulo 2. E falta, no 3, a pergunta que decide o caso: depois de tanto tempo, a Administração ainda pode anular?
+
+**Teste rápido**
+
+- Processo administrativo: como pode iniciar-se
+  - **Resposta:** de ofício ou a pedido de interessado (art. 5º)
+
+- Forma do requerimento inicial do interessado
+  - **Resposta:** escrita, salvo os casos em que for admitida solicitação oral (art. 6º, caput)
+
+- Dados que o requerimento inicial deve conter
+  - **Resposta:** órgão ou autoridade a que se dirige; identificação do interessado ou de quem o represente; domicílio do requerente ou local para comunicações; pedido, com exposição dos fatos e fundamentos; data e assinatura do requerente ou do representante (art. 6º, I a V)
+
+- Recusa imotivada de recebimento de documentos pela Administração
+  - **Resposta:** vedada (art. 6º, parágrafo único)
+
+- Falhas na documentação apresentada: dever do servidor
+  - **Resposta:** orientar o interessado quanto ao suprimento das falhas (art. 6º, parágrafo único)
+
+- Modelos ou formulários padronizados: quando os órgãos e entidades devem elaborá-los
+  - **Resposta:** para assuntos que importem pretensões equivalentes (art. 7º)
+
+- Pedidos de uma pluralidade de interessados: quando podem ser formulados num único requerimento
+  - **Resposta:** conteúdo e fundamentos idênticos, salvo preceito legal em contrário (art. 8º)
+
+- Início do processo, inexistindo competência legal específica: perante quem
+  - **Resposta:** a autoridade de menor grau hierárquico para decidir (art. 17)
+
+**Ponto de parada — Fim do bloco 3 · seções 5 e 6**
+
+O que ficou sobre quem não pode decidir e sobre como o processo se instaura?
+
+- O impedido tem o dever de comunicar o fato à autoridade competente e abster-se de atuar (art. 19, caput).
+- A suspeição pede amizade íntima ou inimizade notória (art. 20); o recurso contra o indeferimento cabe, sem efeito suspensivo (art. 21).
+- O processo começa de ofício ou a pedido de interessado (art. 5º); sem competência legal específica, perante a autoridade de menor grau hierárquico para decidir (art. 17).
+- A recusa imotivada de recebimento de documentos é vedada (art. 6º, parágrafo único).
+- Vários interessados pedem juntos quando os pedidos tiverem conteúdo e fundamentos idênticos, salvo preceito legal em contrário (art. 8º).
+
+## Limites deste capítulo
+
+- Na primeira leitura, o verificador conferiu as 205 frases que afirmam direito. Destas, 202 conferiam. O autor corrigiu as três sobre assistência por advogado, impedimento e capacidade. Em 30/11/2026, um segundo leitor conferiu as correções contra a fonte oficial, inclusive a redação final do impedimento.
+- Jurisprudência: só os quatro enunciados mostrados, copiados das páginas oficiais dos tribunais em 30/11/2026. A Súmula 633 do STJ vem do arquivo oficial de enunciados do tribunal, que não traz data nem situação; a página própria da súmula não pôde ser aberta. Não houve pesquisa de julgados, e o capítulo não traz doutrina.
+- O caso de Helena e os exemplos marcados como do autor são inventados.
+- A lei federal está na redação compilada que o Planalto mostrava em 25/11/2026. A retificação de 11/3/1999, que o próprio Planalto menciona, não foi aberta.
+- A camada de Curitiba mostra diferenças escolhidas. O quadro completo está no site de estudo.
+- Os tempos de leitura são estimativa do gerador, não medida.
+</textarea><p role="status"></p></li>
+<li><h3 id="titulo-processo-federal-2"><a href="processo-federal-2.html">Do primeiro ato à decisão: forma, intimação, prova e o dever de decidir</a></h3><p class="meta">Cerca de 91 min · Rascunho</p><div class="acoes"><a href="texto/processo-federal-2.md" aria-describedby="titulo-processo-federal-2">Versão em texto</a><button type="button" data-copiar aria-describedby="titulo-processo-federal-2">Copiar para o ChatGPT</button></div><textarea hidden readonly aria-label="Pedido e texto do capítulo para copiar">Trabalhe só com o capítulo colado abaixo. Não invente regras nem complete o texto com outras fontes.
+
+Ofereça três práticas e espere que eu escolha uma delas.
+1. Dê um ponto de partida e peça que eu explique a ideia.
+2. Apresente uma resposta com um único erro anunciado e peça que eu o encontre.
+3. Mude um fato de um caso e pergunte o que muda na conclusão.
+
+Faça uma pergunta curta e exigente por vez. Espere minha resposta antes de seguir. Corrija só o que foi perguntado. Cite o artigo que consta do capítulo ou, se a pergunta tratar de um enunciado, a referência que o acompanha. Se o capítulo não resolver a questão, diga isso.
+
+# Do primeiro ato à decisão: forma, intimação, prova e o dever de decidir
+
+Rascunho · Lei nº 9.784/1999
+
+O verificador do Codex leu o capítulo inteiro. Em 30/11/2026, outro leitor do Codex conferiu as correções. O alcance da revisão está nos limites do capítulo.
+
+O processo foi aberto; agora ele precisa andar. Os atos têm forma e hora, o interessado tem de ser chamado do jeito certo, a prova tem dono, e a decisão tem prazo e tem de dizer por quê. Ao fim do capítulo você monta a linha do tempo de um processo, do primeiro ato à decisão, com cada prazo no lugar.
+
+## Seção 7 — Forma, tempo e lugar dos atos
+
+**O caso**
+
+Onde paramos: o ministério abriu, de ofício, um processo para rever a gratificação que Helena recebe há anos. Ela é interessada, e o corte não se faz sem processo regular. O caso é inventado e vem do capítulo 1.
+
+Agora o processo anda, e as perguntas são de procedimento:
+
+- De que jeito e em que prazo se praticam os atos?
+- Como Helena é chamada, e o que acontece se ela não aparecer?
+- Quem prova o quê?
+- Em quanto tempo a Administração decide, e o que a decisão precisa dizer?
+
+A regra de partida é a liberdade de forma: os atos do processo não dependem de forma determinada, salvo quando a lei expressamente a exigir (art. 22, caput).
+
+Liberdade de forma não é informalidade. Os atos devem ser produzidos por escrito, em vernáculo, com a data e o local de realização e a assinatura da autoridade responsável (art. 22, § 1º), e o processo deve ter as páginas numeradas sequencialmente e rubricadas (art. 22, § 4º).
+
+Duas regras poupam o interessado. O reconhecimento de firma é exigido somente quando houver dúvida de autenticidade (salvo imposição legal) (art. 22, § 2º). E a autenticação de documentos exigidos em cópia pode ser feita por o próprio órgão administrativo (art. 22, § 3º).
+
+**Explique com as suas palavras**
+
+Ponto de partida: a lei diz que os atos “não dependem de forma determinada” e, logo depois, que “devem ser produzidos por escrito”. Explique como as duas frases convivem.
+
+**Resposta**
+
+**Leitura do autor · inferência**
+
+A primeira frase trata da forma de cada espécie de ato: não há fórmula, modelo ou solenidade obrigatória, a não ser que uma lei a exija (art. 22, caput). A segunda fixa o mínimo comum a todos: escrito, em vernáculo, com data, local e assinatura (art. 22, § 1º). Uma é a regra da liberdade; a outra, o piso que permite conferir depois quem fez o quê, e quando.
+
+### Quando e onde
+
+Os atos se realizam em dias úteis, no horário normal de funcionamento da repartição em que tramitar o processo (art. 23, caput). Há uma válvula: o ato já iniciado é concluído depois do horário normal quando o adiamento prejudicar o curso regular do procedimento ou causar dano ao interessado ou à Administração (art. 23, parágrafo único).
+
+O lugar é preferencialmente a sede do órgão (se o local for outro, o interessado é cientificado) (art. 25).
+
+### O prazo de quem não tem prazo
+
+Quando nenhuma disposição específica fixa prazo, vale o prazo geral: cinco dias (salvo motivo de força maior) (art. 24, caput). Ele vale para os dois lados: os atos do órgão ou da autoridade responsável pelo processo e os dos administrados que dele participem. E pode ser dilatado até o dobro, mediante comprovada justificação (art. 24, parágrafo único).
+
+**Resposta com erro intencional · ache o erro**
+
+“O prazo geral da lei, aquele que vale quando não há disposição específica, é só para os atos do órgão. O administrado pratica os seus no prazo que a intimação fixar.”
+
+**Resposta**
+
+O erro está em tirar o administrado da regra. O prazo geral alcança os atos do órgão ou da autoridade responsável pelo processo e também os dos administrados que dele participem: cinco dias (salvo motivo de força maior) (art. 24, caput).
+
+**Em Curitiba**
+
+**Em Curitiba — prazo geral dos atos**
+
+Sem disposição específica. Municipal: 5 dias úteis (art. 32, caput — Lei nº 16.466/2024 (Curitiba)). Federal: cinco dias (salvo motivo de força maior) (art. 24, caput). O número é o mesmo; na municipal, os dias são úteis; na federal, os prazos em dias se contam de modo contínuo (art. 66, § 2º).
+
+**Armadilha.** Contar em dias corridos o prazo geral municipal.
+
+**Em Curitiba — exceções ao prazo geral**
+
+As exceções ao prazo geral são outras. Na municipal, podem ultrapassá-lo os que necessitarem de parecer jurídico ou técnico ou demandarem apuração de fatos e diligências (art. 32, parágrafo único — Lei nº 16.466/2024 (Curitiba)). Na federal, o prazo geral é cinco dias (salvo motivo de força maior) (art. 24, caput): a ressalva é o motivo de força maior.
+
+**Teste rápido**
+
+- Forma dos atos do processo administrativo
+  - **Resposta:** não dependem de forma determinada, salvo quando a lei expressamente a exigir (art. 22, caput)
+
+- Atos do processo: como devem ser produzidos
+  - **Resposta:** por escrito, em vernáculo, com a data e o local de realização e a assinatura da autoridade responsável (art. 22, § 1º)
+
+- Reconhecimento de firma: quando pode ser exigido
+  - **Resposta:** somente quando houver dúvida de autenticidade (salvo imposição legal) (art. 22, § 2º)
+
+- Autenticação de documentos exigidos em cópia: quem pode fazê-la
+  - **Resposta:** o próprio órgão administrativo (art. 22, § 3º)
+
+- Páginas do processo: exigências
+  - **Resposta:** numeradas sequencialmente e rubricadas (art. 22, § 4º)
+
+- Tempo dos atos do processo
+  - **Resposta:** em dias úteis, no horário normal de funcionamento da repartição em que tramitar o processo (art. 23, caput)
+
+- Ato já iniciado: quando é concluído depois do horário normal
+  - **Resposta:** quando o adiamento prejudicar o curso regular do procedimento ou causar dano ao interessado ou à Administração (art. 23, parágrafo único)
+
+- Prazo geral para os atos do órgão ou autoridade responsável pelo processo e dos administrados que dele participem, inexistindo disposição específica
+  - **Resposta:** cinco dias (salvo motivo de força maior) (art. 24, caput)
+
+- Prazo geral do art. 24: como pode ser dilatado
+  - **Resposta:** até o dobro, mediante comprovada justificação (art. 24, parágrafo único)
+
+- Lugar dos atos do processo
+  - **Resposta:** preferencialmente a sede do órgão (se o local for outro, o interessado é cientificado) (art. 25)
+
+## Seção 8 — A intimação
+
+Intimar é dar ciência. Quem determina a intimação do interessado é o órgão competente perante o qual tramita o processo (art. 26, caput), e ela serve a duas coisas: a ciência de uma decisão ou a efetivação de diligências.
+
+Devem ser objeto de intimação os que resultem para o interessado em imposição de deveres, ônus, sanções ou restrição ao exercício de direitos e atividades, e os de outra natureza que sejam de seu interesse (art. 28).
+
+A intimação deve conter: identificação do intimado e nome do órgão ou entidade; finalidade; data, hora e local de comparecimento; se o intimado deve comparecer pessoalmente ou fazer-se representar; informação de que o processo continua independentemente do comparecimento; fatos e fundamentos legais pertinentes (art. 26, § 1º, I a VI).
+
+A antecedência mínima, em relação à data de comparecimento, é de três dias úteis (art. 26, § 2º).
+
+Os meios: ciência no processo, via postal com aviso de recebimento, telegrama ou outro meio que assegure a certeza da ciência do interessado (art. 26, § 3º). Para interessados indeterminados, desconhecidos ou com domicílio indefinido, o meio é a publicação oficial (art. 26, § 4º).
+
+A intimação feita sem observar as prescrições legais é nula (mas o comparecimento do administrado supre a falta ou irregularidade) (art. 26, § 5º).
+
+### Se o intimado não comparecer
+
+O desatendimento da intimação não importa reconhecimento da verdade dos fatos nem renúncia a direito pelo administrado (art. 27, caput). O processo segue, e nele o interessado continua com o direito de ampla defesa (art. 27, parágrafo único).
+
+**Responda antes de abrir**
+
+Helena recebe a intimação numa sexta-feira à tarde, para comparecer na segunda-feira de manhã. Ela vai, protesta contra o prazo curto e apresenta a sua defesa. Depois pede a nulidade da intimação. O que diz a lei?
+
+**Resposta**
+
+Há duas regras em jogo, e a segunda decide. A intimação tinha de respeitar a antecedência de três dias úteis (art. 26, § 2º) quanto à data do comparecimento, e entre a sexta e a segunda essa antecedência não cabe. Seria nula (art. 26, § 5º). Mas Helena compareceu, e o comparecimento do administrado supre a falta ou a irregularidade (art. 26, § 5º).
+
+**Mude um fato do caso**
+
+Mude um fato: Helena não comparece e não responde. A Administração pode tomar o silêncio como confissão de que a parcela era indevida?
+
+**Resposta**
+
+Não. O desatendimento da intimação não importa reconhecimento da verdade dos fatos nem renúncia a direito pelo administrado (art. 27, caput). O processo continua, a Administração segue obrigada a instruir e a decidir, e Helena conserva o direito de ampla defesa (art. 27, parágrafo único).
+
+**Em Curitiba**
+
+**Em Curitiba — meios de intimação e ordem**
+
+Municipal, em ordem sucessiva: primeiro o correio eletrônico com confirmação de leitura, depois a via postal simples; e, para interessados indeterminados, desconhecidos ou de domicílio indefinido, publicação em Diário Oficial (art. 35, caput, I a III — Lei nº 16.466/2024 (Curitiba)). Federal, sem ordem: ciência no processo, via postal com aviso de recebimento, telegrama ou outro meio que assegure a certeza da ciência do interessado (art. 26, § 3º). Na municipal, o correio é a via postal simples; na federal, com aviso de recebimento.
+
+**Armadilha.** Dizer que a municipal manda remeter a intimação com aviso de recebimento: a remessa é por via postal simples (art. 35, II), embora a intimação postal só se considere efetivada com o recebimento confirmado por via postal (art. 35, § 3º, II). Ou intimar direto pelo correio, sem a mensagem eletrônica antes.
+
+**Em Curitiba — comunicação e intimação por meio eletrônico**
+
+As duas exigem a certeza da ciência do interessado. Na municipal, a comunicação e a intimação podem usar meios eletrônicos, assegurando a certeza da ciência do interessado e observados os arts. 34 a 36 (art. 5º — Lei nº 16.466/2024 (Curitiba)). Na federal, a intimação pode ser feita por ciência no processo, via postal com aviso de recebimento, telegrama ou outro meio que assegure a certeza da ciência do interessado (art. 26, § 3º), sem nomear o meio eletrônico.
+
+**Teste rápido**
+
+- Intimação do interessado para ciência de decisão ou efetivação de diligências: quem a determina
+  - **Resposta:** o órgão competente perante o qual tramita o processo (art. 26, caput)
+
+- Intimação: o que deve conter
+  - **Resposta:** identificação do intimado e nome do órgão ou entidade; finalidade; data, hora e local de comparecimento; se o intimado deve comparecer pessoalmente ou fazer-se representar; informação de que o processo continua independentemente do comparecimento; fatos e fundamentos legais pertinentes (art. 26, § 1º, I a VI)
+
+- Intimação: antecedência mínima em relação à data de comparecimento
+  - **Resposta:** três dias úteis (art. 26, § 2º)
+
+- Intimação: meios pelos quais pode ser efetuada
+  - **Resposta:** ciência no processo, via postal com aviso de recebimento, telegrama ou outro meio que assegure a certeza da ciência do interessado (art. 26, § 3º)
+
+- Intimação de interessados indeterminados, desconhecidos ou com domicílio indefinido: meio
+  - **Resposta:** publicação oficial (art. 26, § 4º)
+
+- Intimação feita sem observância das prescrições legais
+  - **Resposta:** nula (mas o comparecimento do administrado supre a falta ou irregularidade) (art. 26, § 5º)
+
+- Falta ou irregularidade da intimação: o que a supre
+  - **Resposta:** o comparecimento do administrado (art. 26, § 5º)
+
+- Desatendimento da intimação: efeitos
+  - **Resposta:** não importa reconhecimento da verdade dos fatos nem renúncia a direito pelo administrado (art. 27, caput)
+
+- Prosseguimento do processo depois do desatendimento da intimação: garantia do interessado
+  - **Resposta:** o direito de ampla defesa (art. 27, parágrafo único)
+
+- Atos do processo que devem ser objeto de intimação
+  - **Resposta:** os que resultem para o interessado em imposição de deveres, ônus, sanções ou restrição ao exercício de direitos e atividades, e os de outra natureza que sejam de seu interesse (art. 28)
+
+**Ponto de parada — Fim do bloco 1 · seções 7 e 8**
+
+O que ficou sobre a forma dos atos e sobre a intimação?
+
+- Os atos do processo não dependem de forma determinada, salvo quando a lei expressamente a exigir (art. 22, caput).
+- Sem disposição específica, o prazo é de cinco dias (salvo motivo de força maior) (art. 24, caput), e pode ser dilatado até o dobro, mediante comprovada justificação (art. 24, parágrafo único).
+- A intimação respeita a antecedência de três dias úteis (art. 26, § 2º).
+- A intimação irregular é nula (mas o comparecimento do administrado supre a falta ou irregularidade) (art. 26, § 5º).
+- O desatendimento da intimação não importa reconhecimento da verdade dos fatos nem renúncia a direito pelo administrado (art. 27, caput).
+
+## Seção 9 — A instrução
+
+Instruir é reunir o que a decisão precisa. A lei começa por dizer de quem é a iniciativa: as atividades de instrução se realizam de ofício ou mediante impulsão do órgão responsável pelo processo, sem prejuízo do direito dos interessados de propor atuações probatórias (art. 29, caput).
+
+Quem faz constar dos autos os dados necessários à decisão é o órgão competente para a instrução (art. 29, § 1º). Quando o ato de instrução exigir a atuação dos interessados, o modo deve ser o menos oneroso para os interessados (art. 29, § 2º).
+
+Um limite vale para todos: as provas obtidas por meios ilícitos são inadmissíveis no processo administrativo (art. 30).
+
+### Quem prova o quê
+
+A regra: a prova dos fatos alegados cabe ao interessado (sem prejuízo do dever do órgão competente para a instrução e do art. 37) (art. 36).
+
+A exceção que mais pesa na prática: se o interessado declarar que os fatos e dados estão em documentos da própria Administração, ou de outro órgão administrativo, quem os obtém é o órgão competente para a instrução, de ofício (art. 37).
+
+Na fase instrutória e antes da decisão, o interessado pode juntar documentos e pareceres, requerer diligências e perícias e aduzir alegações sobre a matéria do processo (art. 38, caput). O que ele trouxer não pode ser ignorado: os elementos probatórios são considerados na motivação do relatório e da decisão (art. 38, § 1º).
+
+A recusa de prova é excepcional. As provas propostas pelos interessados podem ser recusadas somente quando ilícitas, impertinentes, desnecessárias ou protelatórias (art. 38, § 2º), e a recusa pede decisão fundamentada (art. 38, § 2º).
+
+**No caso de Helena**
+
+O ato que concedeu a gratificação e os contracheques estão nos arquivos do próprio ministério. Basta que ela declare isso: buscar os documentos é dever do órgão da instrução (art. 37).
+
+### Quando a Administração pede algo
+
+Se precisar de informações ou de provas dos interessados ou de terceiros, a Administração expede intimação que menciona data, prazo, forma e condições de atendimento (art. 39, caput).
+
+Não atendida a intimação, há dois caminhos, conforme o que estava em jogo:
+
+- Se era informação ou prova para o processo, o órgão competente pode suprir de ofício a omissão, se entender relevante a matéria (art. 39, parágrafo único), e o dever de decidir subsiste: o órgão não se exime de proferir a decisão (art. 39, parágrafo único).
+- Se eram dados, atuações ou documentos necessários à apreciação de um pedido do próprio interessado, o não atendimento no prazo fixado implica arquivamento do processo (art. 40).
+
+Provas e diligências ordenadas são comunicadas aos interessados com antecedência mínima de três dias úteis (art. 41), e a intimação menciona data, hora e local de realização (art. 41).
+
+**Mude um fato do caso**
+
+Mude um fato: o processo não foi aberto pela Administração. Foi Helena quem pediu uma gratificação, e a Administração lhe pede um documento sem o qual não consegue apreciar o pedido. Ela não entrega no prazo. O que acontece?
+
+**Resposta**
+
+O processo é arquivado: o não atendimento, no prazo fixado, de exigência necessária à apreciação do pedido implica arquivamento do processo (art. 40).
+
+Compare com o caso original. No processo aberto de ofício para cortar a parcela, não há pedido de Helena a apreciar. Se ela não atende a uma intimação, o órgão pode suprir de ofício a omissão, se entender relevante a matéria (art. 39, parágrafo único), e o dever de decidir subsiste: o órgão não se exime de proferir a decisão (art. 39, parágrafo único).
+
+**Teste rápido**
+
+- Atividades de instrução: como se realizam
+  - **Resposta:** de ofício ou mediante impulsão do órgão responsável pelo processo, sem prejuízo do direito dos interessados de propor atuações probatórias (art. 29, caput)
+
+- Dados necessários à decisão: quem os faz constar dos autos
+  - **Resposta:** o órgão competente para a instrução (art. 29, § 1º)
+
+- Atos de instrução que exijam a atuação dos interessados: modo
+  - **Resposta:** o menos oneroso para os interessados (art. 29, § 2º)
+
+- Provas obtidas por meios ilícitos
+  - **Resposta:** inadmissíveis no processo administrativo (art. 30)
+
+- Prova dos fatos alegados pelo interessado: a quem cabe
+  - **Resposta:** ao interessado (sem prejuízo do dever do órgão competente para a instrução e do art. 37) (art. 36)
+
+- Documentos da própria Administração ou de outro órgão em que o interessado declara estarem os fatos e dados: quem os obtém
+  - **Resposta:** o órgão competente para a instrução, de ofício (art. 37)
+
+- O que o interessado pode fazer na fase instrutória, antes da decisão
+  - **Resposta:** juntar documentos e pareceres, requerer diligências e perícias e aduzir alegações sobre a matéria do processo (art. 38, caput)
+
+- Elementos probatórios: onde devem ser considerados
+  - **Resposta:** na motivação do relatório e da decisão (art. 38, § 1º)
+
+- Provas propostas pelos interessados: quando podem ser recusadas
+  - **Resposta:** somente quando ilícitas, impertinentes, desnecessárias ou protelatórias (art. 38, § 2º)
+
+- Recusa de provas propostas pelos interessados: forma
+  - **Resposta:** decisão fundamentada (art. 38, § 2º)
+
+- Intimação para prestar informações ou apresentar provas (interessados ou terceiros): o que menciona
+  - **Resposta:** data, prazo, forma e condições de atendimento (art. 39, caput)
+
+- Intimação para informações ou provas não atendida: o que o órgão competente pode fazer
+  - **Resposta:** suprir de ofício a omissão, se entender relevante a matéria (art. 39, parágrafo único)
+
+- Intimação para informações ou provas não atendida: dever de decidir
+  - **Resposta:** subsiste: o órgão não se exime de proferir a decisão (art. 39, parágrafo único)
+
+- Dados, atuações ou documentos necessários à apreciação do pedido, solicitados ao interessado e não apresentados no prazo fixado pela Administração: consequência
+  - **Resposta:** arquivamento do processo (art. 40)
+
+- Intimação de prova ou diligência ordenada: antecedência mínima
+  - **Resposta:** três dias úteis (art. 41)
+
+- Intimação de prova ou diligência ordenada: o que menciona
+  - **Resposta:** data, hora e local de realização (art. 41)
+
+### Ouvir quem não é parte
+
+Três instrumentos abrem o processo para fora.
+
+- **Consulta pública.** Quem a abre é o órgão competente, mediante despacho motivado (art. 31, caput), e ela supõe: assunto de interesse geral; abertura antes da decisão do pedido; ausência de prejuízo para a parte interessada (art. 31, caput). A abertura é divulgada pelos meios oficiais, para que pessoas físicas ou jurídicas possam examinar os autos (art. 31, § 1º), e o prazo para alegações escritas é o que se fixar ao divulgar a abertura (art. 31, § 1º).
+- **Audiência pública.** Pode ser realizada antes da decisão, a juízo da autoridade, diante da relevância da questão (art. 32).
+- **Outros meios de participação.** Os órgãos e entidades podem estabelecê-los em matéria relevante, diretamente ou por meio de organizações e associações legalmente reconhecidas (art. 33).
+
+Os resultados de todos eles são apresentados com a indicação do procedimento adotado (art. 34).
+
+**Cuidado**
+
+Quem comparece à consulta pública não vira parte. Quanto à condição de interessado, o comparecimento não a confere, por si (art. 31, § 2º). O que ele dá é outro direito: obter da Administração resposta fundamentada, que pode ser comum a todas as alegações substancialmente iguais (art. 31, § 2º).
+
+Quando é preciso ouvir outros órgãos ou entidades administrativas, a audiência pode ser feita em reunião conjunta, com titulares ou representantes dos órgãos competentes, lavrando-se ata, a ser juntada aos autos (art. 35).
+
+### Pareceres e laudos
+
+Se um órgão consultivo tem de ser ouvido, o parecer sai no prazo máximo de quinze dias (salvo norma especial ou comprovada necessidade de maior prazo) (art. 42, caput).
+
+E se não sair? A resposta depende de uma palavra:
+
+- Parecer obrigatório e **vinculante**: o processo não terá seguimento até a apresentação do parecer (responsabiliza-se quem der causa ao atraso) (art. 42, § 1º).
+- Parecer obrigatório e **não vinculante**: o processo pode prosseguir e ser decidido com sua dispensa (sem prejuízo da responsabilidade de quem se omitiu) (art. 42, § 2º).
+
+Para os laudos técnicos que um ato normativo manda obter antes, a saída é outra: o órgão responsável pela instrução solicita laudo técnico a outro órgão de qualificação e capacidade técnica equivalentes (art. 43).
+
+**Resposta com erro intencional · ache o erro**
+
+“Se o parecer obrigatório não chega no prazo, o processo para: a Administração não pode decidir sem ele, e responde quem deu causa ao atraso.”
+
+**Resposta**
+
+A frase só vale para metade dos casos. Ela descreve o parecer obrigatório e vinculante: o processo não terá seguimento até a apresentação do parecer (responsabiliza-se quem der causa ao atraso) (art. 42, § 1º). Omite o obrigatório e não vinculante, em que o processo pode prosseguir e ser decidido com sua dispensa (sem prejuízo da responsabilidade de quem se omitiu) (art. 42, § 2º).
+
+A versão correta separa os dois: o vinculante trava o processo; o não vinculante, não.
+
+### O fim da instrução
+
+Encerrada a instrução, o interessado tem o direito de manifestar-se no prazo máximo de dez dias (salvo outro prazo legalmente fixado) (art. 44).
+
+Os interessados têm direito a vista do processo e obtenção de certidões ou cópias reprográficas dos dados e documentos que o integram (ressalvados os de terceiros protegidos por sigilo ou pelo direito à privacidade, à honra e à imagem) (art. 46).
+
+Se o órgão que instruiu não é o competente para a decisão final, ele elabora relatório, formula proposta de decisão e encaminha o processo à autoridade competente (art. 47).
+
+### Agir sem ouvir antes
+
+Há uma hipótese em que a Administração pode agir sem ouvir antes: as providências acauteladoras sem a prévia manifestação do interessado cabem em caso de risco iminente, motivadamente (art. 45).
+
+**Responda antes de abrir**
+
+A área de pessoal quer suspender o pagamento da gratificação de Helena já neste mês, antes de ouvi-la, como providência acauteladora. O que ela precisa demonstrar?
+
+**Resposta**
+
+Duas coisas, que a lei põe juntas: a providência sem manifestação prévia cabe em caso de risco iminente, motivadamente (art. 45). É preciso apontar o risco iminente e motivar o ato.
+
+**Leitura do autor · inferência**
+
+Um pagamento que corre há anos não se descreve com facilidade como risco iminente: o que há de novo é a opinião da Administração sobre ele, não um perigo que surgiu agora. O texto não resolve o caso; dá o critério com que ele se discute.
+
+**Teste rápido**
+
+- Consulta pública: quem pode abri-la e por qual ato
+  - **Resposta:** o órgão competente, mediante despacho motivado (art. 31, caput)
+
+- Consulta pública: pressupostos
+  - **Resposta:** assunto de interesse geral; abertura antes da decisão do pedido; ausência de prejuízo para a parte interessada (art. 31, caput)
+
+- Abertura da consulta pública: divulgação
+  - **Resposta:** pelos meios oficiais, para que pessoas físicas ou jurídicas possam examinar os autos (art. 31, § 1º)
+
+- Consulta pública: prazo para oferecimento de alegações escritas
+  - **Resposta:** o que se fixar ao divulgar a abertura (art. 31, § 1º)
+
+- Comparecimento à consulta pública e condição de interessado do processo
+  - **Resposta:** não a confere, por si (art. 31, § 2º)
+
+- Comparecimento à consulta pública: direito que confere
+  - **Resposta:** obter da Administração resposta fundamentada, que pode ser comum a todas as alegações substancialmente iguais (art. 31, § 2º)
+
+- Audiência pública: quando pode ser realizada
+  - **Resposta:** antes da decisão, a juízo da autoridade, diante da relevância da questão (art. 32)
+
+- Outros meios de participação de administrados: quando os órgãos e entidades administrativas podem estabelecê-los, e como
+  - **Resposta:** em matéria relevante, diretamente ou por meio de organizações e associações legalmente reconhecidas (art. 33)
+
+- Resultados da consulta, da audiência pública e de outros meios de participação: como apresentá-los
+  - **Resposta:** com a indicação do procedimento adotado (art. 34)
+
+- Audiência de outros órgãos ou entidades necessária à instrução: como pode ser realizada
+  - **Resposta:** em reunião conjunta, com titulares ou representantes dos órgãos competentes, lavrando-se ata, a ser juntada aos autos (art. 35)
+
+- Parecer de órgão consultivo de oitiva obrigatória: prazo máximo para emissão
+  - **Resposta:** quinze dias (salvo norma especial ou comprovada necessidade de maior prazo) (art. 42, caput)
+
+- Parecer obrigatório e vinculante não emitido no prazo: efeito no processo
+  - **Resposta:** o processo não terá seguimento até a apresentação do parecer (responsabiliza-se quem der causa ao atraso) (art. 42, § 1º)
+
+- Parecer obrigatório e não vinculante não emitido no prazo: efeito no processo
+  - **Resposta:** o processo pode prosseguir e ser decidido com sua dispensa (sem prejuízo da responsabilidade de quem se omitiu) (art. 42, § 2º)
+
+- Laudo técnico prévio exigido por ato normativo e não entregue no prazo assinalado: providência
+  - **Resposta:** o órgão responsável pela instrução solicita laudo técnico a outro órgão de qualificação e capacidade técnica equivalentes (art. 43)
+
+- Manifestação do interessado, encerrada a instrução: prazo máximo
+  - **Resposta:** dez dias (salvo outro prazo legalmente fixado) (art. 44)
+
+- Providências acauteladoras sem a prévia manifestação do interessado: quando e como a Administração Pública pode adotá-las
+  - **Resposta:** em caso de risco iminente, motivadamente (art. 45)
+
+- Direitos dos interessados quanto aos autos
+  - **Resposta:** vista do processo e obtenção de certidões ou cópias reprográficas dos dados e documentos que o integram (ressalvados os de terceiros protegidos por sigilo ou pelo direito à privacidade, à honra e à imagem) (art. 46)
+
+- Vista e cópias dos autos: ressalva
+  - **Resposta:** dados e documentos de terceiros protegidos por sigilo ou pelo direito à privacidade, à honra e à imagem (art. 46)
+
+- Órgão de instrução sem competência para a decisão final: o que faz
+  - **Resposta:** elabora relatório, formula proposta de decisão e encaminha o processo à autoridade competente (art. 47)
+
+**Ponto de parada — Fim do bloco 2 · seção 9**
+
+O que ficou sobre a instrução?
+
+- As provas obtidas por meios ilícitos são inadmissíveis no processo administrativo (art. 30).
+- A prova dos fatos alegados cabe ao interessado (sem prejuízo do dever do órgão competente para a instrução e do art. 37) (art. 36); os documentos que estão na própria Administração, quem obtém é o órgão competente para a instrução, de ofício (art. 37).
+- A recusa de prova proposta pelo interessado cabe somente quando ilícitas, impertinentes, desnecessárias ou protelatórias (art. 38, § 2º).
+- Exigência necessária à apreciação do pedido, não atendida no prazo: arquivamento do processo (art. 40).
+- Parecer obrigatório e vinculante fora do prazo: o processo não terá seguimento até a apresentação do parecer (responsabiliza-se quem der causa ao atraso) (art. 42, § 1º).
+- Encerrada a instrução, o interessado se manifesta em até dez dias (salvo outro prazo legalmente fixado) (art. 44).
+- Providência acauteladora sem ouvir antes: em caso de risco iminente, motivadamente (art. 45).
+
+## Seção 10 — Decidir: o dever, o prazo e os motivos
+
+A Administração não pode se calar. Nos processos, e também sobre solicitações ou reclamações em matéria de sua competência, ela tem o dever de emitir decisão, explicitamente (art. 48).
+
+O prazo corre do fim da instrução: até trinta dias (salvo prorrogação por igual período, expressamente motivada) (art. 49).
+
+### Quando é preciso dizer por quê
+
+Os atos administrativos devem ser motivados, com a indicação de os fatos e os fundamentos jurídicos (art. 50, caput), nas hipóteses que a lei lista. São motivados:
+
+- os que neguem, limitem ou afetem direitos ou interesses (art. 50, I);
+- os que imponham ou agravem deveres, encargos ou sanções (art. 50, II);
+- os que decidam processos administrativos de concurso ou seleção pública (art. 50, III);
+- os que dispensem ou declarem a inexigibilidade de processo licitatório (art. 50, IV);
+- os que decidam recursos administrativos (art. 50, V);
+- os que decorram de reexame de ofício (art. 50, VI);
+- os que deixem de aplicar jurisprudência firmada sobre a questão ou discrepem de pareceres, laudos, propostas e relatórios oficiais (art. 50, VII);
+- os que importem anulação, revogação, suspensão ou convalidação de ato administrativo (art. 50, VIII).
+
+A motivação deve ser explícita, clara e congruente (art. 50, § 1º). A que só declara concordância com pareceres, informações, decisões ou propostas anteriores é admitida; esses documentos passam a ser parte integrante do ato (art. 50, § 1º). O meio mecânico que reproduz os fundamentos das decisões pode ser usado na solução de vários assuntos da mesma natureza, desde que não prejudique direito ou garantia dos interessados (art. 50, § 2º). E a motivação das decisões de órgãos colegiados e comissões, ou das decisões orais, consta na respectiva ata ou em termo escrito (art. 50, § 3º).
+
+**Explique com as suas palavras**
+
+Ponto de partida: a decisão que cortar a gratificação de Helena vai anular um ato que a favorecia. Explique por que essa decisão cai, por mais de um caminho, no dever de motivar.
+
+**Resposta**
+
+Pelo menos dois incisos a alcançam. Ela é um ato que afeta direitos ou interesses (art. 50, I). E é um ato que importa anulação de ato administrativo (art. 50, VIII). A motivação terá de ser explícita, clara e congruente (art. 50, § 1º) e indicar os fatos e os fundamentos jurídicos (art. 50, caput).
+
+**Resposta com erro intencional · ache o erro**
+
+“A decisão pode ser motivada com um simples ‘de acordo com o parecer’. Nesse caso o parecer serve só de referência e não integra o ato.”
+
+**Resposta**
+
+A primeira frase está certa: a motivação por concordância é admitida; esses documentos passam a ser parte integrante do ato (art. 50, § 1º). O erro está na segunda: os fundamentos a que a decisão adere passam a ser parte integrante do ato.
+
+**Teste rápido**
+
+- Dever da Administração nos processos e sobre solicitações ou reclamações em matéria de sua competência
+  - **Resposta:** emitir decisão, explicitamente (art. 48)
+
+- Prazo da Administração para decidir, concluída a instrução
+  - **Resposta:** até trinta dias (salvo prorrogação por igual período, expressamente motivada) (art. 49)
+
+- Prazo para decidir depois da instrução: prorrogação
+  - **Resposta:** por igual período, expressamente motivada (art. 49)
+
+- Motivação obrigatória: o que deve indicar
+  - **Resposta:** os fatos e os fundamentos jurídicos (art. 50, caput)
+
+- Motivação obrigatória, hipótese do inciso I: atos quanto a direitos ou interesses
+  - **Resposta:** os que neguem, limitem ou afetem direitos ou interesses (art. 50, I)
+
+- Motivação obrigatória, hipótese do inciso II: atos quanto a deveres, encargos ou sanções
+  - **Resposta:** os que imponham ou agravem deveres, encargos ou sanções (art. 50, II)
+
+- Motivação obrigatória, hipótese do inciso III: concurso ou seleção pública
+  - **Resposta:** os que decidam processos administrativos de concurso ou seleção pública (art. 50, III)
+
+- Motivação obrigatória, hipótese do inciso IV: processo licitatório
+  - **Resposta:** os que dispensem ou declarem a inexigibilidade de processo licitatório (art. 50, IV)
+
+- Motivação obrigatória, hipótese do inciso V: recursos administrativos
+  - **Resposta:** os que decidam recursos administrativos (art. 50, V)
+
+- Motivação obrigatória, hipótese do inciso VI: reexame
+  - **Resposta:** os que decorram de reexame de ofício (art. 50, VI)
+
+- Motivação obrigatória, hipótese do inciso VII: afastamento de jurisprudência ou de manifestações técnicas oficiais
+  - **Resposta:** os que deixem de aplicar jurisprudência firmada sobre a questão ou discrepem de pareceres, laudos, propostas e relatórios oficiais (art. 50, VII)
+
+- Motivação obrigatória, hipótese do inciso VIII: atos que incidem sobre outro ato administrativo
+  - **Resposta:** os que importem anulação, revogação, suspensão ou convalidação de ato administrativo (art. 50, VIII)
+
+- Motivação: qualidades exigidas
+  - **Resposta:** explícita, clara e congruente (art. 50, § 1º)
+
+- Motivação por concordância com fundamentos de pareceres, informações, decisões ou propostas anteriores
+  - **Resposta:** admitida; esses documentos passam a ser parte integrante do ato (art. 50, § 1º)
+
+- Meio mecânico que reproduza os fundamentos das decisões: quando pode ser usado
+  - **Resposta:** na solução de vários assuntos da mesma natureza, desde que não prejudique direito ou garantia dos interessados (art. 50, § 2º)
+
+- Motivação de decisões de órgãos colegiados e comissões, ou de decisões orais: onde consta
+  - **Resposta:** na respectiva ata ou em termo escrito (art. 50, § 3º)
+
+### A decisão coordenada, em resumo
+
+A Lei nº 14.210, de 2021, incluiu na lei um instrumento para o caso em que várias áreas precisam decidir juntas. Ele vale no âmbito de a Administração Pública federal (art. 49-A, caput), para decisões que exijam a participação de 3 (três) ou mais setores, órgãos ou entidades (art. 49-A, caput), e pode ser adotado quando justificável pela relevância da matéria e houver discordância que prejudique a celeridade do processo decisório (incisos I e II, ligados por “e”) (art. 49-A, caput, I e II).
+
+A lei a define como instância interinstitucional ou intersetorial que atua de forma compartilhada para simplificar o processo, com participação concomitante de todas as autoridades e agentes decisórios e dos responsáveis pela instrução técnico-jurídica (art. 49-A, § 1º). Ao adotá-la, observa-se a natureza do objeto e a compatibilidade do procedimento e de sua formalização com a legislação pertinente (art. 49-A, § 1º).
+
+- Ela obedece aos princípios de legalidade, eficiência e transparência (art. 49-A, § 5º) e usa, sempre que necessário, a simplificação do procedimento e a concentração das instâncias decisórias (art. 49-A, § 5º).
+- Quanto à responsabilidade originária de cada órgão ou autoridade envolvida, a decisão coordenada não a exclui (art. 49-A, § 4º).
+- Ela não se aplica a três tipos de processo: os de licitação, os relacionados ao poder sancionador e aqueles em que estejam envolvidas autoridades de Poderes distintos (art. 49-A, § 6º, I a III).
+- Os interessados podem participar habilitando-se, na qualidade de ouvintes (art. 49-B, caput). Quem defere a participação na reunião é a autoridade responsável pela convocação da decisão coordenada (art. 49-B, parágrafo único), em decisão irrecorrível (art. 49-B, parágrafo único). Quanto ao direito a voz, a participação pode incluí-lo (art. 49-B, parágrafo único).
+- A forma de intimação dos participantes é a do art. 26 da Lei (art. 49-D).
+- Cada participante prepara um documento: quem o elabora é cada órgão ou entidade participante, sobre o tema de sua competência (art. 49-E, caput), e ele aborda a questão objeto da decisão coordenada e eventuais precedentes (art. 49-E, parágrafo único).
+- O dissenso se manifesta durante as reuniões, de forma fundamentada, com as propostas de solução e de alteração necessárias (art. 49-F, caput). Matéria estranha ao objeto da convocação não pode ser arguida (art. 49-F, parágrafo único).
+- A conclusão dos trabalhos é consolidada em ata (art. 49-G, caput). A ata registra, dos debates, relato sobre os itens da pauta, síntese dos fundamentos aduzidos e síntese das teses pertinentes ao objeto da convocação (art. 49-G, caput, I a III); e, dos resultados, orientações, diretrizes, soluções ou propostas de atos governamentais; posicionamento dos participantes para futura atuação em matéria idêntica ou similar; decisão de cada órgão ou entidade na matéria de sua competência (art. 49-G, caput, IV a VI).
+- A fundamentação da decisão de cada autoridade pode ser complementada até a assinatura da ata (art. 49-G, § 1º).
+- A ata é publicada por extrato, no Diário Oficial da União (art. 49-G, § 3º), e do extrato consta o registro do inciso IV do caput, os dados identificadores da decisão coordenada e o órgão e o local em que se encontra a ata em inteiro teor (art. 49-G, § 3º).
+
+**Cuidado**
+
+- Os dois requisitos do caput são cumulativos: relevância da matéria *e* discordância que prejudique a celeridade (art. 49-A, caput, I e II).
+- O interessado entra como ouvinte; a voz é possibilidade, não garantia (art. 49-B, caput) (art. 49-B, parágrafo único).
+- A decisão coordenada não funde responsabilidades: a ata registra a decisão de cada órgão ou entidade na matéria da sua competência (art. 49-A, § 4º) (art. 49-G, caput, IV a VI).
+
+**Em Curitiba**
+
+**Em Curitiba — prazo para decidir**
+
+Concluída a instrução. Municipal: 30 dias úteis (permitida a prorrogação devidamente motivada) (art. 43, caput — Lei nº 16.466/2024 (Curitiba)). Federal: até trinta dias (salvo prorrogação por igual período, expressamente motivada) (art. 49). O número é o mesmo; a contagem, não: a municipal conta em dias úteis, e na federal os prazos em dias se contam de modo contínuo (art. 66, § 2º).
+
+**Armadilha.** Contar em dias corridos o prazo municipal de decisão.
+
+**Em Curitiba — limite da prorrogação**
+
+Municipal: a decisão não pode ultrapassar o prazo total de 6 meses (art. 43, caput — Lei nº 16.466/2024 (Curitiba)). Federal: a prorrogação é por igual período, expressamente motivada (art. 49).
+
+**Armadilha.** Importar o limite federal da prorrogação: a municipal permite prorrogar com motivação e fixa só o teto total.
+
+**Teste rápido**
+
+- Decisão coordenada: âmbito em que a Lei a prevê
+  - **Resposta:** a Administração Pública federal (art. 49-A, caput)
+
+- Decisão coordenada: participação que a decisão administrativa deve exigir
+  - **Resposta:** 3 (três) ou mais setores, órgãos ou entidades (art. 49-A, caput)
+
+- Decisão coordenada: circunstâncias cumulativas dos incisos I e II em que pode ser adotada
+  - **Resposta:** quando justificável pela relevância da matéria e houver discordância que prejudique a celeridade do processo decisório (incisos I e II, ligados por “e”) (art. 49-A, caput, I e II)
+
+- Decisão coordenada: definição legal
+  - **Resposta:** instância interinstitucional ou intersetorial que atua de forma compartilhada para simplificar o processo, com participação concomitante de todas as autoridades e agentes decisórios e dos responsáveis pela instrução técnico-jurídica (art. 49-A, § 1º)
+
+- Decisão coordenada: o que se observa ao adotá-la
+  - **Resposta:** a natureza do objeto e a compatibilidade do procedimento e de sua formalização com a legislação pertinente (art. 49-A, § 1º)
+
+- Decisão coordenada e responsabilidade originária de cada órgão ou autoridade envolvida
+  - **Resposta:** não a exclui (art. 49-A, § 4º)
+
+- Decisão coordenada: princípios que obedecerá
+  - **Resposta:** legalidade, eficiência e transparência (art. 49-A, § 5º)
+
+- Decisão coordenada: o que utiliza sempre que necessário
+  - **Resposta:** a simplificação do procedimento e a concentração das instâncias decisórias (art. 49-A, § 5º)
+
+- Decisão coordenada: processos administrativos a que não se aplica
+  - **Resposta:** os de licitação, os relacionados ao poder sancionador e aqueles em que estejam envolvidas autoridades de Poderes distintos (art. 49-A, § 6º, I a III)
+
+- Interessados do art. 9º na decisão coordenada: como podem participar
+  - **Resposta:** habilitando-se, na qualidade de ouvintes (art. 49-B, caput)
+
+- Participação na reunião da decisão coordenada: quem a defere
+  - **Resposta:** a autoridade responsável pela convocação da decisão coordenada (art. 49-B, parágrafo único)
+
+- Decisão que defere a participação na reunião da decisão coordenada: recurso
+  - **Resposta:** irrecorrível (art. 49-B, parágrafo único)
+
+- Participação deferida na reunião da decisão coordenada: direito a voz
+  - **Resposta:** pode incluí-lo (art. 49-B, parágrafo único)
+
+- Participantes da decisão coordenada: forma de intimação
+  - **Resposta:** a do art. 26 da Lei (art. 49-D)
+
+- Documento específico na decisão coordenada: quem o elabora
+  - **Resposta:** cada órgão ou entidade participante, sobre o tema de sua competência (art. 49-E, caput)
+
+- Documento específico do participante da decisão coordenada: o que aborda
+  - **Resposta:** a questão objeto da decisão coordenada e eventuais precedentes (art. 49-E, parágrafo único)
+
+- Dissenso na decisão coordenada: quando e como se manifesta
+  - **Resposta:** durante as reuniões, de forma fundamentada, com as propostas de solução e de alteração necessárias (art. 49-F, caput)
+
+- Decisão coordenada: matéria estranha ao objeto da convocação
+  - **Resposta:** não pode ser arguida (art. 49-F, parágrafo único)
+
+- Conclusão dos trabalhos da decisão coordenada: onde é consolidada
+  - **Resposta:** em ata (art. 49-G, caput)
+
+- Ata da decisão coordenada: o que registra dos debates (incisos I a III)
+  - **Resposta:** relato sobre os itens da pauta, síntese dos fundamentos aduzidos e síntese das teses pertinentes ao objeto da convocação (art. 49-G, caput, I a III)
+
+- Ata da decisão coordenada: o que registra dos resultados (incisos IV a VI)
+  - **Resposta:** orientações, diretrizes, soluções ou propostas de atos governamentais; posicionamento dos participantes para futura atuação em matéria idêntica ou similar; decisão de cada órgão ou entidade na matéria de sua competência (art. 49-G, caput, IV a VI)
+
+- Fundamentação da decisão de autoridade ou agente na decisão coordenada: até quando pode ser complementada
+  - **Resposta:** até a assinatura da ata (art. 49-G, § 1º)
+
+- Ata da decisão coordenada: publicação
+  - **Resposta:** por extrato, no Diário Oficial da União (art. 49-G, § 3º)
+
+- Extrato da ata da decisão coordenada: o que dele consta
+  - **Resposta:** o registro do inciso IV do caput, os dados identificadores da decisão coordenada e o órgão e o local em que se encontra a ata em inteiro teor (art. 49-G, § 3º)
+
+## Seção 11 — Desistir e extinguir
+
+O interessado tem dois atos à sua escolha, e os dois pedem manifestação escrita. Pode desistir do pedido formulado por manifestação escrita, total ou parcial (art. 51, caput). E pode renunciar, mas só a direitos disponíveis (por manifestação escrita) (art. 51, caput).
+
+Havendo vários interessados, a desistência ou a renúncia atinge somente quem a tenha formulado (art. 51, § 1º).
+
+Nem sempre o processo acaba com ela. Quanto ao prosseguimento do processo, a desistência ou a renúncia não o prejudica, se a Administração considerar que o interesse público assim o exige (art. 51, § 2º).
+
+Por fim, o órgão competente pode declarar extinto o processo em duas situações: finalidade exaurida, ou objeto da decisão impossível, inútil ou prejudicado por fato superveniente (art. 52).
+
+**Responda antes de abrir**
+
+Helena, cansada, escreve ao ministério: “desisto do processo”. O processo de revisão da gratificação acaba?
+
+**Resposta**
+
+Não necessariamente, por duas razões. A desistência é do pedido formulado (art. 51, caput), e nesse processo, aberto de ofício, o pedido não é dela. E, mesmo quando há pedido do interessado, a desistência ou a renúncia não o prejudica, se a Administração considerar que o interesse público assim o exige (art. 51, § 2º).
+
+**Teste rápido**
+
+- Desistência do pedido pelo interessado: forma e extensão
+  - **Resposta:** por manifestação escrita, total ou parcial (art. 51, caput)
+
+- Renúncia pelo interessado: objeto
+  - **Resposta:** direitos disponíveis (por manifestação escrita) (art. 51, caput)
+
+- Desistência ou renúncia, havendo vários interessados: alcance
+  - **Resposta:** somente quem a tenha formulado (art. 51, § 1º)
+
+- Desistência ou renúncia do interessado e prosseguimento do processo
+  - **Resposta:** não o prejudica, se a Administração considerar que o interesse público assim o exige (art. 51, § 2º)
+
+- Extinção do processo: hipóteses em que o órgão competente pode declará-la
+  - **Resposta:** finalidade exaurida, ou objeto da decisão impossível, inútil ou prejudicado por fato superveniente (art. 52)
+
+### O caso, até aqui
+
+A linha do tempo do processo de Helena, com o que este capítulo trouxe:
+
+- Ela é intimada com a antecedência de três dias úteis (art. 26, § 2º). Se a intimação falhar e ela comparecer, a falha está suprida (art. 26, § 5º).
+- Na instrução, os documentos que estão no ministério são buscados de ofício (art. 37); ela pode juntar documentos e pedir diligências (art. 38, caput).
+- Encerrada a instrução, ela se manifesta em até dez dias (salvo outro prazo legalmente fixado) (art. 44).
+- A Administração decide em até trinta dias (salvo prorrogação por igual período, expressamente motivada) (art. 49), e a decisão, que anula um ato, tem de ser motivada (art. 50, VIII).
+
+Falta a pergunta que decide tudo, e ela é do capítulo 3: passado tanto tempo, a Administração ainda pode anular? E, se a decisão for contra Helena, a quem ela recorre, e em quanto tempo?
+
+**Ponto de parada — Fim do bloco 3 · seções 10 e 11**
+
+O que ficou sobre a decisão e sobre o fim do processo?
+
+- A Administração tem o dever de emitir decisão, explicitamente (art. 48).
+- Concluída a instrução, o prazo para decidir é de até trinta dias (salvo prorrogação por igual período, expressamente motivada) (art. 49).
+- A motivação deve ser explícita, clara e congruente (art. 50, § 1º); a que adere a um parecer anterior é admitida; esses documentos passam a ser parte integrante do ato (art. 50, § 1º).
+- A decisão coordenada pede a participação de 3 (três) ou mais setores, órgãos ou entidades (art. 49-A, caput) e cabe quando justificável pela relevância da matéria e houver discordância que prejudique a celeridade do processo decisório (incisos I e II, ligados por “e”) (art. 49-A, caput, I e II).
+- A renúncia só alcança direitos disponíveis (por manifestação escrita) (art. 51, caput).
+- Quanto ao prosseguimento do processo, a desistência não o prejudica, se a Administração considerar que o interesse público assim o exige (art. 51, § 2º).
+
+## Limites deste capítulo
+
+- A primeira leitura contou 170 unidades de conteúdo e limites. Destas, 166 conferiam, duas frases iam além da lei e dois limites ficaram sem verificação. Em 30/11/2026, um segundo leitor conferiu a redação corrigida da providência acauteladora e da desistência e releu os limites alterados. A completude do quadro do site de estudo segue sem verificação.
+- Este capítulo não traz jurisprudência nem doutrina: os enunciados coletados para o assunto estão nos capítulos 1 e 3.
+- A camada de Curitiba cobre aqui só o prazo geral, a intimação e o prazo para decidir. O aviso sobre o horário dos atos saiu: o verificador achou imprecisa a "armadilha" desse par, e ela volta quando o dado for corrigido. A instrução e a motivação da lei municipal estão no quadro completo, no site de estudo.
+- A decisão coordenada vem resumida: as regras estão todas, sem caso nem exercício próprio.
+- O caso de Helena é inventado.
+- A lei federal está na redação compilada que o Planalto mostrava em 25/11/2026.
+- Os tempos de leitura são estimativa do gerador, não medida.
+</textarea><p role="status"></p></li>
+<li><h3 id="titulo-processo-federal-3"><a href="processo-federal-3.html">A gratificação pode ser cortada? Anulação, recurso e prazos</a></h3><p class="meta">Cerca de 85 min · Rascunho</p><div class="acoes"><a href="texto/processo-federal-3.md" aria-describedby="titulo-processo-federal-3">Versão em texto</a><button type="button" data-copiar aria-describedby="titulo-processo-federal-3">Copiar para o ChatGPT</button></div><textarea hidden readonly aria-label="Pedido e texto do capítulo para copiar">Trabalhe só com o capítulo colado abaixo. Não invente regras nem complete o texto com outras fontes.
+
+Ofereça três práticas e espere que eu escolha uma delas.
+1. Dê um ponto de partida e peça que eu explique a ideia.
+2. Apresente uma resposta com um único erro anunciado e peça que eu o encontre.
+3. Mude um fato de um caso e pergunte o que muda na conclusão.
+
+Faça uma pergunta curta e exigente por vez. Espere minha resposta antes de seguir. Corrija só o que foi perguntado. Cite o artigo que consta do capítulo ou, se a pergunta tratar de um enunciado, a referência que o acompanha. Se o capítulo não resolver a questão, diga isso.
+
+# A gratificação pode ser cortada? Anulação, recurso e prazos
+
+Rascunho · Lei nº 9.784/1999
+
+A redação deste capítulo aguarda a leitura independente.
+
+O primeiro contracheque de Helena ajuda a decidir se o ministério ainda pode desfazer a concessão. Se ele decidir pelo corte, quem poderá reexaminar a decisão? Vamos seguir o recurso, contar o prazo e ver o que muda quando há uma sanção ou um pedido de prioridade.
+
+## Seção 12 — Anular, revogar ou convalidar
+
+**O caso**
+
+Helena é a analista do ministério que recebe uma gratificação mensal. No caso inventado, o primeiro pagamento chegou em 10 de setembro de 2020. Em 10 de setembro de 2026, a área de pessoal apontou um erro na concessão. A autoridade tomou nesse dia a primeira medida que contestou a validade do ato. Os autos mostram o erro, mas não trazem prova de má-fé de Helena.
+
+Se a concessão era ilegal, basta mostrar o erro para cortar a parcela agora?
+
+Antes de contar o tempo, identifique o motivo da decisão. A Administração deve anular seus próprios atos quando houver vício de legalidade (art. 53). Ela pode revogá-los por conveniência ou oportunidade, respeitados os direitos adquiridos (art. 53).
+
+**Jurisprudência — Súmula 346 do STF**
+
+&gt; “A Administração Pública pode declarar a nulidade dos seus próprios atos.”
+
+publicação em 13/12/1963; Página oficial do STF consultada em 30/11/2026.
+
+**Jurisprudência — Súmula 473 do STF**
+
+&gt; “A administração pode anular seus próprios atos, quando eivados de vícios que os tornam ilegais, porque deles não se originam direitos; ou revogá-los, por motivo de conveniência ou oportunidade, respeitados os direitos adquiridos, e ressalvada, em todos os casos, a apreciação judicial.”
+
+publicação em 10/12/1969; Página oficial do STF consultada em 30/11/2026.
+
+O primeiro enunciado trata da declaração de nulidade pela própria Administração. O segundo distingue os motivos de anular e de revogar e ressalva a apreciação judicial em todos os casos. Para o ato favorável a Helena, a lei traz ainda uma pergunta sobre o tempo.
+
+### O que procurar nos autos
+
+O prazo para anular atos que produzam efeitos favoráveis para os destinatários é decadencial (art. 54, caput). Pela regra geral, o direito decai em cinco anos, contados da data em que os atos foram praticados (salvo comprovada má-fé) (art. 54, caput).
+
+Nos efeitos patrimoniais contínuos, o termo inicial é a percepção do primeiro pagamento (art. 54, § 1º). Também importa o que a autoridade fez dentro do prazo. A lei considera exercício do direito de anular qualquer medida de autoridade administrativa que importe impugnação à validade do ato (art. 54, § 2º).
+
+**Explique com as suas palavras**
+
+O ministério tem o ato de concessão, o primeiro contracheque e o despacho de hoje que contesta a validade da concessão. Explique quais documentos decidem a questão do tempo no caso de Helena.
+
+**Resposta**
+
+**Leitura do autor · inferência**
+
+O primeiro contracheque fixa o início da contagem em setembro de 2020 (art. 54, § 1º). O pagamento mais recente não abre outra contagem. Quando a autoridade impugnou a validade do ato, em setembro de 2026, já havia passado o prazo (art. 54, caput) (art. 54, § 2º). Sem medida anterior nem má-fé comprovada, decaiu o direito de anular aquela concessão. O corte fundado nessa anulação não se sustenta.
+
+O texto exige **má-fé comprovada** para a ressalva (art. 54, caput). Saber que a área de pessoal errou informa como o pagamento começou. Para aplicar a ressalva, seria preciso apurar o que demonstra a má-fé no caso.
+
+**Mude um fato do caso**
+
+Mude apenas a data do despacho que impugnou a validade da concessão. Ele foi assinado em setembro de 2024, e só em setembro de 2026 foi proferida a decisão final. O argumento de que o ministério deixou o prazo passar ainda funciona?
+
+**Resposta**
+
+**Leitura do autor · inferência**
+
+A autoridade já havia impugnado a validade dentro do prazo contado do primeiro pagamento (art. 54, caput) (art. 54, § 1º). O despacho descrito é medida de autoridade administrativa com esse conteúdo (art. 54, § 2º). A data da decisão final, sozinha, já não demonstra decadência. Isso resolve a questão do tempo. O alegado vício de legalidade ainda precisa sustentar a anulação (art. 53).
+
+### Quando se pode aproveitar o ato
+
+Para convalidar, a lei exige defeitos sanáveis, e decisão em que se evidencie que não há lesão ao interesse público nem prejuízo a terceiros (art. 55). Quem pode convalidar é a própria Administração (“poderão ser convalidados”) (art. 55). A autoridade precisa mostrar na decisão por que estão atendidas as condições.
+
+**Resposta com erro intencional · ache o erro**
+
+“A própria Administração deve convalidar o ato se o defeito for sanável e a decisão demonstrar que a convalidação não lesa o interesse público nem prejudica terceiros.”
+
+**Resposta**
+
+O erro está em “deve”. Satisfeitas as condições, a própria Administração **pode** convalidar o ato (art. 55).
+
+### Quando o processo chega ao Tribunal de Contas
+
+**Jurisprudência — Súmula Vinculante 3 do STF**
+
+&gt; “Nos processos perante o Tribunal de Contas da União asseguram-se o contraditório e a ampla defesa quando da decisão puder resultar anulação ou revogação de ato administrativo que beneficie o interessado, excetuada a apreciação da legalidade do ato de concessão inicial de aposentadoria, reforma e pensão.”
+
+publicação em 06/06/2007; Página oficial do STF consultada em 30/11/2026.
+
+O enunciado trata do processo perante o Tribunal de Contas da União. Identifique o efeito possível sobre quem se beneficiou do ato e a ressalva para a apreciação da legalidade da concessão inicial de aposentadoria, reforma e pensão.
+
+**Jurisprudência — Tema 445 de Repercussão Geral do STF**
+
+Incidência do prazo decadencial previsto no art. 54 da Lei 9.784/1999 para a Administração anular ato de concessão de aposentadoria.
+
+&gt; “Em atenção aos princípios da segurança jurídica e da confiança legítima, os Tribunais de Contas estão sujeitos ao prazo de 5 anos para o julgamento da legalidade do ato de concessão inicial de aposentadoria, reforma ou pensão, a contar da chegada do processo à respectiva Corte de Contas.”
+
+Situação, nas palavras da página: Há Repercussão? Sim. Andamento de 05/03/2021: Transitado(a) em julgado 05/03/2021 Certidão de trânsito em julgado.; julgado em 19/02/2020; publicação em 26/05/2020; processo: RE 636553; Página oficial do STF consultada em 30/11/2026.
+
+**Responda antes de abrir**
+
+Em outro caso inventado, a aposentadoria inicial foi concedida em maio, o primeiro pagamento saiu em junho e o processo chegou ao Tribunal de Contas em agosto. De qual desses momentos parte o prazo da tese para a Corte julgar a legalidade da concessão?
+
+**Resposta**
+
+De agosto, quando o processo chegou à respectiva Corte de Contas. A tese cuida do julgamento da legalidade da concessão inicial de aposentadoria, reforma ou pensão pelos Tribunais de Contas. No caso da gratificação, quem examina seu próprio ato é o ministério. A contagem parte do primeiro pagamento (art. 54, § 1º).
+
+**Em Curitiba**
+
+No texto municipal, procure o limite contado da produção do ato, a decadência do direito de anular atos favoráveis e a oportunidade de o destinatário se manifestar.
+
+**Em Curitiba — limite de tempo para anular**
+
+Na municipal, o “salvo se” do art. 52 inclui o inciso I: ultrapassado o prazo de 5 anos, contados da produção do ato (art. 52, I — Lei nº 16.466/2024 (Curitiba)). A regra não distingue ato favorável e não ressalva a má-fé. Na federal, o limite de tempo é o da decadência do art. 54 (cinco anos, contados da data em que os atos foram praticados (salvo comprovada má-fé) (art. 54, caput)), e só para os atos de que decorram efeitos favoráveis aos destinatários. A municipal tem também essa decadência, no art. 53.
+
+**Armadilha.** Ler o art. 52, I, da municipal como cópia do art. 54 da federal.
+
+**Em Curitiba — exceções à decadência**
+
+Municipal: a decadência fica afastada em caso de comprovada má-fé ou ato com ofensa direta à Constituição Federal (art. 53, caput — Lei nº 16.466/2024 (Curitiba)). Federal: a decadência é de cinco anos, contados da data em que os atos foram praticados (salvo comprovada má-fé) (art. 54, caput), e a exceção é só a comprovada má-fé. Só a municipal afasta a decadência no ato com ofensa direta à Constituição Federal.
+
+**Armadilha.** Dizer que, na municipal, só a má-fé afasta a decadência.
+
+**Em Curitiba — ouvir antes o destinatário**
+
+Municipal: ao decidir anular, revogar ou convalidar, a Administração deve assegurar ao destinatário do ato a oportunidade de se manifestar previamente (art. 52, parágrafo único — Lei nº 16.466/2024 (Curitiba)) (art. 52, parágrafo único). Federal: não há regra própria que garanta a manifestação prévia em toda decisão de anular, revogar ou convalidar. A manifestação prévia que ela liga a anular e revogar é a do recurso: pelo art. 64, caput, o órgão que decide o recurso pode, quanto à decisão recorrida, confirmá-la, modificá-la, anulá-la ou revogá-la, total ou parcialmente (se a matéria for de sua competência) (art. 64, caput); se daí puder decorrer gravame à situação do recorrente, é preciso cientificar o recorrente, para que formule suas alegações antes da decisão (art. 64, parágrafo único). Essa regra vale, portanto, para a anulação e a revogação da decisão recorrida, só quando delas puder decorrer gravame ao recorrente, e não para a convalidação, que o art. 64 não prevê. Fora daí, resta o direito geral do administrado de formular alegações e apresentar documentos (art. 3º, III): antes da decisão; o órgão competente deve considerá-los (art. 3º, III). O art. 38, caput, dá o mesmo ao interessado na fase instrutória, e o destinatário do ato, cujos direitos a decisão pode afetar, é interessado mesmo sem ter iniciado o processo (art. 9º, II).
+
+**Armadilha.** Dizer que só a municipal ouve antes da decisão: a federal tem o direito geral de alegar antes de decidir e, no recurso de cuja decisão possa decorrer gravame à situação do recorrente, manda cientificar o recorrente, para que formule suas alegações antes da decisão (art. 64, parágrafo único); o que ela não tem é a regra própria que garanta ao destinatário a manifestação prévia em toda decisão de anular, revogar ou convalidar. Outro erro: levar para a municipal a condição do gravame, que o art. 52, parágrafo único, não põe.
+
+**Em Curitiba**
+
+E se mudou a interpretação da norma? Na lei federal a aplicação retroativa de nova interpretação é vedada (art. 2º, parágrafo único, XIII). Veja como a lei municipal trata a situação já constituída e a passagem para uma orientação nova.
+
+**Em Curitiba — mudança de orientação**
+
+Na municipal, a revisão da validade de atos já completados leva em conta as orientações gerais da época; mudança posterior de orientação geral não invalida situações plenamente constituídas (art. 59, caput — Lei nº 16.466/2024 (Curitiba)). Na federal, pelo critério do art. 2º, parágrafo único, XIII, a aplicação retroativa de nova interpretação é vedada (art. 2º, parágrafo único, XIII). As duas protegem o passado da nova leitura da norma, com fórmulas diferentes: a municipal fala de orientações gerais e de situações plenamente constituídas; a federal, de nova interpretação.
+
+**Armadilha.** Citar na municipal a fórmula federal da vedação da aplicação retroativa de nova interpretação, que ela não usa.
+
+**Em Curitiba — interpretação nova**
+
+Na municipal, diante de interpretação ou orientação nova sobre norma de conteúdo indeterminado que imponha novo dever ou condicionamento: a decisão deve prever regime de transição, quando indispensável (art. 68 — Lei nº 16.466/2024 (Curitiba)). Na federal, a aplicação retroativa de nova interpretação é vedada (art. 2º, parágrafo único, XIII). Os dois dispositivos cuidam de momentos diferentes: o art. 68 da municipal, da passagem para o novo dever (o regime de transição); o art. 2º, parágrafo único, XIII, da federal, do que veio antes da nova interpretação. A municipal também protege o que veio antes, em outro artigo: o art. 59 (par da mudança de orientação).
+
+**Teste rápido**
+
+- Atos próprios eivados de vício de legalidade: conduta da Administração
+  - **Resposta:** dever de anulá-los (“deve anular”) (art. 53)
+
+- Revogação dos próprios atos: motivo e limite
+  - **Resposta:** conveniência ou oportunidade, respeitados os direitos adquiridos (“pode revogá-los”) (art. 53)
+
+- Direito da Administração de anular atos de que decorram efeitos favoráveis para os destinatários: prazo
+  - **Resposta:** cinco anos, contados da data em que os atos foram praticados (salvo comprovada má-fé) (art. 54, caput)
+
+- Prazo para anular atos de que decorram efeitos favoráveis para os destinatários: natureza
+  - **Resposta:** decadencial (o direito “decai”) (art. 54, caput)
+
+- Decadência do direito de anular, no caso de efeitos patrimoniais contínuos: termo inicial
+  - **Resposta:** a percepção do primeiro pagamento (art. 54, § 1º)
+
+- Exercício do direito de anular, para os fins do art. 54
+  - **Resposta:** qualquer medida de autoridade administrativa que importe impugnação à validade do ato (art. 54, § 2º)
+
+- Convalidação: requisitos
+  - **Resposta:** defeitos sanáveis, e decisão em que se evidencie que não há lesão ao interesse público nem prejuízo a terceiros (art. 55)
+
+- Convalidação de atos com defeitos sanáveis: quem convalida
+  - **Resposta:** a própria Administração (“poderão ser convalidados”) (art. 55)
+
+**Ponto de parada — A concessão da gratificação**
+
+Reconstrua o caso desde o primeiro contracheque. O que teria de mudar para que a conclusão sobre o tempo fosse outra?
+
+- A Administração deve anular seus atos com vício de legalidade (art. 53). Pode revogar por conveniência ou oportunidade, respeitados os direitos adquiridos (“pode revogá-los”) (art. 53).
+- Para o ato favorável, o prazo geral é de cinco anos, contados da data em que os atos foram praticados (salvo comprovada má-fé) (art. 54, caput).
+- Nos efeitos patrimoniais contínuos, o termo inicial é a percepção do primeiro pagamento (art. 54, § 1º).
+- O exercício do direito de anular se reconhece por qualquer medida de autoridade administrativa que importe impugnação à validade do ato (art. 54, § 2º).
+- A ressalva depende de má-fé comprovada (art. 54, caput).
+- A própria Administração pode convalidar o ato com defeito sanável se a decisão evidenciar que isso não lesa o interesse público nem prejudica terceiros (art. 55).
+
+## Seção 13 — Recorrer de uma decisão e rever uma sanção
+
+No caso inventado, suponha que o ministério decidisse cortar a gratificação. Helena quer que a decisão seja reexaminada. Das decisões administrativas cabe recurso por razões de legalidade e de mérito (art. 56, caput).
+
+Helena deve dirigir seu recurso à autoridade que proferiu a decisão (art. 56, § 1º). Quem decidiu tem cinco dias (art. 56, § 1º) para reconsiderar. Se não reconsiderar nesse prazo, deverá encaminhar o recurso à autoridade superior (art. 56, § 1º). O recurso tramita no máximo por três instâncias (salvo disposição legal diversa) (art. 57).
+
+O recurso é interposto por requerimento em que o recorrente expõe os fundamentos do pedido de reexame (art. 60). O recorrente pode juntar os documentos que julgar convenientes (art. 60).
+
+### Quem pode recorrer
+
+- Podem recorrer os titulares de direitos e interesses que forem parte no processo (art. 58, I) e aqueles cujos direitos ou interesses forem indiretamente afetados pela decisão recorrida (art. 58, II).
+- No tocante a direitos e interesses coletivos, podem recorrer as organizações e associações representativas (art. 58, III). Quanto a direitos ou interesses difusos, os cidadãos ou associações (art. 58, IV).
+
+A interposição de recurso independe de caução, salvo exigência legal (art. 56, § 2º). Observe o que os tribunais dizem especificamente sobre a exigência de depósito ou arrolamento prévio para admitir um recurso.
+
+**Jurisprudência — Súmula Vinculante 21 do STF**
+
+&gt; “É inconstitucional a exigência de depósito ou arrolamento prévios de dinheiro ou bens para admissibilidade de recurso administrativo.”
+
+publicação em 10/11/2009; Página oficial do STF consultada em 30/11/2026.
+
+**Jurisprudência — Súmula 373 do STJ**
+
+&gt; “É ilegítima a exigência de depósito prévio para admissibilidade de recurso administrativo.”
+
+Página oficial do STJ consultada em 30/11/2026.
+
+### Prazos e efeito do recurso
+
+- **Interposição.** O recorrente tem dez dias, contados a partir da ciência ou divulgação oficial da decisão recorrida (salvo disposição legal específica) (art. 59, caput).
+- **Julgamento.** O prazo máximo é de trinta dias, a partir do recebimento dos autos pelo órgão competente (quando a lei não fixar prazo diferente) (art. 59, § 1º). Pode ser prorrogado por igual período, ante justificativa explícita (art. 59, § 2º).
+- **Alegações dos demais interessados.** Depois da interposição, o órgão competente para conhecer do recurso (art. 62) deve intimá-los para que apresentem alegações em cinco dias úteis (art. 62).
+
+O recurso não tem efeito suspensivo, salvo disposição legal em contrário (art. 61, caput). Havendo justo receio de prejuízo de difícil ou incerta reparação decorrente da execução (art. 61, parágrafo único), pode dar efeito suspensivo ao recurso a autoridade recorrida ou a imediatamente superior, de ofício ou a pedido (art. 61, parágrafo único).
+
+### O que o órgão pode decidir
+
+O recurso não será conhecido nas hipóteses de interposição fora do prazo, perante órgão incompetente, por quem não seja legitimado ou após exaurida a esfera administrativa (art. 63, I a IV). Se o recurso foi interposto perante órgão incompetente, deve-se indicar ao recorrente a autoridade competente (art. 63, § 1º). O prazo para recorrer é devolvido ao recorrente (art. 63, § 1º). Quanto ao ato ilegal, o não conhecimento do recurso não impede a revisão de ofício, desde que não ocorrida preclusão administrativa (art. 63, § 2º).
+
+O que pode o órgão que julga o recurso fazer com a decisão recorrida? Pode confirmá-la, modificá-la, anulá-la ou revogá-la, total ou parcialmente (se a matéria for de sua competência) (art. 64, caput). Se daí puder decorrer gravame à situação do recorrente, o órgão deve cientificar o recorrente, para que formule suas alegações antes da decisão (art. 64, parágrafo único).
+
+### Quando o recorrente alega violação de súmula vinculante
+
+- A autoridade que proferiu a decisão, se não a reconsiderar, deve explicitar, antes de encaminhar o recurso à autoridade superior, as razões da aplicabilidade ou inaplicabilidade da súmula (art. 56, § 3º).
+- Ao decidir o recurso, o órgão competente deve explicitar as razões da aplicabilidade ou inaplicabilidade da súmula (art. 64-A).
+- Se o Supremo acolher reclamação fundada nessa violação, será dada ciência à autoridade prolatora e ao órgão competente para o julgamento do recurso (art. 64-B). Ambos deverão adequar as futuras decisões administrativas em casos semelhantes (art. 64-B), sob pena de responsabilização pessoal nas esferas cível, administrativa e penal (art. 64-B).
+
+### Se o processo já resultou em sanção
+
+Podem ser revistos os processos administrativos de que resultem sanções (art. 65, caput). A revisão pode ocorrer a qualquer tempo (art. 65, caput), a pedido ou de ofício (art. 65, caput), quando surgirem fatos novos ou circunstâncias relevantes suscetíveis de justificar a inadequação da sanção aplicada (art. 65, caput).
+
+**Resposta com erro intencional · ache o erro**
+
+“Na revisão de processo de que resultou sanção, a autoridade pode agravar a sanção se antes ouvir o interessado.”
+
+**Resposta**
+
+A revisão não pode agravar a sanção (art. 65, parágrafo único). A frase aplicou à revisão uma regra do recurso. Se a decisão do recurso puder trazer gravame ao recorrente, ele deve ser cientificado para ter a oportunidade de apresentar suas alegações antes da decisão (art. 64, parágrafo único).
+
+**Teste rápido**
+
+- Recurso administrativo: razões em face das quais cabe
+  - **Resposta:** razões de legalidade e de mérito (art. 56, caput)
+
+- Recurso administrativo: a quem é dirigido
+  - **Resposta:** à autoridade que proferiu a decisão (art. 56, § 1º)
+
+- Reconsideração pela autoridade que proferiu a decisão recorrida: prazo
+  - **Resposta:** cinco dias (art. 56, § 1º)
+
+- Recurso não reconsiderado: a quem é encaminhado
+  - **Resposta:** à autoridade superior (art. 56, § 1º)
+
+- Recurso administrativo: caminho até a autoridade superior
+  - **Resposta:** dirigido a quem decidiu, que pode reconsiderar; se não reconsiderar no prazo, encaminha o recurso à autoridade superior (art. 56, § 1º)
+
+- Caução para interpor recurso administrativo
+  - **Resposta:** não é exigida, salvo exigência legal (art. 56, § 2º)
+
+- Recurso que alega contrariedade a súmula vinculante: dever da autoridade prolatora que não reconsidera
+  - **Resposta:** explicitar, antes de encaminhar o recurso à autoridade superior, as razões da aplicabilidade ou inaplicabilidade da súmula (art. 56, § 3º)
+
+- Recurso administrativo: número máximo de instâncias administrativas
+  - **Resposta:** três instâncias (salvo disposição legal diversa) (art. 57)
+
+- Legitimados para interpor recurso administrativo (inciso I): partes
+  - **Resposta:** os titulares de direitos e interesses que forem parte no processo (art. 58, I)
+
+- Legitimados para interpor recurso administrativo (inciso II): pessoas indiretamente afetadas pela decisão recorrida
+  - **Resposta:** aqueles cujos direitos ou interesses forem indiretamente afetados pela decisão recorrida (art. 58, II)
+
+- Legitimados para interpor recurso administrativo (inciso III): direitos e interesses coletivos
+  - **Resposta:** as organizações e associações representativas (art. 58, III)
+
+- Legitimados para interpor recurso administrativo (inciso IV): direitos ou interesses difusos
+  - **Resposta:** os cidadãos ou associações (art. 58, IV)
+
+- Interposição de recurso administrativo: prazo
+  - **Resposta:** dez dias, contados a partir da ciência ou divulgação oficial da decisão recorrida (salvo disposição legal específica) (art. 59, caput)
+
+- Decisão do recurso administrativo: prazo máximo
+  - **Resposta:** trinta dias, a partir do recebimento dos autos pelo órgão competente (quando a lei não fixar prazo diferente) (art. 59, § 1º)
+
+- Prazo para decidir o recurso administrativo: como pode ser prorrogado
+  - **Resposta:** por igual período, ante justificativa explícita (art. 59, § 2º)
+
+- Recurso administrativo: forma de interposição
+  - **Resposta:** requerimento em que o recorrente expõe os fundamentos do pedido de reexame (art. 60)
+
+- Documentos com o recurso administrativo
+  - **Resposta:** o recorrente pode juntar os que julgar convenientes (art. 60)
+
+- Recurso administrativo: efeito suspensivo, em regra
+  - **Resposta:** não tem (salvo disposição legal em contrário) (art. 61, caput)
+
+- Efeito suspensivo dado ao recurso: pressuposto
+  - **Resposta:** justo receio de prejuízo de difícil ou incerta reparação decorrente da execução (art. 61, parágrafo único)
+
+- Efeito suspensivo dado ao recurso: quem pode dá-lo, e como
+  - **Resposta:** a autoridade recorrida ou a imediatamente superior, de ofício ou a pedido (art. 61, parágrafo único)
+
+- Alegações dos demais interessados, depois de interposto o recurso: prazo
+  - **Resposta:** cinco dias úteis (art. 62)
+
+- Intimação dos demais interessados, depois de interposto o recurso: quem a faz
+  - **Resposta:** o órgão competente para conhecer do recurso (art. 62)
+
+- Recurso administrativo: hipóteses de não conhecimento
+  - **Resposta:** interposição fora do prazo, perante órgão incompetente, por quem não seja legitimado ou após exaurida a esfera administrativa (art. 63, I a IV)
+
+- Recurso interposto perante órgão incompetente: providência
+  - **Resposta:** indicar ao recorrente a autoridade competente (art. 63, § 1º)
+
+- Recurso interposto perante órgão incompetente: prazo para recurso
+  - **Resposta:** devolvido ao recorrente (art. 63, § 1º)
+
+- Não conhecimento do recurso e revisão de ofício do ato ilegal
+  - **Resposta:** não impede a revisão de ofício, desde que não ocorrida preclusão administrativa (art. 63, § 2º)
+
+- Órgão competente para decidir o recurso: o que pode fazer com a decisão recorrida
+  - **Resposta:** confirmá-la, modificá-la, anulá-la ou revogá-la, total ou parcialmente (se a matéria for de sua competência) (art. 64, caput)
+
+- Decisão do recurso de que possa decorrer gravame à situação do recorrente: o que se exige antes
+  - **Resposta:** cientificar o recorrente, para que formule suas alegações antes da decisão (art. 64, parágrafo único)
+
+- Recurso que alega violação de súmula vinculante: dever do órgão competente para decidi-lo
+  - **Resposta:** explicitar as razões da aplicabilidade ou inaplicabilidade da súmula (art. 64-A)
+
+- Reclamação acolhida pelo STF por violação de súmula vinculante: a quem se dá ciência
+  - **Resposta:** à autoridade prolatora e ao órgão competente para o julgamento do recurso (art. 64-B)
+
+- Reclamação acolhida pelo STF: dever da autoridade prolatora e do órgão de julgamento do recurso
+  - **Resposta:** adequar as futuras decisões administrativas em casos semelhantes (art. 64-B)
+
+- Reclamação acolhida pelo STF: sanção para quem não adequar as futuras decisões
+  - **Resposta:** responsabilização pessoal nas esferas cível, administrativa e penal (art. 64-B)
+
+- Revisão: processos que podem ser revistos
+  - **Resposta:** os processos administrativos de que resultem sanções (art. 65, caput)
+
+- Revisão do processo de que resultem sanções: até quando
+  - **Resposta:** a qualquer tempo (art. 65, caput)
+
+- Revisão do processo de que resultem sanções: iniciativa
+  - **Resposta:** a pedido ou de ofício (art. 65, caput)
+
+- Revisão do processo de que resultem sanções: pressuposto
+  - **Resposta:** fatos novos ou circunstâncias relevantes suscetíveis de justificar a inadequação da sanção aplicada (art. 65, caput)
+
+- Revisão do processo e agravamento da sanção
+  - **Resposta:** vedado: da revisão não pode resultar agravamento (art. 65, parágrafo único)
+
+**Ponto de parada — Do recurso à revisão**
+
+Conte o caminho do recurso de Helena. Depois imagine que outro processo terminou em sanção e explique quando cabe revisão.
+
+- O recurso é dirigido a quem decidiu, que pode reconsiderar; se não reconsiderar no prazo, encaminha o recurso à autoridade superior (art. 56, § 1º). O prazo da autoridade para reconsiderar é de cinco dias (art. 56, § 1º).
+- O prazo de quem recorre começa com a ciência ou divulgação oficial da decisão (art. 59, caput). Para quem decide, conta o recebimento dos autos pelo órgão competente (art. 59, § 1º).
+- Havendo justo receio de prejuízo de difícil ou incerta reparação decorrente da execução (art. 61, parágrafo único), pode dar efeito suspensivo ao recurso a autoridade recorrida ou a imediatamente superior, de ofício ou a pedido (art. 61, parágrafo único).
+- Se o recurso foi dirigido a órgão incompetente, indica-se a autoridade competente e devolve-se o prazo ao recorrente (art. 63, § 1º).
+- O recorrente precisa ser cientificado para alegar antes da decisão que lhe possa trazer gravame (art. 64, parágrafo único).
+- A revisão do processo de que resultou sanção exige fatos novos ou circunstâncias relevantes suscetíveis de justificar a inadequação da sanção aplicada (art. 65, caput). A revisão não pode agravar a sanção (art. 65, parágrafo único).
+
+## Seção 14 — Contar os prazos
+
+No calendário, a ciência oficial e o primeiro dia contado cumprem papéis diferentes. O termo inicial é a data da cientificação oficial (art. 66, caput). Na contagem, exclui-se o dia do começo e inclui-se o do vencimento (art. 66, caput). Os prazos expressos em dias contam-se de modo contínuo (art. 66, § 2º). Observe quando o dispositivo específico exige dias úteis, como nas alegações dos demais interessados no recurso (art. 62).
+
+**Responda antes de abrir**
+
+Num exemplo inventado, Helena recebe ciência oficial da decisão numa quarta-feira, dia 2 de setembro. Vale o prazo comum de interposição de recurso. No órgão, o expediente é normal de segunda a sexta, sem feriados nesse intervalo. Em que data vence o prazo?
+
+**Resposta**
+
+**Leitura do autor · inferência**
+
+O primeiro dia contado é quinta-feira, dia 3. Contando continuamente o prazo do recurso, chega-se a sábado, dia 12 (art. 59, caput) (art. 66, caput) (art. 66, § 2º). Como nesse dia não há expediente, o prazo vai até segunda-feira, dia 14 (art. 66, § 1º). O fim de semana no meio da contagem teve um efeito diferente do sábado em que cairia o vencimento.
+
+### Fechamento do órgão, meses e anos
+
+Se no dia do vencimento não houver expediente, ou se o expediente encerrar antes da hora normal, o prazo considera-se prorrogado até o primeiro dia útil seguinte (art. 66, § 1º). Os prazos processuais só se suspendem por motivo de força maior devidamente comprovado (art. 67).
+
+Os prazos em meses ou anos contam-se de data a data (art. 66, § 3º). Se no mês do vencimento faltar o dia equivalente ao do início do prazo, o termo é o último dia do mês (art. 66, § 3º).
+
+**Responda antes de abrir**
+
+Em outro calendário inventado, um prazo contado em meses começa em 30 de janeiro e vence em fevereiro. Fevereiro termina no dia 28, com expediente normal. Em que dia vence o prazo?
+
+**Resposta**
+
+**Leitura do autor · inferência**
+
+Em 28 de fevereiro. A contagem vai de data a data. Como fevereiro não tem dia 30, o prazo termina no último dia desse mês (art. 66, § 3º).
+
+**Em Curitiba**
+
+**Em Curitiba — termo inicial dos prazos**
+
+Data de que os prazos começam a correr. Municipal: a data da publicação da decisão administrativa (art. 51, caput — Lei nº 16.466/2024 (Curitiba)). Federal: a data da cientificação oficial (art. 66, caput).
+
+**Armadilha.** Contar o prazo municipal da ciência do interessado, como na federal.
+
+**Em Curitiba — suspensão de fim de ano**
+
+Na municipal, os prazos processuais ficam suspensos de 20 de dezembro a 20 de janeiro (art. 75, caput — Lei nº 16.466/2024 (Curitiba)). Na federal, a suspensão dos prazos não ocorre, salvo motivo de força maior devidamente comprovado (art. 67): não há suspensão de fim de ano.
+
+**Armadilha.** Contar prazo municipal durante a suspensão de fim de ano, por hábito da federal.
+
+**Em Curitiba — suspensão em recessos, feriados e pontos facultativos**
+
+Na municipal, ficam suspensos também os prazos nestes períodos: os definidos em decreto municipal como recessos, feriados e pontos facultativos (art. 75, caput — Lei nº 16.466/2024 (Curitiba)). Na federal, a suspensão não ocorre, salvo motivo de força maior devidamente comprovado (art. 67).
+
+**Em Curitiba**
+
+Para montar o calendário do recurso municipal, localize primeiro a autoridade a que se recorre e a data que abre o prazo.
+
+**Em Curitiba — a quem se dirige o recurso**
+
+Municipal: o recurso se dirige à autoridade imediatamente superior (art. 46, caput — Lei nº 16.466/2024 (Curitiba)). Federal: dirige-se à autoridade que proferiu a decisão (art. 56, § 1º), que pode reconsiderar antes de encaminhá-lo.
+
+**Armadilha.** Protocolar, na municipal, o recurso perante quem decidiu, como na federal.
+
+**Em Curitiba — prazo do recurso**
+
+Municipal: 15 dias úteis, contados da publicação da decisão (art. 46, caput — Lei nº 16.466/2024 (Curitiba)). Federal: dez dias, contados a partir da ciência ou divulgação oficial da decisão recorrida (salvo disposição legal específica) (art. 59, caput). Mudam o número, a contagem (úteis, na municipal) e o termo inicial (a publicação da decisão, na municipal; a ciência ou a divulgação oficial, na federal).
+
+**Armadilha.** Importar o prazo da federal, ou contar o prazo municipal da ciência do interessado.
+
+**Em Curitiba — quantos recursos**
+
+Municipal: cabe um único (art. 46, caput — Lei nº 16.466/2024 (Curitiba)) recurso. Federal: o recurso tramita, no máximo, por três instâncias (salvo disposição legal diversa) (art. 57).
+
+**Armadilha.** Admitir, na municipal, um segundo recurso, contando as instâncias da federal.
+
+**Em Curitiba — caminho do recurso**
+
+Federal: dirigido a quem decidiu, que pode reconsiderar; se não reconsiderar no prazo, encaminha o recurso à autoridade superior (art. 56, § 1º). Municipal: o recurso é dirigido à autoridade imediatamente superior (art. 46, caput — Lei nº 16.466/2024 (Curitiba)), e a lei não prevê, dentro do recurso, o juízo de reconsideração de quem decidiu. Nela, a autoridade recorrida só aparece para dar efeito suspensivo ao recurso (art. 46, § 1º), poder que a federal também lhe dá; o pedido de reconsideração do art. 50 é outra via, contra a decisão originária da autoridade máxima.
+
+**Armadilha.** Esperar, na municipal, o juízo de reconsideração de quem decidiu antes de o recurso subir.
+
+**Em Curitiba**
+
+O prazo para julgar o pedido municipal de reconsideração pertence a uma via própria. Compare-o com o prazo federal para a autoridade reconsiderar dentro do recurso.
+
+**Em Curitiba — duas reconsiderações**
+
+Na municipal, o pedido de reconsideração é um pedido à parte, que cabe só contra esta decisão: a tomada originariamente pela autoridade máxima competente do órgão ou entidade, contra a qual não caiba recurso hierárquico (art. 50, caput — Lei nº 16.466/2024 (Curitiba)). Na federal, a reconsideração é um passo do próprio recurso: a autoridade que decidiu pode reconsiderar em cinco dias (art. 56, § 1º), antes de encaminhá-lo.
+
+**Armadilha.** Usar, na municipal, o pedido de reconsideração contra qualquer decisão, ou esperar a retratação de quem decidiu dentro do recurso hierárquico.
+
+**Em Curitiba — prazo para julgar a reconsideração**
+
+Na municipal, o pedido de reconsideração deve ser julgado em até 15 dias úteis, a partir da interposição (art. 50, § 1º — Lei nº 16.466/2024 (Curitiba)). Na federal, a autoridade que decidiu tem cinco dias (art. 56, § 1º) para reconsiderar, dentro do recurso.
+
+**Armadilha.** Aplicar ao pedido de reconsideração municipal o prazo da retratação federal.
+
+### Os prazos da série
+
+Escolha um ato na primeira coluna. Antes de consultar o prazo, tente recuperar também o que faz a contagem começar e as ressalvas daquele dispositivo.
+
+**Prazos**
+
+| O quê | Prazo | Artigo |
+| --- | --- | --- |
+| Prazo geral para os atos do órgão ou autoridade responsável pelo processo e dos administrados que dele participem, inexistindo disposição específica | cinco dias (salvo motivo de força maior) | (art. 24, caput) |
+| Prazo geral do art. 24: como pode ser dilatado | até o dobro, mediante comprovada justificação | (art. 24, parágrafo único) |
+| Intimação: antecedência mínima em relação à data de comparecimento | três dias úteis | (art. 26, § 2º) |
+| Consulta pública: prazo para oferecimento de alegações escritas | o que se fixar ao divulgar a abertura | (art. 31, § 1º) |
+| Intimação de prova ou diligência ordenada: antecedência mínima | três dias úteis | (art. 41) |
+| Parecer de órgão consultivo de oitiva obrigatória: prazo máximo para emissão | quinze dias (salvo norma especial ou comprovada necessidade de maior prazo) | (art. 42, caput) |
+| Manifestação do interessado, encerrada a instrução: prazo máximo | dez dias (salvo outro prazo legalmente fixado) | (art. 44) |
+| Prazo da Administração para decidir, concluída a instrução | até trinta dias (salvo prorrogação por igual período, expressamente motivada) | (art. 49) |
+| Prazo para decidir depois da instrução: prorrogação | por igual período, expressamente motivada | (art. 49) |
+| Fundamentação da decisão de autoridade ou agente na decisão coordenada: até quando pode ser complementada | até a assinatura da ata | (art. 49-G, § 1º) |
+| Direito da Administração de anular atos de que decorram efeitos favoráveis para os destinatários: prazo | cinco anos, contados da data em que os atos foram praticados (salvo comprovada má-fé) | (art. 54, caput) |
+| Decadência do direito de anular, no caso de efeitos patrimoniais contínuos: termo inicial | a percepção do primeiro pagamento | (art. 54, § 1º) |
+| Reconsideração pela autoridade que proferiu a decisão recorrida: prazo | cinco dias | (art. 56, § 1º) |
+| Interposição de recurso administrativo: prazo | dez dias, contados a partir da ciência ou divulgação oficial da decisão recorrida (salvo disposição legal específica) | (art. 59, caput) |
+| Decisão do recurso administrativo: prazo máximo | trinta dias, a partir do recebimento dos autos pelo órgão competente (quando a lei não fixar prazo diferente) | (art. 59, § 1º) |
+| Prazo para decidir o recurso administrativo: como pode ser prorrogado | por igual período, ante justificativa explícita | (art. 59, § 2º) |
+| Alegações dos demais interessados, depois de interposto o recurso: prazo | cinco dias úteis | (art. 62) |
+| Revisão do processo de que resultem sanções: até quando | a qualquer tempo | (art. 65, caput) |
+
+**Teste rápido**
+
+- Prazos: termo inicial
+  - **Resposta:** a data da cientificação oficial (art. 66, caput)
+
+- Contagem dos prazos: dia do começo e dia do vencimento
+  - **Resposta:** exclui-se o dia do começo e inclui-se o do vencimento (art. 66, caput)
+
+- Vencimento em dia sem expediente, ou com expediente encerrado antes da hora normal
+  - **Resposta:** o prazo considera-se prorrogado até o primeiro dia útil seguinte (art. 66, § 1º)
+
+- Prazos expressos em dias: contagem
+  - **Resposta:** de modo contínuo (art. 66, § 2º)
+
+- Prazos fixados em meses ou anos: contagem
+  - **Resposta:** de data a data (art. 66, § 3º)
+
+- Prazo em meses ou anos, sem o dia equivalente no mês do vencimento: termo
+  - **Resposta:** o último dia do mês (art. 66, § 3º)
+
+- Suspensão dos prazos processuais
+  - **Resposta:** não ocorre, salvo motivo de força maior devidamente comprovado (art. 67)
+
+**Ponto de parada — A conta no calendário**
+
+Ao contar de memória o prazo de setembro, em que dias você parou para consultar o expediente?
+
+- O termo inicial é a data da cientificação oficial (art. 66, caput).
+- Na contagem, exclui-se o dia do começo e inclui-se o do vencimento (art. 66, caput). Os prazos expressos em dias contam-se de modo contínuo (art. 66, § 2º).
+- Se no vencimento faltar expediente ou ele se encerrar antes da hora normal, o prazo considera-se prorrogado até o primeiro dia útil seguinte (art. 66, § 1º).
+- Meses e anos contam-se de data a data (art. 66, § 3º). Se faltar o dia equivalente no mês do vencimento, vale o último dia do mês (art. 66, § 3º).
+- Os prazos processuais só se suspendem por motivo de força maior devidamente comprovado (art. 67).
+
+## Seção 15 — Sanções e prioridade de tramitação
+
+Imagine outro processo, também inventado. Um órgão federal pretende impor a uma pessoa uma obrigação de fazer como sanção. A pessoa quer se defender e pede que seu processo tenha tramitação prioritária por motivo de saúde. São duas questões para a autoridade examinar.
+
+### A sanção e a defesa
+
+Quem aplica sanções é a autoridade competente (art. 68). A sanção pode ter natureza pecuniária ou consistir em obrigação de fazer ou de não fazer (art. 68). Em qualquer dessas hipóteses, a lei garante o direito de defesa, assegurado sempre (art. 68).
+
+**Responda antes de abrir**
+
+No exemplo, o órgão dispensa a defesa sob o argumento de que a pessoa não terá de pagar multa. Que parte da regra permite resolver o caso?
+
+**Resposta**
+
+O direito de defesa é assegurado sempre (art. 68). A obrigação de fazer é uma das formas de sanção previstas (art. 68) e, também nessa hipótese, é preciso assegurar a defesa.
+
+### Quem tem prioridade e como pedi-la
+
+Terão prioridade os procedimentos em que figure, como parte ou interessado, quem se enquadre numa das hipóteses da lei. Essa prioridade vale em qualquer órgão ou instância (art. 69-A, caput).
+
+- Pela idade, tem prioridade quem conta 60 (sessenta) anos ou mais (art. 69-A, I).
+- Quanto à pessoa com deficiência, o dispositivo menciona deficiência física ou mental (art. 69-A, II).
+- A hipótese de doença grave se baseia em conclusão da medicina especializada (art. 69-A, IV). Para doença contraída depois do início do processo, a prioridade também cabe (“mesmo que a doença tenha sido contraída após o início do processo”) (art. 69-A, IV).
+
+**Aprofundamento — As doenças que o dispositivo menciona**
+
+O dispositivo abrange tuberculose ativa, esclerose múltipla, neoplasia maligna, hanseníase, paralisia irreversível e incapacitante, cardiopatia grave, doença de Parkinson, espondiloartrose anquilosante, nefropatia grave, hepatopatia grave, estados avançados da doença de Paget (osteíte deformante), contaminação por radiação, síndrome de imunodeficiência adquirida ou outra doença grave (art. 69-A, IV). A expressão “ou outra doença grave” também está no texto, que exige conclusão da medicina especializada (art. 69-A, IV).
+
+O interessado deve requerer a prioridade à autoridade administrativa competente, juntando prova da condição do interessado (art. 69-A, § 1º). A autoridade determina as providências a cumprir. Deferida a prioridade, os autos recebem identificação própria que evidencie o regime de tramitação prioritária (art. 69-A, §§ 1º e 2º).
+
+**Mude um fato do caso**
+
+A pessoa do exemplo contraiu a doença grave durante o processo, e a conclusão da medicina especializada comprova sua condição. Como deve proceder para obter a tramitação prioritária?
+
+**Resposta**
+
+A doença superveniente também está abrangida (art. 69-A, IV). A pessoa deve requerer a prioridade à autoridade administrativa competente, juntando a prova da condição. A autoridade determina as providências. Com o deferimento, os autos recebem identificação própria (art. 69-A, § 1º) (art. 69-A, §§ 1º e 2º).
+
+**Teste rápido**
+
+- Sanções: quem as aplica
+  - **Resposta:** a autoridade competente (art. 68)
+
+- Sanções: natureza
+  - **Resposta:** pecuniária, ou obrigação de fazer ou de não fazer (art. 68)
+
+- Aplicação de sanções: garantia
+  - **Resposta:** o direito de defesa, assegurado sempre (art. 68)
+
+- Prioridade na tramitação dos procedimentos em que figure como parte ou interessado uma das pessoas do art. 69-A: onde vale
+  - **Resposta:** em qualquer órgão ou instância (art. 69-A, caput)
+
+- Prioridade na tramitação: idade da pessoa que figure como parte ou interessado
+  - **Resposta:** 60 (sessenta) anos ou mais (art. 69-A, I)
+
+- Prioridade na tramitação: deficiência abrangida
+  - **Resposta:** física ou mental (art. 69-A, II)
+
+- Prioridade na tramitação: doenças que a dão
+  - **Resposta:** tuberculose ativa, esclerose múltipla, neoplasia maligna, hanseníase, paralisia irreversível e incapacitante, cardiopatia grave, doença de Parkinson, espondiloartrose anquilosante, nefropatia grave, hepatopatia grave, estados avançados da doença de Paget (osteíte deformante), contaminação por radiação, síndrome de imunodeficiência adquirida ou outra doença grave (art. 69-A, IV)
+
+- Prioridade por doença grave: em que se baseia
+  - **Resposta:** em conclusão da medicina especializada (art. 69-A, IV)
+
+- Prioridade por doença grave contraída depois do início do processo
+  - **Resposta:** também cabe (“mesmo que a doença tenha sido contraída após o início do processo”) (art. 69-A, IV)
+
+- Prioridade na tramitação: a quem se pede, e com quê
+  - **Resposta:** à autoridade administrativa competente, juntando prova da condição do interessado (art. 69-A, § 1º)
+
+- Prioridade na tramitação: do pedido à identificação dos autos
+  - **Resposta:** requerimento com prova da condição; providências determinadas pela autoridade; deferida a prioridade, identificação própria dos autos (art. 69-A, §§ 1º e 2º)
+
+**Ponto de parada — A defesa e o pedido de prioridade**
+
+Que garantias a pessoa do último caso pode exigir? Reconstitua o caminho do pedido de prioridade até a identificação dos autos.
+
+- A autoridade competente aplica as sanções e deve assegurar o direito de defesa (art. 68).
+- A sanção pode ser pecuniária ou consistir em obrigação de fazer ou de não fazer (art. 68).
+- A prioridade vale em qualquer órgão ou instância (art. 69-A, caput). Ela pode decorrer da idade (art. 69-A, I), de deficiência física ou mental (art. 69-A, II) ou de doença grave nas condições da lei (art. 69-A, IV).
+- A doença grave pode ter surgido durante o processo (art. 69-A, IV).
+- O interessado deve requerer a prioridade à autoridade administrativa competente, juntando prova da condição do interessado (art. 69-A, § 1º).
+- Deferida a prioridade, os autos recebem identificação própria (art. 69-A, §§ 1º e 2º).
+
+## Limites deste capítulo
+
+- As regras e os pares de Curitiba vêm dos fatos e comparações conferidos no projeto. A explicação deste capítulo é rascunho e aguarda leitura independente.
+- O caso de Helena, os documentos e as datas dos exercícios são inventados. O desfecho depende de quando a autoridade impugnou a validade da concessão e de haver ou faltar prova de má-fé. O capítulo trata do direito de anular a concessão.
+- Os enunciados reproduzem o que consta nos arquivos oficiais dos tribunais. O verbete do STJ vem da coletânea de súmulas, que não informa a situação nem a data do enunciado. A leitura se limita aos enunciados, sem examinar os acórdãos completos nem alterações posteriores às consultas.
+- A lei federal é a compilação guardada pelo projeto. A tabela reúne os fatos federais classificados como prazo. A camada de Curitiba cobre as diferenças selecionadas em anulação, interpretação, recurso e contagem.
+- O tempo de cada bloco é estimativa do gerador.
+</textarea><p role="status"></p></li>
+</ol></section>
+  <details>
+    <summary>Teclado nos capítulos</summary>
+    <dl>
+<dt><kbd>j  k</kbd></dt><dd>rolar para baixo e para cima</dd>
+<dt><kbd>d  u</kbd></dt><dd>meia tela para baixo e para cima</dd>
+<dt><kbd>gg  G</kbd></dt><dd>começo e fim do capítulo</dd>
+<dt><kbd>]  [</kbd></dt><dd>próxima seção e seção anterior</dd>
+<dt><kbd>n  N</kbd></dt><dd>próxima parada (pergunta, linha de teste, ponto de parada) e a anterior</dd>
+<dt><kbd>Alt+o</kbd></dt><dd>abrir a resposta da parada marcada</dd>
+<dt><kbd>Alt+i</kbd></dt><dd>escrever a resposta da parada marcada</dd>
+<dt><kbd>Alt+1 a Alt+5</kbd></dt><dd>marcar como foi, na ordem dos botões</dd>
+<dt><kbd>l  h</kbd></dt><dd>abrir a lei na próxima etiqueta de artigo e na anterior</dd>
+<dt><kbd>q  Esc</kbd></dt><dd>fechar a lei ou esta lista</dd>
+<dt><kbd>?</kbd></dt><dd>mostrar e esconder esta lista</dd>
+    </dl>
+  </details>
+</main>
+<script>
+  const seletor = document.querySelector(".tema select");
+  seletor.value = tema;
+  seletor.closest(".tema").hidden = false;
+  seletor.addEventListener("change", () => {
+    tema = seletor.value;
+    aplicarTema();
+    try {
+      window.localStorage.setItem(chaveTema, tema);
+    } catch {}
+  });
+
+  let cliqueMaisRecente = 0;
+  let anterior = null;
+
+  for (const botao of document.querySelectorAll("button[data-copiar]")) {
+    const item = botao.closest("li");
+    const campo = item.querySelector("textarea");
+    const aviso = item.querySelector('[role="status"]');
+    botao.addEventListener("click", () => {
+      const clique = ++cliqueMaisRecente;
+      if (anterior) {
+        anterior.campo.hidden = true;
+        anterior.aviso.textContent = "";
+      }
+      anterior = { campo, aviso };
+
+      function mostrarTexto() {
+        if (clique !== cliqueMaisRecente) return;
+        aviso.textContent = "Copie o texto selecionado e cole em uma conversa no ChatGPT.";
+        campo.hidden = false;
+        campo.focus();
+        campo.select();
+        if (campo.setSelectionRange) campo.setSelectionRange(0, campo.value.length);
+      }
+
+      try {
+        const area = navigator.clipboard;
+        if (!area || typeof area.writeText !== "function") {
+          mostrarTexto();
+          return;
+        }
+        area.writeText(campo.value).then(() => {
+          if (clique === cliqueMaisRecente) aviso.textContent = "Texto copiado. Cole em uma conversa no ChatGPT.";
+        }, mostrarTexto);
+      } catch {
+        mostrarTexto();
+      }
+    });
+  }
+</script>
+</body>
+</html>
