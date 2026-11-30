@@ -87,6 +87,8 @@ Nas duas, a lei alcança órgãos de outro Poder quando no desempenho de funçã
 
 **Armadilha.** Incluir o Judiciário na lei municipal, copiando a federal.
 
+**Leitura do autor · inferência**
+
 **Em Curitiba — sociedades de economia mista**
 
 Na municipal, as sociedades de economia mista ficam fora do âmbito do art. 1º, caput, e só seguem a lei por ato de sua Diretoria Executiva (a Lei as autoriza a adotá-la) (art. 1º, § 2º — Lei nº 16.466/2024 (Curitiba)). A federal não trata delas à parte: o âmbito dela é o processo administrativo da Administração Federal direta e indireta (normas básicas) (art. 1º, caput).
@@ -206,7 +208,7 @@ Municipal: primazia no atendimento ao interesse público, boa governança públi
 
 **Em Curitiba — direitos garantidos no processo**
 
-Municipal: comunicação, produção de provas na forma da Lei e interposição de recursos (art. 7º, VI — Lei nº 16.466/2024 (Curitiba)), sem limitar a algum tipo de processo. Federal: comunicação, apresentação de alegações finais, produção de provas e interposição de recursos (art. 2º, parágrafo único, X), só nos processos de que possam resultar sanções e nas situações de litígio. A municipal não fala em alegações finais.
+O critério municipal garante comunicação, produção de provas na forma da Lei e interposição de recursos (art. 7º, VI — Lei nº 16.466/2024 (Curitiba)). O critério federal garante comunicação, apresentação de alegações finais, produção de provas e interposição de recursos (art. 2º, parágrafo único, X) nos processos de que possam resultar sanções e nas situações de litígio. A lei federal também assegura ao interessado o direito de propor atuações probatórias na instrução (art. 29, caput).
 
 **Armadilha.** Restringir a garantia municipal aos processos sancionatórios e de litígio, ou pôr nela as alegações finais.
 

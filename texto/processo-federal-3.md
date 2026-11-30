@@ -118,7 +118,7 @@ Municipal: a decadência fica afastada em caso de comprovada má-fé ou ato com 
 
 **Em Curitiba — ouvir antes o destinatário**
 
-Municipal: ao decidir anular, revogar ou convalidar, a Administração deve assegurar ao destinatário do ato a oportunidade de se manifestar previamente (art. 52, parágrafo único — Lei nº 16.466/2024 (Curitiba)) (art. 52, parágrafo único). Federal: não há regra própria que garanta a manifestação prévia em toda decisão de anular, revogar ou convalidar. A manifestação prévia que ela liga a anular e revogar é a do recurso: pelo art. 64, caput, o órgão que decide o recurso pode, quanto à decisão recorrida, confirmá-la, modificá-la, anulá-la ou revogá-la, total ou parcialmente (se a matéria for de sua competência) (art. 64, caput); se daí puder decorrer gravame à situação do recorrente, é preciso cientificar o recorrente, para que formule suas alegações antes da decisão (art. 64, parágrafo único). Essa regra vale, portanto, para a anulação e a revogação da decisão recorrida, só quando delas puder decorrer gravame ao recorrente, e não para a convalidação, que o art. 64 não prevê. Fora daí, resta o direito geral do administrado de formular alegações e apresentar documentos (art. 3º, III): antes da decisão; o órgão competente deve considerá-los (art. 3º, III). O art. 38, caput, dá o mesmo ao interessado na fase instrutória, e o destinatário do ato, cujos direitos a decisão pode afetar, é interessado mesmo sem ter iniciado o processo (art. 9º, II).
+Ao decidir sobre anulação, revogação ou convalidação, a Administração de Curitiba deve assegurar ao destinatário do ato a oportunidade de se manifestar previamente (art. 52, parágrafo único — Lei nº 16.466/2024 (Curitiba)). Na esfera federal, ao julgar um recurso, o órgão pode, quanto à decisão recorrida, confirmá-la, modificá-la, anulá-la ou revogá-la, total ou parcialmente (se a matéria for de sua competência) (art. 64, caput). Se daí puder decorrer gravame à situação do recorrente, é preciso cientificar o recorrente, para que formule suas alegações antes da decisão (art. 64, parágrafo único). A convalidação fica fora dessa lista. O administrado também pode formular alegações e apresentar documentos antes da decisão; o órgão competente deve considerá-los (art. 3º, III). Durante a instrução, o interessado pode juntar documentos e pareceres, requerer diligências e perícias e aduzir alegações sobre a matéria do processo (art. 38, caput). Quem tem direitos ou interesses que a decisão possa afetar é interessado mesmo sem ter iniciado o processo (art. 9º, II).
 
 **Armadilha.** Dizer que só a municipal ouve antes da decisão: a federal tem o direito geral de alegar antes de decidir e, no recurso de cuja decisão possa decorrer gravame à situação do recorrente, manda cientificar o recorrente, para que formule suas alegações antes da decisão (art. 64, parágrafo único); o que ela não tem é a regra própria que garanta ao destinatário a manifestação prévia em toda decisão de anular, revogar ou convalidar. Outro erro: levar para a municipal a condição do gravame, que o art. 52, parágrafo único, não põe.
 
@@ -420,13 +420,13 @@ Municipal: o recurso se dirige à autoridade imediatamente superior (art. 46, ca
 
 **Em Curitiba — prazo do recurso**
 
-Municipal: 15 dias úteis, contados da publicação da decisão (art. 46, caput — Lei nº 16.466/2024 (Curitiba)). Federal: dez dias, contados a partir da ciência ou divulgação oficial da decisão recorrida (salvo disposição legal específica) (art. 59, caput). Mudam o número, a contagem (úteis, na municipal) e o termo inicial (a publicação da decisão, na municipal; a ciência ou a divulgação oficial, na federal).
+Em Curitiba, o prazo para recorrer é de 15 dias úteis, contados da publicação da decisão (art. 46, caput — Lei nº 16.466/2024 (Curitiba)). Na esfera federal, são dez dias, contados a partir da ciência ou divulgação oficial da decisão recorrida (salvo disposição legal específica) (art. 59, caput). Os prazos federais expressos em dias contam-se de modo contínuo (art. 66, § 2º).
 
 **Armadilha.** Importar o prazo da federal, ou contar o prazo municipal da ciência do interessado.
 
 **Em Curitiba — quantos recursos**
 
-Municipal: cabe um único (art. 46, caput — Lei nº 16.466/2024 (Curitiba)) recurso. Federal: o recurso tramita, no máximo, por três instâncias (salvo disposição legal diversa) (art. 57).
+Quanto a recursos hierárquicos, Curitiba admite um único (art. 46, caput — Lei nº 16.466/2024 (Curitiba)). Na esfera federal, o recurso tramita no máximo por três instâncias (salvo disposição legal diversa) (art. 57).
 
 **Armadilha.** Admitir, na municipal, um segundo recurso, contando as instâncias da federal.
 

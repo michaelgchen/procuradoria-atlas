@@ -55,6 +55,8 @@ O erro está em tirar o administrado da regra. O prazo geral alcança os atos do
 
 **Em Curitiba**
 
+**Leitura do autor · inferência**
+
 **Em Curitiba — prazo geral dos atos**
 
 Sem disposição específica. Municipal: 5 dias úteis (art. 32, caput — Lei nº 16.466/2024 (Curitiba)). Federal: cinco dias (salvo motivo de força maior) (art. 24, caput). O número é o mesmo; na municipal, os dias são úteis; na federal, os prazos em dias se contam de modo contínuo (art. 66, § 2º).
@@ -521,6 +523,8 @@ A lei a define como instância interinstitucional ou intersetorial que atua de f
 - A decisão coordenada não funde responsabilidades: a ata registra a decisão de cada órgão ou entidade na matéria da sua competência (art. 49-A, § 4º) (art. 49-G, caput, IV a VI).
 
 **Em Curitiba**
+
+**Leitura do autor · inferência**
 
 **Em Curitiba — prazo para decidir**
 
