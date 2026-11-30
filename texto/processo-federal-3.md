@@ -2,7 +2,7 @@
 
 Rascunho · Lei nº 9.784/1999
 
-A redação deste capítulo aguarda a leitura independente.
+O Codex fez a leitura independente deste capítulo em 30/11/2026.
 
 O primeiro contracheque de Helena ajuda a decidir se o ministério ainda pode desfazer a concessão. Se ele decidir pelo corte, quem poderá reexaminar a decisão? Vamos seguir o recurso, contar o prazo e ver o que muda quando há uma sanção ou um pedido de prioridade.
 
@@ -328,10 +328,10 @@ A revisão não pode agravar a sanção (art. 65, parágrafo único). A frase ap
 - Reclamação acolhida pelo STF por violação de súmula vinculante: a quem se dá ciência
   - **Resposta:** à autoridade prolatora e ao órgão competente para o julgamento do recurso (art. 64-B)
 
-- Reclamação acolhida pelo STF: dever da autoridade prolatora e do órgão de julgamento do recurso
+- O STF acolheu reclamação fundada em violação de enunciado de súmula vinculante. Em casos semelhantes, que dever têm a autoridade prolatora e o órgão julgador do recurso?
   - **Resposta:** adequar as futuras decisões administrativas em casos semelhantes (art. 64-B)
 
-- Reclamação acolhida pelo STF: sanção para quem não adequar as futuras decisões
+- O STF acolheu reclamação fundada em violação de enunciado de súmula vinculante. Qual é a consequência de deixar de adequar as futuras decisões administrativas em casos semelhantes?
   - **Resposta:** responsabilização pessoal nas esferas cível, administrativa e penal (art. 64-B)
 
 - Revisão: processos que podem ser revistos
@@ -416,7 +416,7 @@ Para montar o calendário do recurso municipal, localize primeiro a autoridade a
 
 Municipal: o recurso se dirige à autoridade imediatamente superior (art. 46, caput — Lei nº 16.466/2024 (Curitiba)). Federal: dirige-se à autoridade que proferiu a decisão (art. 56, § 1º), que pode reconsiderar antes de encaminhá-lo.
 
-**Armadilha.** Protocolar, na municipal, o recurso perante quem decidiu, como na federal.
+**Armadilha.** Tomar a autoridade que proferiu a decisão como destinatária do recurso municipal.
 
 **Em Curitiba — prazo do recurso**
 
@@ -602,7 +602,7 @@ Que garantias a pessoa do último caso pode exigir? Reconstitua o caminho do ped
 
 ## Limites deste capítulo
 
-- As regras e os pares de Curitiba vêm dos fatos e comparações conferidos no projeto. A explicação deste capítulo é rascunho e aguarda leitura independente.
+- As regras e os pares de Curitiba vêm dos fatos e comparações conferidos no projeto. A explicação deste capítulo continua em rascunho. O Codex conferiu a redação em 30/11/2026.
 - O caso de Helena, os documentos e as datas dos exercícios são inventados. O desfecho depende de quando a autoridade impugnou a validade da concessão e de haver ou faltar prova de má-fé. O capítulo trata do direito de anular a concessão.
 - Os enunciados reproduzem o que consta nos arquivos oficiais dos tribunais. O verbete do STJ vem da coletânea de súmulas, que não informa a situação nem a data do enunciado. A leitura se limita aos enunciados, sem examinar os acórdãos completos nem alterações posteriores às consultas.
 - A lei federal é a compilação guardada pelo projeto. A tabela reúne os fatos federais classificados como prazo. A camada de Curitiba cobre as diferenças selecionadas em anulação, interpretação, recurso e contagem.

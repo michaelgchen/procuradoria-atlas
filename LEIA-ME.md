@@ -8,6 +8,6 @@ Os capítulos são rascunhos. As regras remetem a fatos conferidos contra textos
 
 - [Capítulo 1 de 3](processo-federal-1.html) — O verificador do Codex leu o capítulo inteiro. Em 30/11/2026, outro leitor do Codex conferiu as correções. O alcance da revisão está nos limites do capítulo.
 - [Capítulo 2 de 3](processo-federal-2.html) — O verificador do Codex leu o capítulo inteiro. Em 30/11/2026, outro leitor do Codex conferiu as correções. O alcance da revisão está nos limites do capítulo.
-- [Capítulo 3 de 3](processo-federal-3.html) — A redação deste capítulo aguarda a leitura independente.
+- [Capítulo 3 de 3](processo-federal-3.html) — O Codex fez a leitura independente deste capítulo em 30/11/2026.
 
 A capa e os limites de cada capítulo indicam as fontes consultadas e o alcance da revisão. A coletânea cobre as consultas guardadas. Alterações posteriores dependem de nova revisão.
