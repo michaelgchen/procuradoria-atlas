@@ -46,7 +46,7 @@ O ministério tem o ato de concessão, o primeiro contracheque e o despacho de h
 
 O primeiro contracheque fixa o início da contagem em setembro de 2020 (art. 54, § 1º). O pagamento mais recente não abre outra contagem. Quando a autoridade impugnou a validade do ato, em setembro de 2026, já havia passado o prazo (art. 54, caput) (art. 54, § 2º). Sem medida anterior nem má-fé comprovada, decaiu o direito de anular aquela concessão. O corte fundado nessa anulação não se sustenta.
 
-O texto exige **má-fé comprovada** para a ressalva (art. 54, caput). Saber que a área de pessoal errou informa como o pagamento começou. Para aplicar a ressalva, seria preciso apurar o que demonstra a má-fé no caso.
+O texto exige **má-fé comprovada** para a ressalva (art. 54, caput). Os autos documentam o erro na concessão. Para aplicar a ressalva, seria preciso apurar o que demonstra a má-fé no caso.
 
 **Mude um fato do caso**
 
