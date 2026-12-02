@@ -22,20 +22,42 @@
 </script>
 <style>
 :root {
-  color-scheme: light dark;
-  --papel: light-dark(#f7f5ed, #191d1a);
-  --tinta: light-dark(#202d26, #f2f0e6);
-  --secundaria: light-dark(#575f55, #b2bbae);
-  --fio: light-dark(#cdcfc0, #3f4940);
-  --verde: light-dark(#225340, #a6d7b4);
-  --lavado: light-dark(#e7ecdf, #26362c);
-  --capa: light-dark(#214c3d, #204838);
-  --foco: light-dark(#125b9a, #a9cefa);
+  color-scheme: light;
+  --papel: #f7f5ed;
+  --tinta: #202d26;
+  --secundaria: #575f55;
+  --fio: #cdcfc0;
+  --verde: #225340;
+  --lavado: #e7ecdf;
+  --capa: #214c3d;
+  --foco: #125b9a;
   --sans: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --serif: "Literata", Georgia, serif;
 }
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --papel: #191d1a;
+    --tinta: #f2f0e6;
+    --secundaria: #b2bbae;
+    --fio: #3f4940;
+    --verde: #a6d7b4;
+    --lavado: #26362c;
+    --capa: #204838;
+    --foco: #a9cefa;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --papel: #191d1a;
+  --tinta: #f2f0e6;
+  --secundaria: #b2bbae;
+  --fio: #3f4940;
+  --verde: #a6d7b4;
+  --lavado: #26362c;
+  --capa: #204838;
+  --foco: #a9cefa;
+}
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body {
@@ -221,7 +243,7 @@ dd { margin-inline-start: 0; }
   <div class="estante">
 <section class="essencial"><h2>Leitura essencial de Curitiba</h2>
 <ol role="list">
-<li><p class="assunto">Previdência municipal</p><a class="entrada-leitura" href="previdencia-curitiba-essencial.html" aria-labelledby="titulo-previdencia-curitiba-essencial"><h3 id="titulo-previdencia-curitiba-essencial">Quem está segurado e desde quando a pensão é devida?</h3><p class="sinopse">Uma servidora muda de local de trabalho. Depois da morte dela, o cônjuge pede a pensão. A cessão e a data do pedido levantam perguntas diferentes sobre o regime próprio de Curitiba.</p><span class="chamada">Ler capítulo <span aria-hidden="true">→</span></span></a><div class="rodape-capitulo"><p class="meta">Cerca de 13 min com prática · Rascunho<span data-leituras-de="previdencia-curitiba-essencial" hidden> · <span data-total-leituras></span></span></p><details class="formatos"><summary aria-describedby="titulo-previdencia-curitiba-essencial">Texto e cópia</summary><div class="acoes"><a href="texto/previdencia-curitiba-essencial.md" aria-describedby="titulo-previdencia-curitiba-essencial">Versão em texto</a><button type="button" hidden data-copiar aria-describedby="titulo-previdencia-curitiba-essencial">Copiar para o ChatGPT</button></div><textarea hidden readonly aria-label="Pedido e texto do capítulo para copiar">Trabalhe só com o capítulo colado abaixo. Não invente regras nem complete o texto com outras fontes.
+<li><p class="assunto">Previdência municipal</p><a class="entrada-leitura" href="previdencia-curitiba-essencial.html" aria-labelledby="ler-previdencia-curitiba-essencial titulo-previdencia-curitiba-essencial"><h3 id="titulo-previdencia-curitiba-essencial">Quem está segurado e desde quando a pensão é devida?</h3><p class="sinopse">Uma servidora muda de local de trabalho. Depois da morte dela, o cônjuge pede a pensão. A cessão e a data do pedido levantam perguntas diferentes sobre o regime próprio de Curitiba.</p><span class="chamada" id="ler-previdencia-curitiba-essencial">Ler capítulo <span aria-hidden="true">→</span></span></a><div class="rodape-capitulo"><p class="meta">Cerca de 13 min com prática · Rascunho<span data-leituras-de="previdencia-curitiba-essencial" hidden> · <span data-total-leituras></span></span></p><details class="formatos"><summary aria-describedby="titulo-previdencia-curitiba-essencial">Texto e cópia</summary><div class="acoes"><a href="texto/previdencia-curitiba-essencial.md" aria-describedby="titulo-previdencia-curitiba-essencial">Versão em texto</a><button type="button" hidden data-copiar aria-describedby="titulo-previdencia-curitiba-essencial">Copiar para o ChatGPT</button></div><textarea hidden readonly aria-label="Pedido e texto do capítulo para copiar">Trabalhe só com o capítulo colado abaixo. Não invente regras nem complete o texto com outras fontes.
 
 Ofereça três práticas e espere que eu escolha uma delas.
 1. Dê um ponto de partida e peça que eu explique a ideia.
