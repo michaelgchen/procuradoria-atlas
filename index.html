@@ -172,7 +172,7 @@ dd { margin-inline-start: 0; color: var(--apagado); }
   </header>
 <section><h2>O processo administrativo federal</h2>
 <ol>
-<li><h3 id="titulo-processo-federal-1"><a href="processo-federal-1.html">Quem entra no processo, quem decide e como ele começa</a></h3><p class="meta">Cerca de 96 min · Rascunho</p><div class="acoes"><a href="texto/processo-federal-1.md" aria-describedby="titulo-processo-federal-1">Versão em texto</a><button type="button" data-copiar aria-describedby="titulo-processo-federal-1">Copiar para o ChatGPT</button></div><textarea hidden readonly aria-label="Pedido e texto do capítulo para copiar">Trabalhe só com o capítulo colado abaixo. Não invente regras nem complete o texto com outras fontes.
+<li><h3 id="titulo-processo-federal-1"><a href="processo-federal-1.html">Quem entra no processo, quem decide e como ele começa</a></h3><p class="meta">Cerca de 96 min · Rascunho<span data-leituras-de="processo-federal-1" hidden> · <span data-total-leituras></span></span></p><div class="acoes"><a href="texto/processo-federal-1.md" aria-describedby="titulo-processo-federal-1">Versão em texto</a><button type="button" data-copiar aria-describedby="titulo-processo-federal-1">Copiar para o ChatGPT</button></div><textarea hidden readonly aria-label="Pedido e texto do capítulo para copiar">Trabalhe só com o capítulo colado abaixo. Não invente regras nem complete o texto com outras fontes.
 
 Ofereça três práticas e espere que eu escolha uma delas.
 1. Dê um ponto de partida e peça que eu explique a ideia.
@@ -940,7 +940,7 @@ O que ficou sobre quem não pode decidir e sobre como o processo se instaura?
 - A camada de Curitiba mostra diferenças escolhidas. O quadro completo está no site de estudo.
 - Os tempos de leitura são estimativa do gerador, não medida.
 </textarea><p role="status"></p></li>
-<li><h3 id="titulo-processo-federal-2"><a href="processo-federal-2.html">Do primeiro ato à decisão: forma, intimação, prova e o dever de decidir</a></h3><p class="meta">Cerca de 96 min · Rascunho</p><div class="acoes"><a href="texto/processo-federal-2.md" aria-describedby="titulo-processo-federal-2">Versão em texto</a><button type="button" data-copiar aria-describedby="titulo-processo-federal-2">Copiar para o ChatGPT</button></div><textarea hidden readonly aria-label="Pedido e texto do capítulo para copiar">Trabalhe só com o capítulo colado abaixo. Não invente regras nem complete o texto com outras fontes.
+<li><h3 id="titulo-processo-federal-2"><a href="processo-federal-2.html">Do primeiro ato à decisão: forma, intimação, prova e o dever de decidir</a></h3><p class="meta">Cerca de 96 min · Rascunho<span data-leituras-de="processo-federal-2" hidden> · <span data-total-leituras></span></span></p><div class="acoes"><a href="texto/processo-federal-2.md" aria-describedby="titulo-processo-federal-2">Versão em texto</a><button type="button" data-copiar aria-describedby="titulo-processo-federal-2">Copiar para o ChatGPT</button></div><textarea hidden readonly aria-label="Pedido e texto do capítulo para copiar">Trabalhe só com o capítulo colado abaixo. Não invente regras nem complete o texto com outras fontes.
 
 Ofereça três práticas e espere que eu escolha uma delas.
 1. Dê um ponto de partida e peça que eu explique a ideia.
@@ -1630,7 +1630,7 @@ O que ficou sobre a decisão e sobre o fim do processo?
 - A lei federal está na redação compilada que o Planalto mostrava em 25/11/2026.
 - Os tempos de leitura são estimativa do gerador, não medida.
 </textarea><p role="status"></p></li>
-<li><h3 id="titulo-processo-federal-3"><a href="processo-federal-3.html">A gratificação pode ser cortada? Anulação, recurso e prazos</a></h3><p class="meta">Cerca de 89 min · Rascunho</p><div class="acoes"><a href="texto/processo-federal-3.md" aria-describedby="titulo-processo-federal-3">Versão em texto</a><button type="button" data-copiar aria-describedby="titulo-processo-federal-3">Copiar para o ChatGPT</button></div><textarea hidden readonly aria-label="Pedido e texto do capítulo para copiar">Trabalhe só com o capítulo colado abaixo. Não invente regras nem complete o texto com outras fontes.
+<li><h3 id="titulo-processo-federal-3"><a href="processo-federal-3.html">A gratificação pode ser cortada? Anulação, recurso e prazos</a></h3><p class="meta">Cerca de 89 min · Rascunho<span data-leituras-de="processo-federal-3" hidden> · <span data-total-leituras></span></span></p><div class="acoes"><a href="texto/processo-federal-3.md" aria-describedby="titulo-processo-federal-3">Versão em texto</a><button type="button" data-copiar aria-describedby="titulo-processo-federal-3">Copiar para o ChatGPT</button></div><textarea hidden readonly aria-label="Pedido e texto do capítulo para copiar">Trabalhe só com o capítulo colado abaixo. Não invente regras nem complete o texto com outras fontes.
 
 Ofereça três práticas e espere que eu escolha uma delas.
 1. Dê um ponto de partida e peça que eu explique a ideia.
@@ -2355,6 +2355,78 @@ Que garantias a pessoa do último caso pode exigir? Reconstitua o caminho do ped
       }
     });
   }
+</script>
+<script data-registro-leituras>(function () {
+  "use strict";
+  const prefixo = "atlas:leituras:";
+  const pendentes = new Map();
+  let gravadas = new Set();
+  const registros = [];
+
+  function avisar() {
+    const aviso = document.getElementById("aviso-armazenamento");
+    if (aviso) aviso.hidden = false;
+  }
+
+  function atualizar() {
+    try {
+      const dados = window.localStorage;
+      const atuais = new Set();
+      for (let i = 0; i < dados.length; i++) {
+        const chave = dados.key(i);
+        if (chave && chave.startsWith(prefixo) && dados.getItem(chave) === "1") atuais.add(chave);
+      }
+      gravadas = atuais;
+    } catch { avisar(); }
+    const marcas = new Set(gravadas);
+    for (const [chave, ativa] of pendentes) {
+      if (ativa) marcas.add(chave);
+      else marcas.delete(chave);
+    }
+    for (const registro of registros) {
+      const leituras = [...marcas].filter(chave => chave.startsWith(registro.prefixo)).sort();
+      const n = leituras.length;
+      registro.ultima = leituras[n - 1];
+      registro.total.textContent = n === 1 ? "1 leitura" : n + " leituras";
+      if (registro.desfazer) registro.desfazer.disabled = !n;
+      registro.grupo.hidden = !registro.desfazer && !n;
+    }
+  }
+
+  function guardar(chave, ativa) {
+    pendentes.set(chave, ativa);
+    try {
+      for (const [id, marcada] of pendentes) {
+        if (marcada) window.localStorage.setItem(id, "1");
+        else window.localStorage.removeItem(id);
+        if (marcada) gravadas.add(id);
+        else gravadas.delete(id);
+        pendentes.delete(id);
+      }
+    } catch { avisar(); }
+    atualizar();
+  }
+
+  for (const grupo of document.querySelectorAll("[data-leituras-de]")) {
+    const contar = grupo.querySelector("[data-marcar-leitura]");
+    const desfazer = grupo.querySelector("[data-desfazer-leitura]");
+    const registro = {grupo, desfazer, total: grupo.querySelector("[data-total-leituras]"),
+      prefixo: prefixo + grupo.getAttribute("data-leituras-de") + ":"};
+    registros.push(registro);
+    if (contar) contar.addEventListener("click", () => {
+      const id = window.crypto.getRandomValues(new Uint32Array(4)).join("-");
+      guardar(registro.prefixo + Date.now() + "-" + id, true);
+    });
+    if (desfazer) desfazer.addEventListener("click", () => {
+      if (registro.ultima) guardar(registro.ultima, false);
+    });
+  }
+  window.addEventListener("storage", evento => {
+    if (evento.key === null || evento.key.startsWith(prefixo)) atualizar();
+  });
+  window.addEventListener("pageshow", atualizar);
+  atualizar();
+})();
 </script>
 </body>
 </html>
