@@ -1,5 +1,31 @@
 [
  {
+  "id": "previdencia-curitiba-essencial",
+  "arquivo": "previdencia-curitiba-essencial.html",
+  "serie": "Leitura essencial de Curitiba",
+  "parte": "1 de 1",
+  "titulo": "Quem está segurado e desde quando a pensão é devida?",
+  "abertura": "Uma servidora muda de local de trabalho. Depois da morte dela, o cônjuge pede a pensão. A cessão e a data do pedido levantam perguntas diferentes sobre o regime próprio de Curitiba.",
+  "minutos": 13,
+  "blocos": 1,
+  "regras": 8,
+  "estado": "rascunho",
+  "secoes": [
+   {
+    "n": 1,
+    "titulo": "Da cessão ao pedido de pensão",
+    "id": "s1"
+   }
+  ],
+  "norma": "Lei Complementar nº 133/2021 (Curitiba)",
+  "consulta": "2026-11-29",
+  "avisos_da_camada": 0,
+  "perguntas": 2,
+  "minutos_por_bloco": [
+   13
+  ]
+ },
+ {
   "id": "processo-federal-1",
   "arquivo": "processo-federal-1.html",
   "serie": "O processo administrativo federal",

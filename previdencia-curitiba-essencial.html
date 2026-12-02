@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlas · Quem está segurado e desde quando a pensão é devida?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&family=Literata:ital,wght@0,400..700;1,400..700&display=swap">
+<script>
+  /* Antes da primeira pintura: o tema, o tamanho da letra e a camada de Curitiba que o leitor escolheu. Sem armazenamento, ficam os padrões. */
+  try {
+    var t = window.localStorage.getItem("estudos-procuradorias:tema");
+    if (t === "claro") document.documentElement.setAttribute("data-theme", "light");
+    if (t === "escuro") document.documentElement.setAttribute("data-theme", "dark");
+    var p = JSON.parse(window.localStorage.getItem("atlas:prefs") || "{}") || {};
+    if ([0.9, 1, 1.1, 1.2, 1.32].includes(p.escala)) document.documentElement.style.setProperty("--escala", String(p.escala));
+    document.documentElement.setAttribute("data-camada", p.camada === false ? "off" : "on");
+  } catch (e) { document.documentElement.setAttribute("data-camada", "on"); }
+</script>
+<style>
+/* Atlas da Procuradoria, leitor de capítulo. Gerado por ferramentas/gerar_livro.py a partir de colecao/_link/livro/fonte/.
+   Layout: na tela larga, três colunas: a rota das seções, o texto em cerca de 66 caracteres e a lei ao lado; no telefone,
+   uma coluna, a rota numa gaveta e a lei numa folha que sobe de baixo. Os tokens são os da abertura do link. */
+:root {
+  --papel: #f6f3ec; --superficie: #fdfbf6; --superficie-2: #efeadf;
+  --tinta: #22201b; --apagado: #625d54; --fio: #ddd6c8; --fio-forte: #b3ab9b;
+  --municipal: #a23d16; --municipal-fundo: #f8ebe3;
+  --federal: #1f5696; --federal-fundo: #e8eef7;
+  --m-lei: #2a6748; --m-lei-fundo: #e2efe7;
+  --atencao: #5e4300; --atencao-fundo: #f3dfae; --atencao-borda: #c19a3e;
+  --botao: #22201b; --botao-texto: #fdfbf6; --foco: #22201b; --aura: #c9973a; --aura-tinta: #7a5a12;
+  --titulos: "Bricolage Grotesque", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  --texto: "Literata", "Charter", "Iowan Old Style", "Noto Serif", Georgia, serif;
+  --sans: "Bricolage Grotesque", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", "Cascadia Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  --escala: 1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #191816; --superficie: #23211e; --superficie-2: #2c2a26;
+    --tinta: #ebe5d9; --apagado: #a69f93; --fio: #3a3631; --fio-forte: #5c574e;
+    --municipal: #f0916b; --municipal-fundo: #2e211b;
+    --federal: #88b7ef; --federal-fundo: #1b2431;
+    --m-lei: #8bcba7; --m-lei-fundo: #1b2a22;
+    --atencao: #f3cf78; --atencao-fundo: #4b3a12; --atencao-borda: #8a6d2a;
+    --botao: #e9e3d7; --botao-texto: #191816; --foco: #f5f0e6; --aura: #d9b46a; --aura-tinta: #e6c98b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #191816; --superficie: #23211e; --superficie-2: #2c2a26;
+  --tinta: #ebe5d9; --apagado: #a69f93; --fio: #3a3631; --fio-forte: #5c574e;
+  --municipal: #f0916b; --municipal-fundo: #2e211b;
+  --federal: #88b7ef; --federal-fundo: #1b2431;
+  --m-lei: #8bcba7; --m-lei-fundo: #1b2a22;
+  --atencao: #f3cf78; --atencao-fundo: #4b3a12; --atencao-borda: #8a6d2a;
+  --botao: #e9e3d7; --botao-texto: #191816; --foco: #f5f0e6; --aura: #d9b46a; --aura-tinta: #e6c98b;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 4.75rem; color-scheme: light; }
+body {
+  margin: 0; color: var(--tinta); font-family: var(--sans); font-size: 1rem; line-height: 1.5;
+  background: radial-gradient(64rem 24rem at 92% -12%, color-mix(in oklab, var(--aura) 13%, transparent), transparent 72%), var(--papel);
+  background-repeat: no-repeat; -webkit-font-smoothing: antialiased;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 50; background: var(--papel); }
+h1, h2, h3 { font-family: var(--titulos); margin: 0; line-height: 1.1; text-wrap: balance; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+a { color: inherit; text-underline-offset: .18em; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; border-radius: 3px; }
+img { max-width: 100%; }
+.rot { font-family: var(--sans); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--apagado); }
+
+/* a barra do topo */
+.barra { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: color-mix(in oklab, var(--papel) 90%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--fio); }
+#aviso-armazenamento { max-width: 82rem; margin: 0 auto; padding: .35rem 1rem; font-size: .875rem; }
+.barra-dentro { display: flex; align-items: center; gap: .4rem; min-height: 3.25rem; max-width: 82rem; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.volta { font-family: var(--titulos); font-weight: 700; font-size: 1.0625rem; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: 2.75rem; padding-right: .4rem; letter-spacing: -.01em; }
+.volta::before { content: "‹"; margin-right: .35rem; color: var(--apagado); font-weight: 400; }
+.onde { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--apagado); font-size: .875rem; }
+.b { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.5rem; min-width: 2.5rem; padding: .2rem .7rem; background: transparent; border: 1px solid var(--fio-forte); border-radius: 999px; font-size: .875rem; font-weight: 500; white-space: nowrap; }
+.b:hover { border-color: var(--tinta); }
+#cronometro { color: var(--apagado); border-color: transparent; }
+#cronometro:hover { color: var(--tinta); border-color: var(--fio-forte); }
+.chave .bola { width: .7rem; height: .7rem; border-radius: 50%; border: 2px solid var(--fio-forte); background: transparent; flex: none; }
+.chave[aria-pressed="true"] { border-color: var(--municipal); color: var(--municipal); background: var(--municipal-fundo); font-weight: 600; }
+.chave[aria-pressed="true"] .bola { background: var(--municipal); border-color: var(--municipal); }
+.ajustes { position: relative; }
+.ajustes > summary { list-style: none; }
+.ajustes > summary::-webkit-details-marker { display: none; }
+.ajustes-caixa { position: absolute; right: 0; top: calc(100% + .5rem); width: 15.5rem; max-width: calc(100vw - 32px); background: var(--superficie); border: 1px solid var(--fio-forte); border-radius: .8rem; padding: .9rem; display: flex; flex-direction: column; gap: .8rem; box-shadow: 0 18px 40px -22px rgba(30, 24, 12, .5); }
+.ajustes-linha { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: .875rem; }
+.ajustes-linha .grupo { display: inline-flex; gap: .3rem; }
+.progresso { height: 2px; }
+.progresso i { display: block; height: 100%; width: 0; background: var(--aura); }
+#b-secoes { display: inline-flex; }
+@media (min-width: 76rem) { #b-secoes { display: none; } }
+@media (max-width: 30rem) {
+  .onde { display: none; }
+  .barra-dentro {
+    flex-wrap: wrap; justify-content: space-between; gap: .1rem;
+    padding-left: max(.5rem, env(safe-area-inset-left, 0px)); padding-right: max(.5rem, env(safe-area-inset-right, 0px));
+  }
+  .volta { padding-right: 0; }
+  .barra-dentro > .b, .ajustes > summary { padding-inline: .25rem; }
+  .ajustes { margin-left: auto; }
+}
+
+/* o palco */
+.palco { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 2rem; max-width: 82rem; margin-inline: auto; padding-block: 1.25rem 6rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 60rem) { .palco { grid-template-columns: minmax(0, 40rem) minmax(17rem, 21rem); justify-content: center; } }
+@media (min-width: 76rem) { .palco { grid-template-columns: 12rem minmax(0, 40rem) minmax(18rem, 21rem); } }
+
+/* a rota das seções */
+.rota { font-size: .875rem; }
+.rota ol { list-style: none; display: flex; flex-direction: column; }
+.rota li { position: relative; }
+.rota li a { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: .55rem; align-items: start; padding: .42rem 0; text-decoration: none; color: var(--apagado); line-height: 1.3; }
+.rota li::before { content: ""; position: absolute; left: .72rem; top: 0; bottom: 0; width: 2px; background: var(--fio); }
+.rota li:first-child::before { top: .9rem; }
+.rota li:last-child::before { bottom: calc(100% - .9rem); }
+.rota .n { position: relative; z-index: 1; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 2px solid var(--fio-forte); background: var(--papel); display: inline-flex; align-items: center; justify-content: center; font-size: .6875rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--apagado); }
+.rota li.visto .n { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+.rota li.aqui a { color: var(--tinta); font-weight: 600; }
+.rota li.aqui .n { background: var(--aura); border-color: var(--aura); color: #1d1a14; box-shadow: 0 0 0 4px color-mix(in oklab, var(--aura) 28%, transparent); }
+.rota li.pare .n { border-style: dashed; font-size: .75rem; }
+.rota li.pare a { font-style: italic; }
+.rota-serie { margin-top: 1.1rem; padding-top: .9rem; border-top: 1px solid var(--fio); display: flex; flex-direction: column; gap: .35rem; }
+.rota-serie a { color: var(--apagado); text-decoration: none; line-height: 1.3; }
+.rota-serie a:hover, .rota li a:hover { color: var(--tinta); }
+.rota-serie .atual { color: var(--tinta); font-weight: 600; }
+@media (min-width: 76rem) { .rota { position: sticky; top: 4.75rem; align-self: start; max-height: calc(100vh - 6rem); overflow: auto; padding: .25rem .25rem 1rem 0; } .rota-fechar { display: none; } }
+@media (max-width: 75.99rem) {
+  .rota { position: fixed; z-index: 45; inset: 0 auto 0 0; width: min(21rem, 88vw); background: var(--superficie); border-right: 1px solid var(--fio-forte); padding: calc(1rem + env(safe-area-inset-top, 0px)) 1.1rem calc(1.5rem + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); overflow: auto; transform: translateX(-102%); visibility: hidden; font-size: 1rem; }
+  .rota.aberta { transform: none; visibility: visible; box-shadow: 30px 0 60px -30px rgba(20, 16, 8, .55); }
+  .rota .n { background: var(--superficie); }
+  .rota-cab { display: flex; align-items: center; justify-content: space-between; margin-bottom: .6rem; }
+}
+.veu { position: fixed; inset: 0; z-index: 40; background: rgba(20, 16, 8, .32); border: 0; padding: 0; }
+
+/* o texto */
+.texto { min-width: 0; font-family: var(--texto); font-size: calc(1.0625rem * var(--escala)); line-height: 1.68; display: flex; flex-direction: column; gap: 1.15em; }
+@media (min-width: 60rem) { .texto { font-size: calc(1.125rem * var(--escala)); } }
+.texto > *, .secao > *, .caixa > * { min-width: 0; }
+.texto p { text-wrap: pretty; overflow-wrap: break-word; }
+.texto ul.pontos, .texto ol.pontos { display: flex; flex-direction: column; gap: .45em; padding-left: 1.25em; }
+.texto ul.pontos li { list-style: none; position: relative; }
+.texto ul.pontos li::before { content: ""; position: absolute; left: -1.05em; top: .78em; width: .5em; height: 2px; background: var(--fio-forte); }
+.texto em { font-style: italic; }
+.texto strong { font-weight: 650; }
+.texto a.ir { text-decoration-color: var(--fio-forte); }
+
+/* a capa do capítulo */
+.capa { display: flex; flex-direction: column; gap: 1rem; padding-block: 1rem 1.4rem; }
+.capa h1 { font-size: clamp(2.2rem, 1.3rem + 3.6vw, 3.5rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.02; }
+.capa .abertura { font-size: 1.14em; line-height: 1.55; }
+.ficha-tecnica { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem .5rem; font-family: var(--sans); font-size: .8125rem; color: var(--apagado); }
+.ficha-tecnica li { border: 1px solid var(--fio); border-radius: 999px; padding: .15rem .7rem; background: var(--superficie); }
+.estado { font-family: var(--sans); font-size: .875rem; color: var(--apagado); line-height: 1.45; }
+.selo { display: inline-block; font-family: var(--sans); font-size: .6875rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; padding: .1rem .5rem; border-radius: 3px; border: 1px solid var(--atencao-borda); background: var(--atencao-fundo); color: var(--atencao); margin-right: .4rem; vertical-align: .08em; }
+.como-ler { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 2px solid var(--tinta); font-family: var(--sans); font-size: .9375rem; line-height: 1.45; }
+.como-ler li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: .6rem; padding: .6rem 0; border-bottom: 1px solid var(--fio); align-items: baseline; }
+.como-ler .k { font-family: var(--mono); font-size: .8125rem; color: var(--apagado); }
+.retomar { font-family: var(--sans); font-size: .9375rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; padding: .7rem 1rem; border: 1px solid var(--aura); border-radius: .8rem; background: color-mix(in oklab, var(--aura) 12%, var(--superficie)); }
+
+/* as seções */
+.secao { display: flex; flex-direction: column; gap: 1.15em; padding-top: 2.4em; margin-top: 1.1em; border-top: 1px solid var(--fio-forte); }
+.s-cab { display: flex; flex-direction: column; gap: .45rem; }
+.s-cab h2 { font-size: clamp(1.55rem, 1.2rem + 1.3vw, 2.05rem); font-weight: 650; letter-spacing: -.015em; }
+.s-meta { font-family: var(--sans); font-size: .8125rem; color: var(--apagado); display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; }
+.texto h3 { font-size: 1.12em; font-weight: 650; margin-top: .5em; }
+.leve { font-family: var(--sans); font-size: .8125rem; font-weight: 500; background: transparent; border: 1px solid var(--fio-forte); border-radius: 999px; padding: .2rem .75rem; min-height: 2rem; }
+.leve:hover { border-color: var(--tinta); }
+.botao { font-family: var(--sans); font-size: .9375rem; font-weight: 600; background: var(--botao); color: var(--botao-texto); border: 1px solid var(--botao); border-radius: 999px; padding: .5rem 1.2rem; min-height: 2.75rem; }
+a.botao { display: inline-flex; align-items: center; text-decoration: none; }
+
+/* a etiqueta do artigo e o valor que ela sustenta */
+.art { font-family: var(--mono); font-size: .7em; line-height: 1.25; padding: .14em .48em; margin: 0 .1em 0 .32em; border: 1px solid color-mix(in oklab, var(--federal) 42%, transparent); background: var(--federal-fundo); color: var(--federal); border-radius: 4px; vertical-align: .1em; white-space: normal; overflow-wrap: anywhere; text-align: left; font-style: normal; font-weight: 500; }
+.art.m { color: var(--municipal); background: var(--municipal-fundo); border-color: color-mix(in oklab, var(--municipal) 42%, transparent); border-radius: 999px; padding-inline: .6em; }
+.art:hover { border-color: currentColor; }
+.art[aria-pressed="true"] { background: var(--federal); color: var(--superficie); border-color: var(--federal); }
+.art.m[aria-pressed="true"] { background: var(--municipal); color: var(--superficie); border-color: var(--municipal); }
+.fato:has(.art:hover) .fv, .fato:has(.art:focus-visible) .fv, .fato.aceso .fv { background: color-mix(in oklab, var(--aura) 30%, transparent); border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* os blocos */
+.caixa { display: flex; flex-direction: column; gap: .75em; }
+.caso { position: relative; padding: clamp(1.1rem, 3.4vw, 1.9rem); border: 1px solid var(--fio); border-radius: 1.1rem; background: linear-gradient(180deg, color-mix(in oklab, var(--aura) 10%, var(--superficie)), var(--superficie) 62%); box-shadow: 0 1px 0 var(--fio), 0 26px 48px -34px rgba(40, 32, 20, .35); }
+.caso::after { content: ""; position: absolute; top: -1px; right: clamp(1.1rem, 4vw, 2rem); width: 1.1rem; height: 2.2rem; background: var(--aura); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%); }
+.caso .rot { color: var(--aura-tinta); }
+.pergunta, .teste { padding: 1.05rem 1.1rem 1.15rem; border: 1px solid var(--fio-forte); border-radius: .9rem; background: var(--superficie); }
+.pergunta .q-texto { font-weight: 600; font-size: 1.04em; line-height: 1.5; display: flex; flex-direction: column; gap: .6em; }
+.pergunta textarea, .parada textarea { width: 100%; max-width: 100%; min-height: 4.2rem; resize: vertical; background: var(--papel); border: 1px solid var(--fio-forte); border-radius: .5rem; padding: .55rem .7rem; font-family: var(--texto); font-size: .95em; line-height: 1.5; }
+.pergunta .botao, .parada .botao { align-self: flex-start; }
+.resposta { display: flex; flex-direction: column; gap: .75em; border-top: 1px dashed var(--fio-forte); padding-top: .85em; }
+.como { font-family: var(--sans); font-size: .8125rem; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; color: var(--apagado); padding-top: .2rem; }
+.como button, .ops button { font-family: var(--sans); font-size: .8125rem; background: transparent; border: 1px solid var(--fio-forte); border-radius: 999px; padding: .2rem .7rem; min-height: 2.1rem; }
+.como button[aria-pressed="true"], .ops button[aria-pressed="true"] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.como button[data-r="ok"][aria-pressed="true"], .ops button:is([data-c="ok"], [data-c="esforco"])[aria-pressed="true"] { background: var(--m-lei); border-color: var(--m-lei); color: var(--superficie); }
+.cuidado { border-block: 1px solid var(--atencao-borda); padding-block: .8em; }
+.cuidado .rot { color: var(--atencao); }
+.curitiba { display: block; border-radius: .9rem; background: var(--municipal-fundo); border: 1px solid color-mix(in oklab, var(--municipal) 28%, transparent); }
+.curitiba > summary { padding: .85rem 1.1rem; color: var(--municipal); cursor: pointer; }
+.curitiba > .caixa { padding: 0 1.1rem 1.1rem; }
+:root[data-camada="off"] .curitiba { display: none; }
+.par { display: flex; flex-direction: column; gap: .35em; padding-top: .75em; border-top: 1px solid color-mix(in oklab, var(--municipal) 22%, transparent); }
+.par:first-of-type { border-top: 0; padding-top: 0; }
+.par-t { font-family: var(--sans); font-weight: 650; font-size: .95em; }
+.par-a { font-size: .95em; }
+.par-a b { font-family: var(--sans); font-size: .8em; letter-spacing: .06em; text-transform: uppercase; color: var(--atencao); margin-right: .35em; }
+.leitura { padding-left: 1rem; border-left: 2px dotted var(--fio-forte); }
+.nota { padding: .8rem 1rem; border-radius: .7rem; background: color-mix(in oklab, var(--aura) 10%, var(--superficie)); }
+.nota > .rot { color: var(--aura-tinta); }
+/* o teclado: a parada marcada, a lista de atalhos e as teclas no texto */
+.cursor { outline: 2px solid var(--aura); outline-offset: 4px; border-radius: .6rem; }
+kbd { font-family: var(--mono); font-size: .85em; border: 1px solid var(--fio-forte); border-bottom-width: 2px; border-radius: 4px; padding: 0 .32em; background: var(--superficie); white-space: nowrap; }
+.atalhos { position: fixed; z-index: 60; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: min(28rem, calc(100vw - 32px)); max-height: 82vh; overflow: auto; background: var(--superficie); border: 1px solid var(--fio-forte); border-radius: .9rem; padding: 1rem 1.1rem; box-shadow: 0 24px 50px -24px rgba(20, 16, 8, .6); font-family: var(--sans); font-size: .875rem; line-height: 1.4; }
+.atalhos dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .32rem .9rem; margin: .6rem 0 0; }
+.atalhos dt { font-family: var(--mono); font-size: .8125rem; white-space: nowrap; color: var(--federal); }
+.atalhos dd { margin: 0; }
+.atalhos-pe { margin-top: .7rem; color: var(--apagado); }
+/* Os atalhos não se anunciam: valem fora das caixas de texto, e a lista só aparece com a tecla "?". */
+.atalhos > .x { position: absolute; top: .55rem; right: .55rem; }
+.ajustes-linha .apag { color: var(--apagado); }
+.ajustes .b[aria-pressed="true"] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.leitura > .rot, .mnemonico > .rot { color: var(--apagado); }
+.mnemonico { padding: .9rem 1rem; border: 1px dashed var(--fio-forte); border-radius: .7rem; }
+details.fundo { border: 1px solid var(--fio); border-radius: .8rem; background: var(--superficie); }
+details.fundo > summary { cursor: pointer; padding: .7rem 1rem; font-family: var(--sans); font-weight: 600; font-size: .9375rem; list-style: none; display: flex; gap: .6rem; align-items: baseline; }
+details.fundo > summary::-webkit-details-marker { display: none; }
+details.fundo > summary::before { content: "+"; font-family: var(--mono); color: var(--apagado); }
+details.fundo[open] > summary::before { content: "−"; }
+details.fundo > .caixa { padding: 0 1rem 1rem; }
+.tese { padding: 1rem 1.1rem; border-radius: .9rem; background: var(--m-lei-fundo); border: 1px solid color-mix(in oklab, var(--m-lei) 30%, transparent); }
+.tese > .rot { color: var(--m-lei); }
+.tese blockquote { margin: 0; font-size: 1.05em; line-height: 1.55; }
+.tese .t-meta { font-family: var(--sans); font-size: .8125rem; color: var(--apagado); line-height: 1.45; }
+
+/* o teste rápido */
+.teste ol { list-style: none; display: flex; flex-direction: column; }
+.teste li { display: flex; flex-direction: column; gap: .4em; padding: .7em 0; border-top: 1px solid var(--fio); }
+.teste li:first-child { border-top: 0; padding-top: .2em; }
+.teste .t-q { font-weight: 600; line-height: 1.45; }
+.teste .t-r { display: flex; flex-direction: column; gap: .4em; }
+.teste .t-ver { align-self: flex-start; }
+.teste .ops { flex-wrap: wrap; }
+.teste-placar { font-family: var(--sans); font-size: .8125rem; color: var(--apagado); }
+
+/* o ponto de parada */
+.parada { margin-top: 1.4em; padding: clamp(1.1rem, 3.4vw, 1.8rem); border-radius: 1.1rem; border: 1px solid var(--aura); background: color-mix(in oklab, var(--aura) 12%, var(--superficie)); display: flex; flex-direction: column; gap: .8em; }
+.parada .rot { color: var(--aura-tinta); }
+.parada h3 { font-size: 1.3em; margin: 0; }
+.parada ol.passos { font-family: var(--sans); font-size: .875rem; color: var(--apagado); list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; }
+.p-lista { list-style: none; display: flex; flex-direction: column; }
+.p-lista li { display: flex; flex-direction: column; gap: .35em; padding: .65em 0; border-top: 1px solid color-mix(in oklab, var(--aura) 40%, transparent); }
+.ops { display: inline-flex; gap: .35rem; }
+body.material-fechado .texto > :not(.parada-ativa), body.material-fechado .lei, body.material-fechado .rota ol { filter: blur(9px); opacity: .28; pointer-events: none; user-select: none; }
+body.material-fechado .secao:has(.parada-ativa) { filter: none; opacity: 1; pointer-events: auto; }
+body.material-fechado .secao:has(.parada-ativa) > :not(.parada-ativa) { filter: blur(9px); opacity: .28; pointer-events: none; user-select: none; }
+
+/* o desenho do processo */
+.fluxo { margin: 0; display: flex; flex-direction: column; gap: .9rem; }
+.linha { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(6.4rem, 1fr)); row-gap: 1rem; font-family: var(--sans); }
+.linha li { position: relative; min-width: 0; }
+.linha li::before { content: ""; position: absolute; left: 0; right: 0; top: .55rem; height: 2px; background: var(--fio-forte); }
+.linha button { position: relative; display: block; width: 100%; text-align: left; background: transparent; border: 0; padding: 1.55rem .6rem .2rem 0; }
+.linha button::before { content: ""; position: absolute; left: 0; top: 0; width: 1.2rem; height: 1.2rem; border-radius: 50%; border: 2px solid var(--fio-forte); background: var(--papel); }
+.linha li.aqui button::before { background: var(--aura); border-color: var(--aura); }
+.linha button[aria-pressed="true"]::before { box-shadow: 0 0 0 5px color-mix(in oklab, var(--aura) 32%, transparent); border-color: var(--tinta); }
+.linha .t { display: block; font-weight: 650; font-size: .9375rem; line-height: 1.2; }
+.linha .e { display: block; font-size: .75rem; color: var(--apagado); margin-top: .15rem; }
+.linha li:not(.aqui) .t { color: var(--apagado); font-weight: 500; }
+.fluxo-det { border: 1px solid var(--fio); border-radius: .9rem; background: var(--superficie); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .6em; }
+.fluxo figcaption { font-family: var(--sans); font-size: .8125rem; color: var(--apagado); }
+
+/* os prazos por assunto */
+.quadro-prazos > button { margin-bottom: .7rem; }
+.prazos { border-collapse: collapse; table-layout: fixed; width: 100%; font-size: .95em; }
+.prazos th, .prazos td { padding: .55rem .55rem .55rem 0; text-align: left; vertical-align: top; overflow-wrap: anywhere; border-bottom: 1px solid var(--fio); }
+.prazos thead th { color: var(--apagado); font: 600 .8rem var(--sans); border-bottom: 2px solid var(--tinta); }
+.prazos th[scope="rowgroup"] { padding: 1rem 0 .35rem; font: 600 1rem var(--sans); }
+.prazos th[scope="row"] { font-weight: 400; }
+.prazos summary { cursor: pointer; font: 600 .875rem var(--sans); }
+.prazos details[open] summary { margin-bottom: .35rem; }
+.quadro-prazos:not(.em-treino) summary { display: none; }
+
+/* o fecho */
+.fecho { display: flex; flex-direction: column; gap: 1.15em; padding-top: 2.4em; margin-top: 1.1em; border-top: 2px solid var(--tinta); }
+.fecho h2 { font-size: clamp(1.4rem, 1.15rem + 1vw, 1.8rem); font-weight: 650; }
+.leituras { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; }
+.leituras .leve { min-height: 2.75rem; }
+.voltou { list-style: none; display: flex; flex-direction: column; font-family: var(--sans); font-size: .9375rem; }
+.voltou li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem .8rem; padding: .6rem 0; border-top: 1px solid var(--fio); }
+.voltou .causa { color: var(--apagado); font-size: .8125rem; }
+textarea.exporta { width: 100%; min-height: 9rem; font-family: var(--mono); font-size: .8125rem; background: var(--superficie); border: 1px solid var(--fio-forte); border-radius: .5rem; padding: .6rem; }
+.limites { font-family: var(--sans); font-size: .875rem; color: var(--apagado); line-height: 1.5; }
+.limites ul { list-style: none; display: flex; flex-direction: column; gap: .4rem; margin-top: .5rem; }
+.limites li { padding-left: 1rem; position: relative; }
+.limites li::before { content: ""; position: absolute; left: 0; top: .7em; width: .45rem; height: 1px; background: var(--fio-forte); }
+.seguinte { display: flex; flex-direction: column; gap: .5rem; padding: 1.2rem 1.3rem; border: 1px solid var(--fio-forte); border-radius: 1rem; background: var(--superficie); text-decoration: none; font-family: var(--sans); }
+.seguinte .t { font-family: var(--titulos); font-size: 1.35rem; font-weight: 650; line-height: 1.15; }
+.seguinte.espera { border-style: dashed; color: var(--apagado); }
+
+/* a lei ao lado */
+.lei { font-family: var(--sans); font-size: .9375rem; min-width: 0; }
+.lei-cab { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-bottom: .5rem; border-bottom: 2px solid var(--tinta); }
+.lei-corpo { display: flex; flex-direction: column; gap: .8rem; padding-top: .9rem; }
+.lei-norma { font-weight: 650; font-size: .875rem; display: flex; align-items: center; gap: .5rem; }
+.lei-norma::before { content: ""; width: .7rem; height: .7rem; border-radius: 2px; background: var(--federal); flex: none; }
+.lei-norma.municipal::before { background: var(--municipal); border-radius: 50%; }
+.lei-disp { font-family: var(--titulos); font-size: 1.35rem; font-weight: 650; letter-spacing: -.01em; }
+.artigo { font-family: var(--texto); font-size: 1rem; line-height: 1.6; display: flex; flex-direction: column; gap: .55em; }
+.artigo + .lei-sub { margin-top: .6rem; }
+.lei-sub { font-family: var(--titulos); font-size: 1.05rem; font-weight: 650; padding-top: .7rem; border-top: 1px solid var(--fio); }
+.artigo mark { background: color-mix(in oklab, var(--aura) 38%, transparent); color: inherit; border-radius: 2px; padding: .05em 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.artigo s.riscado { color: var(--apagado); }
+.artigo b.op { font-weight: 700; text-decoration: underline; text-decoration-color: var(--aura); text-decoration-thickness: 2px; text-underline-offset: .16em; }
+.tese .t-tema { font-family: var(--sans); font-size: .875rem; font-weight: 600; line-height: 1.4; }
+.tese .t-obs { font-family: var(--sans); font-size: .8125rem; line-height: 1.45; }
+.mapa { display: flex; flex-direction: column; gap: .7rem; font-family: var(--sans); font-size: .9375rem; padding-top: .4rem; }
+.mapa-bloco { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; padding: .8rem 1rem; border: 1px solid var(--fio); border-radius: .8rem; background: var(--superficie); }
+.mapa-bloco ol { list-style: none; display: flex; flex-direction: column; gap: .15rem; }
+.mapa-bloco a { text-decoration: none; line-height: 1.4; display: inline-block; padding: .12rem 0; }
+.mapa-bloco a:hover { text-decoration: underline; }
+.pergunta.erro .q-texto { font-weight: 500; font-style: italic; padding-left: .9rem; border-left: 3px double var(--atencao-borda); }
+.pergunta.erro > .rot { color: var(--atencao); }
+blockquote.trecho { margin: 0; font-family: var(--texto); font-size: 1rem; line-height: 1.6; padding: .7rem .85rem; background: var(--superficie); border: 1px solid var(--fio); border-radius: .6rem; }
+.lei-resumo { font-size: .875rem; line-height: 1.45; padding: .65rem .8rem; background: var(--superficie-2); border-radius: .6rem; }
+.lei-resumo b { display: block; font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--apagado); margin-bottom: .15rem; }
+.lei-alt { font-size: .8125rem; color: var(--atencao); background: var(--atencao-fundo); border: 1px solid var(--atencao-borda); border-radius: .5rem; padding: .45rem .65rem; line-height: 1.4; }
+.lei-fonte { font-size: .78rem; color: var(--apagado); line-height: 1.4; }
+.lei-nav { display: flex; justify-content: space-between; gap: .5rem; padding-top: .9rem; }
+.lei-dica { color: var(--apagado); line-height: 1.5; }
+.x { background: transparent; border: 1px solid var(--fio-forte); border-radius: 50%; width: 2.25rem; height: 2.25rem; font-size: 1.1rem; line-height: 1; }
+@media (min-width: 60rem) {
+  .lei { position: sticky; top: 4.75rem; align-self: start; max-height: calc(100vh - 6rem); overflow: auto; padding: .25rem .25rem 1.5rem; overscroll-behavior: contain; }
+  #lei-fechar { display: none; }
+}
+@media (max-width: 59.99rem) {
+  .lei { position: fixed; z-index: 35; left: 0; right: 0; bottom: 0; max-height: 62vh; overflow: auto; background: var(--superficie); border-top: 1px solid var(--fio-forte); border-radius: 1.1rem 1.1rem 0 0; box-shadow: 0 -24px 50px -26px rgba(20, 16, 8, .6); padding: .9rem max(16px, env(safe-area-inset-right, 0px)) calc(1.2rem + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); transform: translateY(104%); visibility: hidden; overscroll-behavior: contain; }
+  .lei.aberta { transform: none; visibility: visible; }
+  .lei-cab { position: sticky; top: -.9rem; background: var(--superficie); padding-top: .2rem; z-index: 1; }
+  blockquote.trecho { background: var(--papel); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lei, .rota { transition: transform .22s ease, visibility .22s; }
+  .progresso i { transition: width .15s linear; }
+  html { scroll-behavior: smooth; }
+}
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="barra-dentro">
+    <a class="volta" href="index.html">Atlas</a>
+    <span class="onde" id="onde">Leitura essencial de Curitiba · capítulo 1 de 1</span>
+    <button type="button" class="b" id="cronometro" hidden>Começar</button>
+    <button type="button" class="b" id="b-secoes" aria-controls="rota" aria-expanded="false">Seções</button>
+    <button type="button" class="b chave" id="camada" aria-pressed="true" title="Mostra ou esconde o que muda na lei de Curitiba"><span class="bola" aria-hidden="true"></span><span id="camada-rotulo">Curitiba</span></button>
+    <details class="ajustes" id="ajustes">
+      <summary class="b" aria-label="Letra e tema">Aa</summary>
+      <div class="ajustes-caixa">
+        <div class="ajustes-linha"><span>Letra</span><span class="grupo"><button type="button" class="b" id="letra-menos" aria-label="Diminuir a letra">A−</button><button type="button" class="b" id="letra-mais" aria-label="Aumentar a letra">A+</button></span></div>
+        <div class="ajustes-linha"><span>Tema</span><span class="grupo"><button type="button" class="b" data-tema="auto">Auto</button><button type="button" class="b" data-tema="claro">Claro</button><button type="button" class="b" data-tema="escuro">Escuro</button></span></div>
+        <div class="ajustes-linha"><span>Teclado</span><span class="apag">? mostra os atalhos</span></div>
+      </div>
+    </details>
+  </div>
+  <p id="aviso-armazenamento" role="status" hidden>O navegador teve dificuldade para ler ou guardar seu progresso. Antes de sair, use <a href="#copiar">Copiar as minhas respostas</a>.</p>
+  <div class="progresso" aria-hidden="true"><i id="progresso"></i></div>
+</header>
+
+<div class="palco">
+<nav class="rota" id="rota" aria-label="Seções do capítulo"><div class="rota-cab"><p class="rot">Leitura essencial de Curitiba · capítulo 1 de 1</p><button type="button" class="x rota-fechar" aria-label="Fechar">×</button></div><ol><li data-s="s1"><a href="#s1"><span class="n">1</span><span class="t">Da cessão ao pedido de pensão</span></a></li><li class="pare" data-s="p1"><a href="#p1"><span class="n">II</span><span class="t">ponto de parada</span></a></li><li data-s="fecho"><a href="#fecho"><span class="n">✓</span><span class="t">Antes de fechar</span></a></li></ol><div class="rota-serie"><p class="rot">Leitura essencial de Curitiba</p><a href="previdencia-curitiba-essencial.html" class="atual">1. Quem está segurado e desde quando a pensão é devida?</a></div></nav>
+<main class="texto" id="texto">
+<header class="capa" id="topo">
+<p class="rot">Atlas da Procuradoria · Leitura essencial de Curitiba · capítulo 1 de 1</p>
+<h1>Quem está segurado e desde quando a pensão é devida?</h1>
+<p class="abertura">Uma servidora muda de local de trabalho. Depois da morte dela, o cônjuge pede a pensão. A cessão e a data do pedido levantam perguntas diferentes sobre o regime próprio de Curitiba.</p>
+<ul class="ficha-tecnica">
+<li>cerca de 13 min, em 1 bloco com ponto de parada</li>
+<li>8 regras conferidas no texto oficial</li>
+<li>Lei Complementar nº 133/2021 (Curitiba), texto consultado em 29/11/2026</li>
+</ul>
+<p class="estado"><span class="selo">Rascunho</span>As regras e os artigos foram conferidos por verificadores. Um segundo leitor conferiu os oito fatos e a aplicação ao caso nos dispositivos municipais. O recorte está nos limites do capítulo.</p>
+<ul class="como-ler">
+<li><span class="k">1</span><span>Toque numa etiqueta, como esta: <button type="button" class="art m" data-f="cwb-lc-133-2021.f027">Curitiba · art. 3º, I</button> O artigo inteiro abre ao lado, com o trecho que sustenta a frase marcado e as palavras que mandam (<em>deve</em>, <em>pode</em>, <em>salvo</em>) em destaque.</span></li>
+<li><span class="k">2</span><span>Em cada parada do texto, explique ou responda antes de abrir. Uma tarefa por vez, no seu ritmo: nada avança sozinho. Os pontos que você marcar para rever aparecem no fim.</span></li>
+
+
+</ul>
+<div class="retomar" id="retomar" hidden><span>Você parou em <strong id="retomar-onde"></strong>.</span><a class="botao" id="retomar-ir" href="#topo">Continuar dali</a></div>
+<p class="retomar" id="aviso-voltou" hidden><span><strong id="aviso-voltou-n"></strong> da última vez.</span><a class="ir" href="#fecho">Refazer agora</a></p>
+<div class="mapa"><p class="rot">O mapa do capítulo · três minutos só olhando os títulos</p><div class="mapa-bloco"><p class="rot">Bloco 1 · cerca de 13 min</p><ol><li><a class="ir" href="#s1">1. Da cessão ao pedido de pensão</a></li></ol></div></div>
+</header>
+<section class="secao" id="s1" data-bloco="p-a5d1846c0f24e779ccba247e"><header class="s-cab"><p class="rot">Seção 1</p><h2>Da cessão ao pedido de pensão</h2><p class="s-meta"><span>arts. 3º, 5º e 20 e 21 · 8 regras</span><button type="button" class="leve" data-lei-secao="s1">Ler a lei desta seção</button></p></header>
+<div class="caixa caso"><p class="rot">O caso</p><p>Caso fictício. Uma servidora estatutária ocupa cargo efetivo na Prefeitura de Curitiba. Está cedida a outro órgão quando falece. O cônjuge pede a pensão na semana seguinte e sua condição de beneficiário é reconhecida. Que diferença faz a servidora estar trabalhando em outro órgão no dia da morte?</p></div>
+<p>Comece pelo vínculo. A servidora ocupava cargo efetivo, com vínculo estatutário, na administração direta de Curitiba. A lei a inclui entre os segurados do Regime Próprio de Previdência Social (RPPS) <button type="button" class="art m" data-f="cwb-lc-133-2021.f027">Curitiba · art. 3º, I</button>. Para quem a lei abrange, a filiação é <span class="fato"><span class="fv">obrigatória</span> <button type="button" class="art m" data-f="cwb-lc-133-2021.f026">Curitiba · art. 3º, caput</button></span>. A cessão muda onde a servidora trabalha. Ainda assim, ela <span class="fato"><span class="fv">continua entre os segurados do RPPS</span> <button type="button" class="art m" data-f="cwb-lc-133-2021.f029">Curitiba · art. 3º, § 1º</button></span>.</p>
+<p>Agora olhe para quem pede o benefício. A lei prevê <span class="fato"><span class="fv">a pensão por morte</span> <button type="button" class="art m" data-f="cwb-lc-133-2021.f039">Curitiba · art. 5º, II</button></span> para os dependentes do servidor e inclui o cônjuge entre os beneficiários <button type="button" class="art m" data-f="cwb-lc-133-2021.f388">Curitiba · art. 20, caput e I</button>. No caso, já sabemos quem pode receber. Falta descobrir desde quando.</p>
+<p>Compare duas datas. Para este cônjuge, o pedido feito em <span class="fato"><span class="fv">até 90 dias depois do óbito</span> <button type="button" class="art m" data-f="cwb-lc-133-2021.f182">Curitiba · art. 21, I</button></span> permite contar a pensão desde o óbito. Se deixar passar esse prazo, o benefício passa a ser devido <span class="fato"><span class="fv">da data do requerimento</span> <button type="button" class="art m" data-f="cwb-lc-133-2021.f184">Curitiba · art. 21, II</button></span>.</p>
+<div class="caixa nota"><p class="rot">E se quem pede é filho?</p><p>Entre os filhos que já preenchem as condições para receber a pensão, a lei garante o benefício desde o óbito, independentemente daquele prazo, para <span class="fato"><span class="fv">os filhos menores de 16 anos ou incapazes</span> <button type="button" class="art m" data-f="cwb-lc-133-2021.f183">Curitiba · art. 21, I</button></span>.</p></div>
+<details class="fundo"><summary>Aprofundamento: Praticar com o caso</summary><div class="caixa"><div class="caixa pergunta pergunta" id="q1" data-q="q-86ac769623a00db630b15240"><p class="rot">Responda antes de abrir</p><div class="q-texto"><p>O que marca o início da pensão deste cônjuge, a morte da servidora ou o pedido feito na semana seguinte?</p></div><textarea id="q1-t" rows="2" aria-label="A sua resposta" placeholder="Responda de cabeça, em voz alta ou aqui."></textarea><button type="button" class="botao" data-acao="ver">Ver a resposta</button><div class="resposta" hidden><div class="caixa leitura"><p class="rot">Leitura do autor · inferência, não é texto de lei</p><p>Para que a pensão seja devida desde a morte, o cônjuge pode apresentar o pedido em <span class="fato"><span class="fv">até 90 dias depois do óbito</span> <button type="button" class="art m" data-f="cwb-lc-133-2021.f182">Curitiba · art. 21, I</button></span>. O pedido da semana seguinte está dentro desse prazo. Por isso, neste caso, a pensão é devida desde o óbito <button type="button" class="art m" data-f="cwb-lc-133-2021.f182">Curitiba · art. 21, I</button>.</p></div><div class="como"><span>Como foi?</span><button type="button" data-r="ok" aria-pressed="false">acertei</button><button type="button" data-r="nao-sabia" aria-pressed="false">não sabia</button><button type="button" data-r="esqueci" aria-pressed="false">sabia e esqueci</button><button type="button" data-r="li-errado" aria-pressed="false">li errado</button><button type="button" data-r="entre-duas" aria-pressed="false">fiquei entre duas</button></div></div></div>
+<div class="caixa pergunta varie" id="q2" data-q="q-4e0484d2733b931857b64d29"><p class="rot">Mude um fato do caso</p><div class="q-texto"><p>Mude só a data do pedido. O mesmo cônjuge deixa passar o prazo e apresenta o requerimento no dia seguinte ao término. A partir de que dia a pensão é devida agora?</p></div><textarea id="q2-t" rows="2" aria-label="A sua resposta" placeholder="Responda de cabeça, em voz alta ou aqui."></textarea><button type="button" class="botao" data-acao="ver">Ver o que muda</button><div class="resposta" hidden><div class="caixa leitura"><p class="rot">Leitura do autor · inferência, não é texto de lei</p><p>Agora a pensão é devida <span class="fato"><span class="fv">da data do requerimento</span> <button type="button" class="art m" data-f="cwb-lc-133-2021.f184">Curitiba · art. 21, II</button></span>. O que resolveu o primeiro caso foi o pedido ter chegado dentro do prazo que permite contar desde o óbito <button type="button" class="art m" data-f="cwb-lc-133-2021.f182">Curitiba · art. 21, I</button>.</p></div><div class="como"><span>Como foi?</span><button type="button" data-r="ok" aria-pressed="false">acertei</button><button type="button" data-r="nao-sabia" aria-pressed="false">não sabia</button><button type="button" data-r="esqueci" aria-pressed="false">sabia e esqueci</button><button type="button" data-r="li-errado" aria-pressed="false">li errado</button><button type="button" data-r="entre-duas" aria-pressed="false">fiquei entre duas</button></div></div></div>
+<div class="caixa teste" id="t1"><p class="rot">Teste rápido · uma regra por linha</p><p class="teste-placar"></p><ol><li data-t="t-7d861aa587f8a75f761f9f13" id="t1-cwb-lc-133-2021.f029"><span class="t-q">O que acontece com a filiação da servidora segurada quando ela é cedida a outro órgão?</span><button type="button" class="leve t-ver">ver</button><div class="t-r" hidden><span><span class="fato"><span class="fv">continua entre os segurados do RPPS</span> <button type="button" class="art m" data-f="cwb-lc-133-2021.f029">Curitiba · art. 3º, § 1º</button></span></span><span class="ops"><button type="button" data-c="nao" aria-pressed="false">não sabia</button><button type="button" data-c="parte" aria-pressed="false">lembrei em parte</button><button type="button" data-c="esforco" aria-pressed="false">sabia com esforço</button><button type="button" data-c="ok" aria-pressed="false">sabia na hora</button></span></div></li><li data-t="t-a9a8d926b809739d24b67cb9" id="t1-cwb-lc-133-2021.f039"><span class="t-q">Benefício do RPPS quanto aos dependentes</span><button type="button" class="leve t-ver">ver</button><div class="t-r" hidden><span><span class="fato"><span class="fv">a pensão por morte</span> <button type="button" class="art m" data-f="cwb-lc-133-2021.f039">Curitiba · art. 5º, II</button></span></span><span class="ops"><button type="button" data-c="nao" aria-pressed="false">não sabia</button><button type="button" data-c="parte" aria-pressed="false">lembrei em parte</button><button type="button" data-c="esforco" aria-pressed="false">sabia com esforço</button><button type="button" data-c="ok" aria-pressed="false">sabia na hora</button></span></div></li><li data-t="t-e941d11a6bc0813b8f556d6c" id="t1-cwb-lc-133-2021.f182"><span class="t-q">Para que a pensão do cônjuge do caso seja devida desde o óbito, até quando pode ser feito o pedido?</span><button type="button" class="leve t-ver">ver</button><div class="t-r" hidden><span><span class="fato"><span class="fv">até 90 dias depois do óbito</span> <button type="button" class="art m" data-f="cwb-lc-133-2021.f182">Curitiba · art. 21, I</button></span></span><span class="ops"><button type="button" data-c="nao" aria-pressed="false">não sabia</button><button type="button" data-c="parte" aria-pressed="false">lembrei em parte</button><button type="button" data-c="esforco" aria-pressed="false">sabia com esforço</button><button type="button" data-c="ok" aria-pressed="false">sabia na hora</button></span></div></li><li data-t="t-4d178c69fe0b25bfbbcb5263" id="t1-cwb-lc-133-2021.f183"><span class="t-q">Dependentes com pensão desde o óbito, sem o prazo de requerimento</span><button type="button" class="leve t-ver">ver</button><div class="t-r" hidden><span><span class="fato"><span class="fv">os filhos menores de 16 anos ou incapazes</span> <button type="button" class="art m" data-f="cwb-lc-133-2021.f183">Curitiba · art. 21, I</button></span></span><span class="ops"><button type="button" data-c="nao" aria-pressed="false">não sabia</button><button type="button" data-c="parte" aria-pressed="false">lembrei em parte</button><button type="button" data-c="esforco" aria-pressed="false">sabia com esforço</button><button type="button" data-c="ok" aria-pressed="false">sabia na hora</button></span></div></li><li data-t="t-dbeff79a9bc35ffed44805b1" id="t1-cwb-lc-133-2021.f184"><span class="t-q">Pensão requerida depois do prazo do inciso I: desde quando é devida</span><button type="button" class="leve t-ver">ver</button><div class="t-r" hidden><span><span class="fato"><span class="fv">da data do requerimento</span> <button type="button" class="art m" data-f="cwb-lc-133-2021.f184">Curitiba · art. 21, II</button></span></span><span class="ops"><button type="button" data-c="nao" aria-pressed="false">não sabia</button><button type="button" data-c="parte" aria-pressed="false">lembrei em parte</button><button type="button" data-c="esforco" aria-pressed="false">sabia com esforço</button><button type="button" data-c="ok" aria-pressed="false">sabia na hora</button></span></div></li></ol></div></div></details>
+</section>
+<section class="parada" id="p1" data-p="p-a5d1846c0f24e779ccba247e" data-bloco="p-a5d1846c0f24e779ccba247e"><p class="rot">Ponto de parada · A servidora, o cônjuge e as duas datas</p><h3>Feche o material e escreva de três a cinco linhas</h3><p>Explique o caso de memória. Qual era o vínculo da servidora? Conhecido o beneficiário, qual data do pedido faz a diferença?</p><ol class="passos"><li>1. fechar o material</li><li>2. escrever de memória</li><li>3. conferir e marcar os buracos</li><li>4. pausa de cinco minutos</li></ol><button type="button" class="botao" data-acao="fechar">Fechar o material</button><div class="caixa p-escrita" hidden><textarea id="p1-t" rows="5" aria-label="As suas linhas de memória" placeholder="De memória: o que este bloco ensinou?"></textarea><button type="button" class="botao" data-acao="conferir">Conferir</button></div><div class="caixa p-conf" hidden><p>Confira com o que o bloco ensinou. Marque o que você lembrou e o que ficou de fora.</p><ul class="p-lista"><li data-i="i-7ca29f29fe0ce305ac473f24" id="p1-0"><span class="txt">A servidora cedida <span class="fato"><span class="fv">continua entre os segurados do RPPS</span> <button type="button" class="art m" data-f="cwb-lc-133-2021.f029">Curitiba · art. 3º, § 1º</button></span>.</span><span class="ops"><button type="button" data-c="ok" aria-pressed="false">lembrei</button><button type="button" data-c="buraco" aria-pressed="false">buraco</button></span></li><li data-i="i-9f0bc68cfe417b15fa695b3d" id="p1-1"><span class="txt">Para o cônjuge, a pensão conta desde o óbito quando o requerimento chega em <span class="fato"><span class="fv">até 90 dias depois do óbito</span> <button type="button" class="art m" data-f="cwb-lc-133-2021.f182">Curitiba · art. 21, I</button></span>. Depois desse prazo, conta <span class="fato"><span class="fv">da data do requerimento</span> <button type="button" class="art m" data-f="cwb-lc-133-2021.f184">Curitiba · art. 21, II</button></span>.</span><span class="ops"><button type="button" data-c="ok" aria-pressed="false">lembrei</button><button type="button" data-c="buraco" aria-pressed="false">buraco</button></span></li></ul></div></section>
+<section class="fecho" id="fecho"><h2>Antes de fechar</h2><div class="leituras" data-leituras-de="previdencia-curitiba-essencial" hidden><button type="button" class="botao" data-marcar-leitura>Marcar leitura</button><span class="estado" data-total-leituras role="status"></span><button type="button" class="leve" data-desfazer-leitura disabled>Desfazer última leitura</button></div><p id="voltou-vazio">Nada em aberto por enquanto. Voltam aqui as perguntas com erro, as regras que você não sabia ou lembrou em parte e os buracos na memória.</p><ul class="voltou" id="voltou" hidden></ul><p><button type="button" class="botao" id="copiar">Copiar as minhas respostas</button> <span class="estado" id="copiar-aviso" role="status"></span></p><textarea class="exporta" id="exporta" readonly hidden aria-label="As suas respostas, para copiar"></textarea><div class="seguinte espera"><span class="rot">A seguir</span><span class="t">Para reler, retome o caso da servidora e mude só a data do pedido.</span></div><div class="limites"><p class="rot">Limites deste capítulo</p><ul><li>Este piloto acompanha uma servidora estatutária cedida e o início da pensão do cônjuge já reconhecido como beneficiário. A nota destaca a regra própria para os filhos mencionados na lei.</li><li>A aposentadoria, o cálculo do valor e a duração da pensão ficam para leituras próprias.</li><li>Os fatos têm conferência registrada. O autor cotejou o exemplo e a variação com o texto oficial municipal guardado no projeto.</li></ul></div><p class="limites">Textos oficiais usados: Lei Complementar nº 133/2021 (Curitiba): legisladocexterno.curitiba.pr.gov.br, consulta de 29/11/2026. Os trechos de lei mostrados ao lado são cópia desses arquivos.</p></section>
+</main>
+<aside class="lei" id="lei" aria-label="A lei ao lado">
+  <div class="lei-cab"><p class="rot" id="lei-titulo">A lei ao lado</p><button type="button" class="x" id="lei-fechar" aria-label="Fechar a lei">×</button></div>
+  <div class="lei-corpo" id="lei-corpo"></div>
+  <div class="lei-nav" id="lei-nav" hidden><button type="button" class="leve" id="lei-ant">‹ etiqueta anterior</button><button type="button" class="leve" id="lei-prox">próxima ›</button></div>
+</aside>
+</div>
+<button type="button" class="veu" id="veu" hidden aria-label="Fechar"></button>
+<template id="lei-inicio"><p class="lei-norma municipal">Lei Complementar nº 133/2021 (Curitiba)</p><p class="lei-dica">Toque numa etiqueta de artigo no texto. O artigo inteiro abre aqui, com o trecho que sustenta a frase marcado.</p><p class="lei-resumo"><b>Ementa</b>Dispõe sobre as hipóteses de aposentadoria dos servidores públicos municipais, vinculados ao Regime Próprio de Previdência Social - RPPS, as regras permanentes e de transição, os requisitos de concessão e o cálculo dos proventos de aposentadoria, além dos requisitos e cálculo das pensões por morte, direito adquirido e pagamento de abono de permanência.</p><p class="lei-fonte">Texto oficial de legisladocexterno.curitiba.pr.gov.br, consultado em 29/11/2026.</p></template>
+
+<script type="application/json" id="dados">{"cap":{"id":"previdencia-curitiba-essencial","titulo":"Quem está segurado e desde quando a pensão é devida?","rotulo":"Leitura essencial de Curitiba · capítulo 1 de 1"},"fatos":{"cwb-lc-133-2021.f027":{"n":"s0","a":"3","d":"art. 3º, I","e":"Segurados do RPPS","v":"os titulares de cargo efetivo com vínculo estatutário, da Administração direta, autárquica e fundacional e da Câmara Municipal (os ativos na publicação da lei e os que vierem a ser investidos)","l":"como segurados, os servidores públicos municipais ativos na data de publicação desta lei e os que vierem a ser investidos, todos titulares de cargo efetivo, com vínculo funcional estatutário, abrangida a Administração Pública direta, autárquica e fundacional e a Câmara Municipal de Curitiba","hi":[67,358],"alt":"","ant":""},"cwb-lc-133-2021.f026":{"n":"s0","a":"3","d":"art. 3º, caput","e":"Filiação ao RPPS","v":"obrigatória","l":"São abrangidos pelo RPPS, cuja filiação é obrigatória:","hi":[8,62],"alt":"","ant":""},"cwb-lc-133-2021.f029":{"n":"s0","a":"3","d":"art. 3º, § 1º","e":"O que acontece com a filiação da servidora segurada quando ela é cedida a outro órgão?","v":"continua entre os segurados do RPPS","l":"Enquadram-se, no conjunto dos segurados enunciados no caput, aqueles servidores que se encontrem à disposição, cedidos, licenciados, em afastamentos, em disponibilidade remunerada ou na situação prevista no art. 38 da Constituição Federal.","hi":[572,811],"alt":"","ant":""},"cwb-lc-133-2021.f039":{"n":"s0","a":"5","d":"art. 5º, II","e":"Benefício do RPPS quanto aos dependentes","v":"a pensão por morte","l":"quanto aos dependentes: a) pensão por morte.","hi":[483,527],"alt":"","ant":""},"cwb-lc-133-2021.f388":{"n":"s0","a":"20","d":"art. 20, caput e I","e":"Pensão por morte: beneficiário do inciso I do art. 20","v":"o cônjuge (o inciso não lhe põe condição)","l":"São beneficiários das pensões por morte do servidor ativo ou aposentado: I - o cônjuge;","hi":[8,95],"alt":"","ant":""},"cwb-lc-133-2021.f182":{"n":"s0","a":"21","d":"art. 21, I","e":"Para que a pensão do cônjuge do caso seja devida desde o óbito, até quando pode ser feito o pedido?","v":"até 90 dias depois do óbito","l":"para os requerimentos efetivados em até 90 (noventa) dias após o óbito, em relação aos demais dependentes","hi":[213,318],"alt":"","ant":""},"cwb-lc-133-2021.f184":{"n":"s0","a":"21","d":"art. 21, II","e":"Pensão requerida depois do prazo do inciso I: desde quando é devida","v":"da data do requerimento","l":"II - da data do requerimento, quando efetivada após o prazo previsto no inciso I do caput deste artigo; ou","hi":[320,426],"alt":"","ant":""},"cwb-lc-133-2021.f183":{"n":"s0","a":"21","d":"art. 21, I","e":"Dependentes com pensão desde o óbito, sem o prazo de requerimento","v":"os filhos menores de 16 anos ou incapazes","l":"do óbito do servidor, aposentado ou não, para os filhos menores de 16 (dezesseis) anos ou incapazes","hi":[110,209],"alt":"","ant":""}},"arts":{"s0":{"3":["Art. 3º São abrangidos pelo RPPS, cuja filiação é obrigatória:","I - como segurados, os servidores públicos municipais ativos na data de publicação desta lei e os que vierem a ser investidos, todos titulares de cargo efetivo, com vínculo funcional estatutário, abrangida a Administração Pública direta, autárquica e fundacional e a Câmara Municipal de Curitiba;","II - como beneficiários:","a) os servidores estatutários aposentados, na data da publicação desta lei e os que ulteriormente se inativarem;","b) os pensionistas vinculados aos servidores referidos neste artigo.","§ 1º Enquadram-se, no conjunto dos segurados enunciados no caput, aqueles servidores que se encontrem à disposição, cedidos, licenciados, em afastamentos, em disponibilidade remunerada ou na situação prevista no art. 38 da Constituição Federal.","§ 2º Os agentes públicos não enquadrados nas categorias referidas no caput, regidos pela legislação do trabalho, temporários de qualquer espécie, empregados públicos, agentes políticos e os comissionados sem vínculo efetivo com o Município, não poderão, nem seus dependentes e pensionistas, vincular-se ao RPPS."],"5":["Art. 5º Os benefícios previdenciários do RPPS compreendem:","I - quanto aos servidores:","a) aposentadorias voluntárias:","1. regra geral permanente;","2. regra geral de aposentadoria especial;","3. regra geral de aposentadoria dos servidores com deficiência;","4. regra de transição por soma de pontos;","5. regra de transição com período adicional de contribuição e,","6. regra de transição de aposentadoria especial","b) aposentadoria por incapacidade permanente.","c)aposentadoria compulsória.","II - quanto aos dependentes:","a) pensão por morte.","§ 1º São de responsabilidade do Município e não correrão à conta do RPPS:","I - os afastamentos por incapacidade temporária para o trabalho ou decorrente de licença maternidade ou paternidade;","II - os benefícios assistenciais de salário-família e auxílio-reclusão ou quaisquer outros distintos dos previstos no artigo anterior;","III - o auxílio funeral para servidores ativos e aposentados.","§ 2º Deverá ser realizado o repasse da contribuição previdenciária patronal e a devida pelo servidor durante os afastamentos previstos neste artigo e na legislação específica."],"20":["Art. 20 São beneficiários das pensões por morte do servidor ativo ou aposentado:","I - o cônjuge;","II - o cônjuge divorciado ou separado judicialmente ou de fato, com percepção de pensão alimentícia estabelecida judicial ou extrajudicialmente, nos termos da lei, observado o contido no § 11 deste artigo e no art. 25 desta lei;","III - o companheiro ou companheira que comprove união estável;","IV - o filho de qualquer condição que atenda a um dos seguintes requisitos, observado o contido no §7º:","a) seja menor de 21 (vinte e um) anos e não emancipado;","b) seja inválido ou incapaz;","c) tenha deficiência mental, intelectual ou grave.","V - a mãe ou o pai que comprovem dependência econômica do servidor; e","VI - o irmão, enteado ou menor tutelado, que comprove dependência econômica do servidor e atenda a um dos requisitos previstos no inciso IV e desde que menor de 21 (vinte e um) anos e seja solteiro.","§ 1º A concessão de pensão por morte aos beneficiários de que tratam os incisos I a IV do caput exclui os beneficiários referidos nos incisos V e VI.","§ 2º A concessão de pensão por morte a um dos beneficiários de que trata o inciso V do caput exclui o outro ali previsto e, também, os demais beneficiários referidos no inciso VI.","§ 3º A concessão de pensão por morte a um dos beneficiários de que trata o inciso VI do caput exclui os outros ali previstos.","§ 4º A presença da invalidez, incapacidade ou deficiência do dependente, nos termos dos incisos IV e VI, deve remontar a data anterior ao óbito do servidor, independentemente da idade quanto ao filho do servidor, devendo ser reconhecida por meio de avaliação médico pericial ou biopsicossocial, podendo ser realizada por servidores municipais designados ou contratados pelo Município, na forma da lei.","§ 5º A critério do IPMC, o beneficiário de pensão por morte cuja preservação seja motivada por invalidez, por incapacidade ou por deficiência, poderá ser convocado a qualquer momento para avaliação das referidas condições.","§ 6º O beneficiário que não atender à convocação de que trata o § 5º deste artigo terá o benefício suspenso, observado o disposto nos incisos I e II do caput do art. 95 da Lei Federal nº 13.146, de 6 de julho de 2015.","§ 7º As pessoas mencionadas nos incisos IV, alíneas \"b\" e \"c\", V e VI do caput somente receberão pensão por morte se:","I - não possuírem recursos ou renda;","II - estiverem sob a dependência, sustento do servidor e convivência sob o mesmo teto;","III - não forem credores de alimentos;","IV - não receberem benefício previdenciário do Município ou de outro Regime de Previdência.","§ 8º São consideradas pessoas sem recursos, para os fins desta lei, aquelas cujos rendimentos brutos mensais não sejam superiores ao salário-mínimo nacional vigente.","§ 9º A condição legal de dependente será verificada na data do óbito do servidor, observados os critérios de comprovação de dependência econômica, fixados nesta Lei Complementar, no Regulamento do Plano de Benefícios e demais legislações aplicáveis.","§ 10. A dependência econômica superveniente ao óbito do servidor não acarretará direito à pensão por morte.","§ 11. A separação de fato será considerada perda da qualidade de pensionista, desde que o cônjuge ou companheiro do servidor falecido não seja credor de alimentos, observando-se o contido no art. 25.","§ 12. A invalidez, a incapacidade, a deficiência intelectual, mental ou grave, bem como a alteração das condições quanto aos dependentes, supervenientes à morte do servidor, não darão origem a qualquer direito à pensão por morte."],"21":["Art. 21. A pensão por morte será devida aos beneficiários previstos no artigo anterior, a contar da data:","I - do óbito do servidor, aposentado ou não, para os filhos menores de 16 (dezesseis) anos ou incapazes e, para os requerimentos efetivados em até 90 (noventa) dias após o óbito, em relação aos demais dependentes;","II - da data do requerimento, quando efetivada após o prazo previsto no inciso I do caput deste artigo; ou","III - da data estabelecida na decisão judicial, na hipótese de morte presumida.","§ 1º A concessão da pensão por morte não será protelada pela falta de habilitação de outro possível beneficiário e a habilitação posterior, que importe em exclusão ou inclusão de outro beneficiário.","§ 2º Ajuizada a ação para reconhecimento da condição de beneficiário, este poderá requerer a sua habilitação provisória à pensão por morte, exclusivamente para fins de rateio dos valores com outros beneficiários, vedado o pagamento da respectiva cota até o trânsito em julgado da ação, ressalvada a existência de decisão judicial em contrário.","§ 3º Nas situações previstas nos parágrafos anteriores o IPMC poderá proceder de ofício à habilitação excepcional da pensão por morte, apenas para efeitos de rateio, descontando-se os valores referentes a esta habilitação das demais cotas, vedado o pagamento da respectiva cota até o trânsito em julgado da ação ou decisão administrativo irrecorrível, ressalvada a existência de decisão judicial em contrário.","§ 4º Julgada improcedente a ação prevista nos §§ 2º e 3º deste artigo, o valor retido será pago de forma proporcional aos demais beneficiários, de acordo com as suas cotas e o tempo de duração de suas pensões por morte.","§ 5º Em qualquer hipótese, fica assegurada ao IPMC a cobrança dos valores indevidamente pagos em função de nova habilitação, podendo inscrever seus créditos em dívida ativa."]}},"normas":{"s0":{"nome":"Lei Complementar nº 133/2021 (Curitiba)","esfera":"municipal","origem":"legisladocexterno.curitiba.pr.gov.br","consulta":"2026-11-29","redacao":""}},"secoes":{"s1":{"n":1,"arts":[["s0","3"],["s0","5"],["s0","20"],["s0","21"]]}},"itensPublicados":{}}</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("dados").textContent);
+  var raiz = document.documentElement;
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function todos(sel, pai) { return Array.prototype.slice.call((pai || document).querySelectorAll(sel)); }
+  var pendentes = new Map(), ultimaLeitura = new Map();
+  function avisarArmazenamento() {
+    $("aviso-armazenamento").hidden = false;
+  }
+  function ler(ch, pad) {
+    if (pendentes.has(ch)) return pendentes.get(ch);
+    var bruto;
+    try { bruto = window.localStorage.getItem(ch); }
+    catch (e) { avisarArmazenamento(); return ultimaLeitura.has(ch) ? ultimaLeitura.get(ch) : pad; }
+    try {
+      var v = JSON.parse(bruto);
+      if (v == null) { ultimaLeitura.delete(ch); return pad; }
+      ultimaLeitura.set(ch, v);
+      return v;
+    }
+    catch (e) { return pad; }
+  }
+  function gravar(ch, v) {
+    try {
+      window.localStorage.setItem(ch, JSON.stringify(v));
+      pendentes.delete(ch); ultimaLeitura.set(ch, v);
+    } catch (e) {
+      pendentes.set(ch, v);
+      avisarArmazenamento();
+    }
+  }
+  function hoje() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function dataBR(iso) { var p = String(iso || "").slice(0, 10).split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : ""; }
+
+  var CH_PREFS = "atlas:prefs", CH_CAP = "atlas:cap:" + D.cap.id, CH_TEMA = "estudos-procuradorias:tema";
+  function ehMapa(v) { return v !== null && typeof v === "object" && !Array.isArray(v); }
+  function mapa(v) { return ehMapa(v) ? v : {}; }
+  function textoGuardado(v) { return typeof v === "string" ? v : ""; }
+  function dataGuardada(v) { return /^\d{4}-\d{2}-\d{2}$/.test(textoGuardado(v)) ? v : ""; }
+  function revisaoGuardada(v) {
+    v = mapa(v);
+    return {aberto: v.aberto === true, r: v.aberto === true && typeof v.r === "string" && Object.hasOwn(CAUSAS, v.r) ? v.r : "",
+            quando: dataGuardada(v.quando)};
+  }
+  var REVER_TESTE = {nao: "não sabia", parte: "lembrei em parte"};
+  function naPontaDaLingua(v) { return v === "esforco" || v === "ok"; }
+  function testeGuardado(v) {
+    return typeof v === "string" && (Object.hasOwn(REVER_TESTE, v) || naPontaDaLingua(v)) ? v : "";
+  }
+  function pontoGuardado(v) { return v === "ok" || v === "buraco" ? v : ""; }
+  function conferenciaGuardada(v) { v = mapa(v); return {conferido: v.conferido === true, quando: dataGuardada(v.quando)}; }
+  function posicaoGuardada(v) {
+    v = mapa(v);
+    return {pos: typeof v.pos === "string" && Object.hasOwn(itensRota, v.pos) ? v.pos : "", quando: dataGuardada(v.quando)};
+  }
+  function vistoGuardado(v) { return v === true || v === 1; }
+  var prefs = mapa(ler(CH_PREFS, {}));
+  if (typeof prefs.escala !== "number") prefs.escala = 1;
+  function estadoPublicado() {
+    var antigo = mapa(ler(CH_CAP, {})), publicados = D.itensPublicados || {};
+    var novo = {q: {}, t: {}, p: {}, vistos: antigo.vistos, pos: antigo.pos, quando: antigo.quando};
+    ["q", "t"].forEach(function (grupo) {
+      Object.keys(publicados[grupo] || {}).forEach(function (id) {
+        if (ehMapa(antigo[grupo]) && Object.hasOwn(antigo[grupo], id)) novo[grupo][publicados[grupo][id]] = antigo[grupo][id];
+      });
+    });
+    Object.keys(publicados.p || {}).forEach(function (id) {
+      var parada = mapa(antigo.p)[id], destino = publicados.p[id];
+      if (!ehMapa(parada)) return;
+      var s = novo.p[destino.chave] = {t: parada.t, conferido: parada.conferido, quando: parada.quando, c: {}};
+      Object.keys(destino.pontos).forEach(function (i) {
+        if (ehMapa(parada.c) && Object.hasOwn(parada.c, i)) s.c[destino.pontos[i]] = parada.c[i];
+      });
+    });
+    return novo;
+  }
+  var CH_ESTAVEL = "atlas:itens:" + D.cap.id;
+  var estavel = ler(CH_ESTAVEL, null), st = ehMapa(estavel) ? estavel : estadoPublicado();
+  st.q = mapa(st.q); st.t = mapa(st.t); st.p = mapa(st.p); st.vistos = mapa(st.vistos);
+  /* Cada campo tem sua chave. No mesmo campo vale a última gravação; digitar,
+     avaliar e mudar de seção são alterações independentes, mesmo em abas diferentes. */
+  var observadores = new Map();
+  function campo(partes, inicial, normalizar, mostrar) {
+    var chave = "atlas:campo:" + JSON.stringify([D.cap.id].concat(partes));
+    function restaurar(limpar) {
+      if (limpar) inicial = null;
+      mostrar(normalizar(ler(chave, inicial)));
+    }
+    observadores.set(chave, restaurar);
+    restaurar();
+    return function (valor) { gravar(chave, valor); mostrar(valor); };
+  }
+  window.addEventListener("storage", function (ev) {
+    if (ev.key === null) observadores.forEach(function (restaurar) { restaurar(true); });
+    else if (observadores.has(ev.key)) observadores.get(ev.key)(ev.newValue === null);
+    else return;
+    voltou();
+  });
+
+  /* ---- letra, tema e a camada de Curitiba ---- */
+  var ESCALAS = [0.9, 1, 1.1, 1.2, 1.32];
+  function escala(passo) {
+    var atual = Number(prefs.escala) || 1, i = ESCALAS.indexOf(atual); if (i < 0) i = 1;
+    i = Math.max(0, Math.min(ESCALAS.length - 1, i + passo));
+    prefs.escala = ESCALAS[i]; raiz.style.setProperty("--escala", String(ESCALAS[i])); gravar(CH_PREFS, prefs);
+  }
+  $("letra-menos").addEventListener("click", function () { escala(-1); });
+  $("letra-mais").addEventListener("click", function () { escala(1); });
+  function temaAtual() { try { return window.localStorage.getItem(CH_TEMA) || "auto"; } catch (e) { avisarArmazenamento(); return "auto"; } }
+  function pintarTema(t) { todos("[data-tema]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-tema") === t ? "true" : "false"); }); }
+  todos("[data-tema]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = b.getAttribute("data-tema");
+      if (t === "claro") raiz.setAttribute("data-theme", "light"); else if (t === "escuro") raiz.setAttribute("data-theme", "dark"); else raiz.removeAttribute("data-theme");
+      try { if (t === "auto") window.localStorage.removeItem(CH_TEMA); else window.localStorage.setItem(CH_TEMA, t); } catch (e) { avisarArmazenamento(); }
+      pintarTema(t);
+    });
+  });
+  pintarTema(temaAtual());
+  var bCamada = $("camada"), nCamada = todos(".curitiba").length;
+  function pintarCamada() {
+    var ligada = prefs.camada !== false;
+    raiz.setAttribute("data-camada", ligada ? "on" : "off");
+    bCamada.setAttribute("aria-pressed", ligada ? "true" : "false");
+    $("camada-rotulo").textContent = "Curitiba" + (nCamada ? " · " + nCamada : "");
+    todos("[data-conta-camada]").forEach(function (e) { e.textContent = String(nCamada); });
+  }
+  bCamada.addEventListener("click", function () { prefs.camada = prefs.camada === false; gravar(CH_PREFS, prefs); pintarCamada(); atualizar(); });
+  if (!nCamada) bCamada.hidden = true;
+  pintarCamada();
+  document.addEventListener("click", function (ev) { var a = $("ajustes"); if (a.open && !a.contains(ev.target)) a.open = false; });
+
+  /* ---- a lei ao lado ---- */
+  var painel = $("lei"), corpo = $("lei-corpo"), nav = $("lei-nav"), tagAtiva = null;
+  var estreita = window.matchMedia("(max-width: 59.99rem)");
+  function inicioDaLei() { corpo.textContent = ""; corpo.appendChild($("lei-inicio").content.cloneNode(true)); nav.hidden = true; $("lei-titulo").textContent = "A lei ao lado"; }
+  function riscados(str, pai) {
+    str.split(/⟦riscado⟧|⟦\/riscado⟧/).forEach(function (t, i) { if (!t) return; if (i % 2) pai.appendChild(el("s", "riscado", t)); else pai.appendChild(document.createTextNode(t)); });
+  }
+  function artigo(norma, a, hi) {
+    var pars = (D.arts[norma] || {})[a]; if (!pars) return null;
+    var caixa = el("div", "artigo"), pos = 0, marca = null;
+    pars.forEach(function (par) {
+      var p = el("p"), ini = pos, fim = pos + par.length;
+      if (hi && hi[1] > ini && hi[0] < fim && par.indexOf("⟦") < 0) {
+        var s = Math.max(hi[0], ini) - ini, e = Math.min(hi[1], fim) - ini;
+        p.appendChild(document.createTextNode(par.slice(0, s)));
+        var m = el("mark", null, par.slice(s, e)); p.appendChild(m); if (!marca) marca = m;
+        p.appendChild(document.createTextNode(par.slice(e)));
+      } else riscados(par, p);
+      caixa.appendChild(p); pos = fim + 1;
+    });
+    operativas(caixa);
+    return { caixa: caixa, marca: marca };
+  }
+  /* As palavras que mandam: quem deve, quem pode, e o que excepciona. Ficam em destaque no texto da lei. */
+  var OPERA = /(?<![A-Za-zÀ-ÿ])(deverão|deverá|devendo|devem|deve|poderão|poderá|podendo|podem|pode|salvo|desde que|somente|apenas|exceto|vedad[ao]s?|proibi[çc][ãa]o|ressalvad[ao]s?|sem prejuízo|ainda que|é impedido)(?![A-Za-zÀ-ÿ])/gi;
+  function operativas(caixa) {
+    var andador = document.createTreeWalker(caixa, NodeFilter.SHOW_TEXT), nos = [], n;
+    while ((n = andador.nextNode())) nos.push(n);
+    nos.forEach(function (no) {
+      var t = no.nodeValue, ult = 0, m, frag = null;
+      OPERA.lastIndex = 0;
+      while ((m = OPERA.exec(t))) {
+        if (!frag) frag = document.createDocumentFragment();
+        if (m.index > ult) frag.appendChild(document.createTextNode(t.slice(ult, m.index)));
+        frag.appendChild(el("b", "op", m[0])); ult = m.index + m[0].length;
+      }
+      if (frag) { if (ult < t.length) frag.appendChild(document.createTextNode(t.slice(ult))); no.parentNode.replaceChild(frag, no); }
+    });
+  }
+  function maiuscula(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function fonteDe(n) {
+    var o = D.normas[n] || {}, t = "Texto oficial";
+    if (o.origem) t += " de " + o.origem;
+    if (o.consulta) t += ", consultado em " + dataBR(o.consulta);
+    return t + "." + (o.redacao ? " Redação guardada: " + o.redacao + "." : "");
+  }
+  function cabecaDaNorma(n) { var o = D.normas[n] || {}; return el("p", "lei-norma " + (o.esfera || ""), o.nome || n); }
+  function abrirPainel(alvo) {
+    if (estreita.matches) {
+      painel.classList.add("aberta");
+      if (alvo) { var r = alvo.getBoundingClientRect(); if (r.top > window.innerHeight * 0.3 || r.top < 70) window.scrollTo({ top: window.scrollY + r.top - 110 }); }
+    }
+    painel.scrollTop = 0;
+  }
+  function fecharPainel() { painel.classList.remove("aberta"); if (tagAtiva) { tagAtiva.setAttribute("aria-pressed", "false"); var f = tagAtiva.closest(".fato"); if (f) f.classList.remove("aceso"); tagAtiva = null; } if (!estreita.matches) inicioDaLei(); }
+  function abrirFato(chave, tag) {
+    var f = D.fatos[chave]; if (!f) return;
+    if (tagAtiva) { tagAtiva.setAttribute("aria-pressed", "false"); var antigo = tagAtiva.closest(".fato"); if (antigo) antigo.classList.remove("aceso"); }
+    tagAtiva = tag || null;
+    if (tag) { tag.setAttribute("aria-pressed", "true"); var novo = tag.closest(".fato"); if (novo) novo.classList.add("aceso"); }
+    corpo.textContent = "";
+    $("lei-titulo").textContent = "A lei ao lado";
+    corpo.appendChild(cabecaDaNorma(f.n));
+    corpo.appendChild(el("h3", "lei-disp", maiuscula(f.d)));
+    var a = f.a ? artigo(f.n, f.a, f.hi) : null, marca = null;
+    if (a && f.hi) { corpo.appendChild(a.caixa); marca = a.marca; }
+    else {
+      corpo.appendChild(el("blockquote", "trecho", f.l));
+      if (a) { var d = el("details", "fundo"), s = el("summary", null, "Ver o artigo inteiro"); d.appendChild(s); var c = el("div", "caixa"); c.appendChild(a.caixa); d.appendChild(c); corpo.appendChild(d); }
+    }
+    var r = el("p", "lei-resumo"); r.appendChild(el("b", null, "Em uma linha")); r.appendChild(document.createTextNode(f.e + ": " + f.v + ".")); corpo.appendChild(r);
+    if (f.alt || f.ant) {
+      var al = el("p", "lei-alt", "Redação posterior à original da norma" + (f.alt ? ": " + f.alt : "") + "." + (f.ant ? " Antes: “" + f.ant + "”." : ""));
+      corpo.appendChild(al);
+    }
+    corpo.appendChild(el("p", "lei-fonte", fonteDe(f.n)));
+    nav.hidden = !tag;
+    abrirPainel(tag);
+    if (marca) { painel.scrollTop = Math.max(0, marca.offsetTop - painel.clientHeight / 3); }
+  }
+  function abrirSecao(sid) {
+    var s = D.secoes[sid]; if (!s) return;
+    if (tagAtiva) { tagAtiva.setAttribute("aria-pressed", "false"); var antigo = tagAtiva.closest(".fato"); if (antigo) antigo.classList.remove("aceso"); tagAtiva = null; }
+    corpo.textContent = "";
+    $("lei-titulo").textContent = "A letra da lei · seção " + s.n;
+    var ultima = null;
+    s.arts.forEach(function (par) {
+      if (par[0] !== ultima) { corpo.appendChild(cabecaDaNorma(par[0])); ultima = par[0]; }
+      var a = artigo(par[0], par[1], null); if (!a) return;
+      corpo.appendChild(a.caixa);
+    });
+    var vistas = {}; s.arts.forEach(function (par) { vistas[par[0]] = 1; });
+    Object.keys(vistas).forEach(function (n) { corpo.appendChild(el("p", "lei-fonte", fonteDe(n))); });
+    nav.hidden = true;
+    abrirPainel(null);
+  }
+  function visivel(e) { return !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length); }
+  function vizinha(passo) {
+    var lista = todos("#texto .art").filter(visivel), i = lista.indexOf(tagAtiva);
+    var alvo = lista[i + passo]; if (!alvo) return;
+    alvo.scrollIntoView({ block: "center" }); abrirFato(alvo.getAttribute("data-f"), alvo);
+  }
+  $("lei-ant").addEventListener("click", function () { vizinha(-1); });
+  $("lei-prox").addEventListener("click", function () { vizinha(1); });
+  $("lei-fechar").addEventListener("click", fecharPainel);
+  document.addEventListener("click", function (ev) {
+    var t = ev.target.closest ? ev.target.closest(".art") : null;
+    if (t) { ev.preventDefault(); if (t === tagAtiva && estreita.matches) fecharPainel(); else abrirFato(t.getAttribute("data-f"), t); return; }
+    var s = ev.target.closest ? ev.target.closest("[data-lei-secao]") : null;
+    if (s) { abrirSecao(s.getAttribute("data-lei-secao")); return; }
+    if (estreita.matches && painel.classList.contains("aberta") && !painel.contains(ev.target)) fecharPainel();
+  });
+  inicioDaLei();
+
+  /* ---- a gaveta das seções ---- */
+  var rota = $("rota"), veu = $("veu"), bSecoes = $("b-secoes");
+  function gaveta(abre) { if (!rota) return; rota.classList.toggle("aberta", abre); veu.hidden = !abre; bSecoes.setAttribute("aria-expanded", abre ? "true" : "false"); }
+  bSecoes.addEventListener("click", function () { gaveta(!rota.classList.contains("aberta")); });
+  veu.addEventListener("click", function () { gaveta(false); });
+  if (rota) rota.addEventListener("click", function (ev) { if (ev.target.closest("a") || ev.target.closest(".rota-fechar")) gaveta(false); });
+  function emCampo(ev) {
+    var caminho = ev.composedPath ? ev.composedPath() : [ev.target];
+    return caminho.some(function (alvo) {
+      return alvo && (alvo.isContentEditable || (alvo.closest && alvo.closest("input, textarea, select, [role=textbox]")));
+    });
+  }
+  document.addEventListener("keydown", function (ev) { if (!ev.defaultPrevented && !emCampo(ev) && !ev.isComposing && ev.key === "Escape") { gaveta(false); if (estreita.matches) fecharPainel(); $("ajustes").open = false; } });
+
+  /* ---- perguntas: responder antes de ver; o resultado fica guardado ---- */
+  var CAUSAS = { "ok": "acertei", "nao-sabia": "não sabia", "esqueci": "sabia e esqueci", "li-errado": "li errado", "entre-duas": "fiquei entre duas" };
+  function pintarEscolha(caixa, attr, valor) { todos("[" + attr + "]", caixa).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute(attr) === valor ? "true" : "false"); }); }
+  todos(".pergunta").forEach(function (q) {
+    var id = q.getAttribute("data-q"), ta = q.querySelector("textarea"), resp = q.querySelector(".resposta"), ver = q.querySelector("[data-acao=ver]");
+    var s = st.q[id] = mapa(st.q[id]);
+    if (ta) {
+      var texto = campo(["q", id, "texto"], s.t, textoGuardado, function (v) {
+        s.t = v;
+        if (ta.value !== v) ta.value = v;
+      });
+      ta.addEventListener("input", function () { texto(ta.value); });
+    }
+    var avaliar = campo(["q", id, "revisao"], {aberto: s.aberto, r: s.r, quando: s.quando}, revisaoGuardada, function (v) {
+      s.aberto = v.aberto; s.r = v.r; s.quando = v.quando;
+      resp.hidden = !s.aberto; ver.hidden = !!s.aberto; pintarEscolha(q, "data-r", s.r);
+    });
+    ver.addEventListener("click", function () { avaliar({aberto: true}); });
+    todos("[data-r]", q).forEach(function (b) {
+      b.addEventListener("click", function () { avaliar({aberto: true, r: b.getAttribute("data-r"), quando: hoje()}); voltou(); });
+    });
+    q.refazer = function () { avaliar({aberto: false}); voltou(); };
+  });
+
+  /* ---- teste rápido: uma regra por linha ---- */
+  todos(".teste").forEach(function (t) {
+    var placar = t.querySelector(".teste-placar");
+    function contar() {
+      var itens = todos("li[data-t]", t), ok = 0, feitos = 0;
+      itens.forEach(function (li) { var r = st.t[li.getAttribute("data-t")]; if (r) feitos++; if (naPontaDaLingua(r)) ok++; });
+      if (placar) placar.textContent = feitos ? ok + " de " + itens.length + " na ponta da língua" + (feitos < itens.length ? " · faltam " + (itens.length - feitos) : "") : itens.length + " regras · responda de cabeça e abra";
+    }
+    todos("li[data-t]", t).forEach(function (li) {
+      var id = li.getAttribute("data-t"), r = li.querySelector(".t-r"), ver = li.querySelector(".t-ver");
+      function mostrar(sim) { r.hidden = !sim; ver.hidden = sim; }
+      var avaliar = campo(["t", id], st.t[id], testeGuardado, function (v) {
+        st.t[id] = v; mostrar(!!v); pintarEscolha(li, "data-c", v); contar();
+      });
+      ver.addEventListener("click", function () { mostrar(true); });
+      todos("[data-c]", li).forEach(function (b) {
+        b.addEventListener("click", function () { avaliar(b.getAttribute("data-c")); voltou(); });
+      });
+      li.refazer = function () { avaliar(""); voltou(); };
+    });
+    contar();
+  });
+
+  /* ---- cronômetro de estudo ---- */
+  var bTempo = $("cronometro");
+  var blocosTempo = Array.from(new Set(todos(".secao[data-bloco]").map(function (s) { return s.getAttribute("data-bloco"); })));
+  var chaveRetomada = "atlas:bloco:" + D.cap.id, prefixoTempos = "atlas:tempos:" + D.cap.id + ":";
+  var retomadaTempo = ler(chaveRetomada, null), iniciouTempo = blocosTempo.includes(retomadaTempo);
+  var blocoTempo = iniciouTempo ? retomadaTempo : blocosTempo[0], inicioTrecho = null;
+  // Cada visita grava as próprias parcelas. Duas abas podem pausar sem sobrescrever uma à outra.
+  var chaveVisita = null, temposVisita = {};
+
+  function pintarCronometro() {
+    var acao = inicioTrecho !== null ? "Pausar" : iniciouTempo ? "Continuar" : "Começar";
+    bTempo.textContent = acao;
+    bTempo.setAttribute("aria-label", acao + " o cronômetro de estudo");
+  }
+  function guardarTrecho(agora) {
+    temposVisita[blocoTempo] = (temposVisita[blocoTempo] || 0) + (agora - inicioTrecho);
+    gravar(chaveVisita, temposVisita);
+  }
+  function pausarTempo() {
+    if (inicioTrecho === null) return;
+    guardarTrecho(window.performance.now());
+    inicioTrecho = null;
+    pintarCronometro();
+  }
+  function mudarBloco(novo) {
+    if (!novo || novo === blocoTempo) return;
+    if (inicioTrecho !== null) {
+      var agora = window.performance.now();
+      guardarTrecho(agora);
+      inicioTrecho = agora;
+      gravar(chaveRetomada, novo);
+    }
+    blocoTempo = novo;
+  }
+  function fecharBloco(id) {
+    pausarTempo();
+    blocoTempo = blocosTempo[blocosTempo.indexOf(id) + 1] || id;
+    if (iniciouTempo) gravar(chaveRetomada, blocoTempo);
+  }
+  bTempo.addEventListener("click", function () {
+    if (inicioTrecho !== null) { pausarTempo(); return; }
+    if (document.hidden || !blocoTempo) return;
+    if (!chaveVisita) chaveVisita = prefixoTempos + window.crypto.getRandomValues(new Uint32Array(4)).join("-");
+    iniciouTempo = true;
+    inicioTrecho = window.performance.now();
+    gravar(chaveRetomada, blocoTempo);
+    pintarCronometro();
+  });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) pausarTempo(); });
+  window.addEventListener("pagehide", pausarTempo);
+  pintarCronometro();
+  bTempo.hidden = !blocosTempo.length;
+
+  function incluirTempos(linhas) {
+    var totais = new Map();
+    function somar(parcelas) {
+      Object.entries(mapa(parcelas)).forEach(function ([bloco, ms]) {
+        if (blocosTempo.includes(bloco) && Number.isFinite(ms) && ms >= 0)
+          totais.set(bloco, (totais.get(bloco) || 0) + ms);
+      });
+    }
+    try {
+      var dados = window.localStorage;
+      for (var i = 0; i < dados.length; i++) {
+        var chave = dados.key(i);
+        if (chave && chave.startsWith(prefixoTempos) && chave !== chaveVisita) somar(ler(chave, {}));
+      }
+    } catch (e) { avisarArmazenamento(); }
+    somar(temposVisita);
+    if (inicioTrecho !== null) somar({[blocoTempo]: window.performance.now() - inicioTrecho});
+    if (totais.size) linhas.push("", "TEMPO DE ESTUDO");
+    blocosTempo.forEach(function (bloco, i) {
+      if (totais.has(bloco)) linhas.push("Bloco " + (i + 1) + ": " + Math.floor(totais.get(bloco) / 60000) + " min");
+    });
+  }
+
+  /* ---- ponto de parada: material fechado, três a cinco linhas, conferência ---- */
+  todos(".parada").forEach(function (p) {
+    var id = p.getAttribute("data-p"), s = st.p[id] = mapa(st.p[id]);
+    var bFechar = p.querySelector("[data-acao=fechar]"), escrita = p.querySelector(".p-escrita"), ta = p.querySelector("textarea"), bConf = p.querySelector("[data-acao=conferir]"), conf = p.querySelector(".p-conf");
+    s.c = mapa(s.c);
+    var texto = campo(["p", id, "texto"], s.t, textoGuardado, function (v) {
+      s.t = v;
+      if (ta.value !== v) ta.value = v;
+    });
+    ta.addEventListener("input", function () { texto(ta.value); });
+    var conferir = campo(["p", id, "conferencia"], {conferido: s.conferido, quando: s.quando}, conferenciaGuardada, function (v) {
+      s.conferido = v.conferido; s.quando = v.quando;
+      if (s.conferido && p.classList.contains("parada-ativa")) {
+        document.body.classList.remove("material-fechado"); p.classList.remove("parada-ativa");
+      }
+      estado();
+    });
+    function estado() {
+      var fechado = document.body.classList.contains("material-fechado") && p.classList.contains("parada-ativa");
+      bFechar.hidden = fechado || !!s.conferido; escrita.hidden = !(fechado || s.conferido); bConf.hidden = !fechado; conf.hidden = !s.conferido;
+    }
+    bFechar.addEventListener("click", function () {
+      fecharBloco(p.getAttribute("data-bloco"));
+      document.body.classList.add("material-fechado"); p.classList.add("parada-ativa"); estado(); ta.focus(); p.scrollIntoView({ block: "start" });
+    });
+    bConf.addEventListener("click", function () { conferir({conferido: true, quando: hoje()}); });
+    todos(".p-lista li", p).forEach(function (li) {
+      var i = li.getAttribute("data-i");
+      var marcar = campo(["p", id, "ponto", i], s.c[i], pontoGuardado, function (v) {
+        s.c[i] = v; pintarEscolha(li, "data-c", v);
+      });
+      todos("[data-c]", li).forEach(function (b) {
+        b.addEventListener("click", function () { marcar(b.getAttribute("data-c")); voltou(); });
+      });
+    });
+    estado();
+  });
+
+  /* ---- revisão dos prazos ---- */
+  todos(".quadro-prazos").forEach(function (quadro) {
+    var botao = quadro.querySelector("button"), prazos = todos("details", quadro);
+    var treino = false;
+    botao.addEventListener("click", function () {
+      treino = !treino;
+      quadro.classList.toggle("em-treino", treino);
+      prazos.forEach(function (prazo) { prazo.open = !treino; });
+      botao.textContent = treino ? "Consultar todos os prazos" : "Tentar de memória";
+    });
+    botao.hidden = false;
+  });
+
+  /* ---- o desenho do processo ---- */
+  todos(".fluxo").forEach(function (f) {
+    var botoes = todos(".linha button", f), dets = todos(".fluxo-det > [data-est]", f);
+    function abrir(k) { botoes.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-est") === k ? "true" : "false"); }); dets.forEach(function (d) { d.hidden = d.getAttribute("data-est") !== k; }); }
+    botoes.forEach(function (b) { b.addEventListener("click", function () { abrir(b.getAttribute("data-est")); }); });
+    var primeiro = f.querySelector(".linha li.aqui button") || botoes[0]; if (primeiro) abrir(primeiro.getAttribute("data-est"));
+  });
+
+  /* ---- o que voltou: tudo o que não foi "acertei" ---- */
+  function voltou() {
+    var lista = $("voltou"), vazio = $("voltou-vazio"); if (!lista) return;
+    lista.textContent = ""; var n = 0;
+    function item(texto, causa, alvo) {
+      n++; var li = el("li"), a = el("a", null, texto.length > 130 ? texto.slice(0, 127) + "…" : texto);
+      a.setAttribute("href", "#" + alvo.id); li.appendChild(a);
+      var dir = el("span"); dir.appendChild(el("span", "causa", causa + " "));
+      if (alvo.refazer) { var b = el("button", "leve", "refazer"); b.type = "button"; b.addEventListener("click", function () { alvo.refazer(); alvo.scrollIntoView({ block: "center" }); }); dir.appendChild(b); }
+      li.appendChild(dir); lista.appendChild(li);
+    }
+    todos(".pergunta").forEach(function (q) { var s = st.q[q.getAttribute("data-q")]; if (s && s.r && s.r !== "ok") item(q.querySelector(".q-texto").textContent.trim(), CAUSAS[s.r] || s.r, q); });
+    todos(".teste li[data-t]").forEach(function (li) {
+      var causa = REVER_TESTE[st.t[li.getAttribute("data-t")]];
+      if (causa) item(li.querySelector(".t-q").textContent.trim(), causa, li);
+    });
+    todos(".parada").forEach(function (p) { var s = st.p[p.getAttribute("data-p")] || {}; todos(".p-lista li", p).forEach(function (li) { if ((s.c || {})[li.getAttribute("data-i")] === "buraco") item(li.querySelector(".txt").textContent.trim(), "buraco na memória", li); }); });
+    vazio.hidden = n > 0; lista.hidden = n === 0;
+    var av = $("aviso-voltou"); if (av) { av.hidden = n === 0; var c = $("aviso-voltou-n"); if (c) c.textContent = n === 1 ? "1 ponto ficou em aberto" : n + " pontos ficaram em aberto"; }
+  }
+
+  /* ---- copiar as respostas ---- */
+  function relato() {
+    var L = ["Atlas da Procuradoria", D.cap.rotulo + " · " + D.cap.titulo, "Copiado em " + dataBR(hoje()), ""];
+    var totalLeituras = document.querySelector("[data-total-leituras]");
+    if (totalLeituras && parseInt(totalLeituras.textContent, 10) > 0) L.push("Leituras marcadas: " + totalLeituras.textContent, "");
+    var qs = todos(".pergunta"); if (qs.length) L.push("PERGUNTAS");
+    qs.forEach(function (q, i) { var s = st.q[q.getAttribute("data-q")] || {}; L.push((i + 1) + ". " + q.querySelector(".q-texto").textContent.trim().replace(/\s+/g, " ")); L.push("   Minha resposta: " + (s.t ? s.t.trim() : "(não escrevi)")); L.push("   Como foi: " + (s.r ? (CAUSAS[s.r] || s.r) : "(não marquei)")); });
+    var ts = todos(".teste li[data-t]"), ok = 0, rever = [];
+    ts.forEach(function (li) {
+      var r = st.t[li.getAttribute("data-t")];
+      if (naPontaDaLingua(r)) ok++;
+      if (REVER_TESTE[r]) rever.push("   " + REVER_TESTE[r] + ": " + li.querySelector(".t-q").textContent.trim());
+    });
+    if (ts.length) L.push("", "TESTES RÁPIDOS: " + ok + " de " + ts.length + " na ponta da língua", ...rever);
+    todos(".parada").forEach(function (p, i) { var s = st.p[p.getAttribute("data-p")] || {}; L.push(""); L.push("PONTO DE PARADA " + (i + 1)); L.push("   De memória: " + (s.t ? s.t.trim() : "(não escrevi)")); todos(".p-lista li", p).forEach(function (li) { if ((s.c || {})[li.getAttribute("data-i")] === "buraco") L.push("   buraco: " + li.querySelector(".txt").textContent.trim().replace(/\s+/g, " ")); }); });
+    incluirTempos(L);
+    return L.join("\n");
+  }
+  var bCopiar = $("copiar");
+  if (bCopiar) bCopiar.addEventListener("click", function () {
+    var texto = relato(), caixa = $("exporta"), aviso = $("copiar-aviso");
+    function reserva() { caixa.hidden = false; caixa.value = texto; caixa.focus(); caixa.select(); aviso.textContent = "Selecionei o texto: copie com Ctrl+C ou pelo menu do telefone."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(function () { aviso.textContent = "Copiado. Cole onde quiser guardar."; }, reserva); else reserva();
+  });
+
+  /* ---- onde ele está: a rota, o progresso e a retomada ---- */
+  var secoes = todos("#texto > section[id]"), itensRota = {};
+  todos("#rota li[data-s]").forEach(function (li) { itensRota[li.getAttribute("data-s")] = li; });
+  var atualId = null, pronto = false, visitar = {};
+  var posicao = campo(["posicao"], {pos: st.pos, quando: st.quando}, posicaoGuardada, function (v) {
+    st.pos = v.pos; st.quando = v.quando;
+  });
+  Object.keys(itensRota).forEach(function (id) {
+    visitar[id] = campo(["visto", id], st.vistos[id], vistoGuardado, function (v) {
+      st.vistos[id] = v; itensRota[id].classList.toggle("visto", v);
+    });
+  });
+  function atualizar() {
+    var alto = document.documentElement.scrollHeight - window.innerHeight;
+    $("progresso").style.width = (alto > 0 ? Math.min(100, Math.max(0, window.scrollY / alto * 100)) : 0) + "%";
+    var y = window.scrollY + 140, atual = null;
+    secoes.forEach(function (s) { if (s.offsetTop <= y) atual = s; });
+    var id = atual ? atual.id : null;
+    if (id !== atualId) {
+      if (atualId && itensRota[atualId]) itensRota[atualId].classList.remove("aqui");
+      atualId = id;
+      if (atual && !document.body.classList.contains("material-fechado") &&
+          (pronto || !iniciouTempo || window.scrollY || window.location.hash)) {
+        var parada = st.p[atual.getAttribute("data-p")];
+        if (!parada || !parada.conferido) mudarBloco(atual.getAttribute("data-bloco"));
+      }
+      if (id && itensRota[id]) itensRota[id].classList.add("aqui");
+      if (pronto && id) { posicao({pos: id, quando: hoje()}); if (visitar[id]) visitar[id](true); }
+    }
+  }
+  var tique = false;
+  window.addEventListener("scroll", function () { if (tique) return; tique = true; window.requestAnimationFrame(function () { tique = false; atualizar(); }); }, { passive: true });
+  window.addEventListener("resize", atualizar);
+  (function () {
+    var caixa = $("retomar"), alvo = st.pos && $(st.pos);
+    if (caixa && alvo && !window.location.hash && secoes.length && st.pos !== secoes[0].id) {
+      var h = alvo.querySelector("h2, h3");
+      $("retomar-onde").textContent = h ? h.textContent : "onde você parou";
+      $("retomar-ir").setAttribute("href", "#" + st.pos);
+      caixa.hidden = false;
+    }
+  })();
+  /* ---- o teclado: poucas teclas, sem modo e sem anúncio. Valem fora das caixas de texto; a lista aparece com "?". ---- */
+  var ATALHOS = [
+    ["j  k", "rolar para baixo e para cima"],
+    ["d  u", "meia tela para baixo e para cima"],
+    ["gg  G", "começo e fim do capítulo"],
+    ["]  [", "próxima seção e seção anterior"],
+    ["n  N", "próxima parada (pergunta, linha de teste, ponto de parada) e a anterior"],
+    ["Alt+o", "abrir a resposta da parada marcada"],
+    ["Alt+i", "escrever a resposta da parada marcada"],
+    ["Alt+1 a Alt+4", "no teste rápido, marcar não sabia, lembrei em parte, sabia com esforço ou sabia na hora, nessa ordem"],
+    ["Alt+1 a Alt+5", "nas perguntas, marcar como foi, na ordem dos botões"],
+    ["l  h", "abrir a lei na próxima etiqueta de artigo e na anterior"],
+    ["q  Esc", "fechar a lei ou esta lista"],
+    ["?", "mostrar e esconder esta lista"]
+  ];
+  var caixaAjuda = null, cursor = null, prefixo = "", relogio = null;
+  function ajuda(abre) {
+    var nova = false;
+    if (!caixaAjuda) {
+      if (abre === false) return;
+      caixaAjuda = el("div", "atalhos"); caixaAjuda.setAttribute("role", "dialog"); caixaAjuda.setAttribute("aria-label", "Atalhos do teclado");
+      caixaAjuda.appendChild(el("p", "rot", "Teclado"));
+      var fx = el("button", "x", "×"); fx.type = "button"; fx.setAttribute("aria-label", "Fechar os atalhos");
+      fx.addEventListener("click", function (ev) { ev.stopPropagation(); ajuda(false); });
+      caixaAjuda.appendChild(fx);
+      var dl = el("dl");
+      ATALHOS.forEach(function (a) { dl.appendChild(el("dt", null, a[0])); dl.appendChild(el("dd", null, a[1])); });
+      caixaAjuda.appendChild(dl);
+      caixaAjuda.appendChild(el("p", "atalhos-pe", "As teclas só valem fora das caixas de texto. Setas, espaço e o mouse seguem como sempre."));
+      document.body.appendChild(caixaAjuda); nova = true;
+    }
+    caixaAjuda.hidden = nova ? false : (abre === undefined ? !caixaAjuda.hidden : !abre);
+  }
+  function naTela(e) { if (!e) return false; var r = e.getBoundingClientRect(); return r.bottom > 70 && r.top < window.innerHeight - 10; }
+  function paradaNaTela() { return !!cursor && naTela(cursor); }
+  function rolar(y, seco) { if (!seco) { window.scrollBy({ top: y }); return; } try { window.scrollBy({ top: y, behavior: "instant" }); } catch (e) { window.scrollBy(0, y); } }
+  /* Os saltos do teclado são secos, sem a rolagem suave: quem usa gg, G, n e ] espera chegar na hora. */
+  function salto(y) { try { window.scrollTo({ top: y, behavior: "instant" }); } catch (e) { window.scrollTo(0, y); } }
+  function ver(e, bloco) { try { e.scrollIntoView({ block: bloco, behavior: "instant" }); } catch (x) { e.scrollIntoView(bloco !== "center"); } }
+  function irParada(passo) {
+    var lista = todos("#texto .pergunta, #texto .teste li[data-t], #texto .parada").filter(visivel), alvo;
+    if (!lista.length) return;
+    var i = lista.indexOf(cursor);
+    if (i >= 0 && naTela(cursor)) alvo = lista[i + passo];
+    else if (passo > 0) alvo = lista.filter(function (e) { return e.getBoundingClientRect().top > 80; })[0];
+    else { var antes = lista.filter(function (e) { return e.getBoundingClientRect().top < 80; }); alvo = antes[antes.length - 1]; }
+    if (!alvo) return;
+    if (cursor) cursor.classList.remove("cursor");
+    cursor = alvo; cursor.classList.add("cursor");
+    ver(cursor, cursor.offsetHeight > window.innerHeight * 0.6 ? "start" : "center");
+  }
+  function agir() {
+    if (!paradaNaTela()) return;
+    var b = todos("[data-acao=ver], .t-ver, [data-acao=fechar], [data-acao=conferir]", cursor).filter(visivel)[0];
+    if (b) b.click();
+  }
+  function marcar(n) {
+    if (!paradaNaTela() || cursor.classList.contains("parada")) return;
+    var b = todos("[data-r], [data-c]", cursor).filter(visivel)[n - 1];
+    if (!b) return;
+    b.click();
+    if (cursor.matches("li[data-t]")) irParada(1);
+  }
+  function etiqueta(passo) {
+    var lista = todos("#texto .art").filter(visivel), alvo;
+    if (!lista.length) return;
+    var i = lista.indexOf(tagAtiva);
+    if (i >= 0 && naTela(tagAtiva)) alvo = lista[i + passo];
+    else { var vistas = lista.filter(naTela); alvo = passo > 0 ? (vistas[0] || lista.filter(function (e) { return e.getBoundingClientRect().top > 0; })[0]) : vistas[vistas.length - 1]; }
+    if (!alvo) return;
+    if (!naTela(alvo)) ver(alvo, "center");
+    abrirFato(alvo.getAttribute("data-f"), alvo);
+  }
+  function secaoVizinha(passo) {
+    var i = -1; secoes.forEach(function (s, k) { if (s.id === atualId) i = k; });
+    var alvo = secoes[i + passo];
+    if (alvo) ver(alvo, "start"); else if (passo < 0) salto(0);
+  }
+  function limpaPrefixo() { prefixo = ""; if (relogio) { window.clearTimeout(relogio); relogio = null; } }
+  document.addEventListener("keydown", function (ev) {
+    if (ev.defaultPrevented || ev.isComposing || ev.keyCode === 229 || ev.ctrlKey || ev.metaKey ||
+        (ev.getModifierState && ev.getModifierState("AltGraph"))) return;
+    if (emCampo(ev)) return;
+    var k = ev.key;
+    if (ev.altKey) {
+      if (ev.shiftKey || !paradaNaTela() || !/^(?:o|i|[1-5])$/.test(k)) return;
+      ev.preventDefault();
+      if (ev.repeat) return;
+      limpaPrefixo();
+      if (k === "o") agir();
+      else if (k === "i") { var ta = cursor.querySelector("textarea"); if (ta && visivel(ta)) ta.focus(); }
+      else marcar(Number(k));
+      return;
+    }
+    if (prefixo) { var par = prefixo + k; limpaPrefixo(); if (par === "gg") { salto(0); ev.preventDefault(); } return; }
+    if (k === "g") { prefixo = k; relogio = window.setTimeout(limpaPrefixo, 900); return; }
+    var feito = true;
+    switch (k) {
+      case "j": rolar(90, true); break;
+      case "k": rolar(-90, true); break;
+      case "d": rolar(window.innerHeight / 2); break;
+      case "u": rolar(-window.innerHeight / 2); break;
+      case "G": salto(document.documentElement.scrollHeight); break;
+      case "]": secaoVizinha(1); break;
+      case "[": secaoVizinha(-1); break;
+      case "n": irParada(1); break;
+      case "N": irParada(-1); break;
+      case "l": etiqueta(1); break;
+      case "h": etiqueta(-1); break;
+      case "q": case "Escape": ajuda(false); fecharPainel(); break;
+      case "?": ajuda(); break;
+      default: feito = false;
+    }
+    if (feito) ev.preventDefault();
+  });
+  document.addEventListener("click", function (ev) { if (caixaAjuda && !caixaAjuda.hidden && !caixaAjuda.contains(ev.target)) ajuda(false); });
+
+  voltou();
+  atualizar();
+  pronto = true;
+})();
+</script>
+<script data-registro-leituras>(function () {
+  "use strict";
+  const prefixo = "atlas:leituras:";
+  const pendentes = new Map();
+  let gravadas = new Set();
+  const registros = [];
+
+  function avisar() {
+    const aviso = document.getElementById("aviso-armazenamento");
+    if (aviso) aviso.hidden = false;
+  }
+
+  function atualizar() {
+    try {
+      const dados = window.localStorage;
+      const atuais = new Set();
+      for (let i = 0; i < dados.length; i++) {
+        const chave = dados.key(i);
+        if (chave && chave.startsWith(prefixo) && dados.getItem(chave) === "1") atuais.add(chave);
+      }
+      gravadas = atuais;
+    } catch { avisar(); }
+    const marcas = new Set(gravadas);
+    for (const [chave, ativa] of pendentes) {
+      if (ativa) marcas.add(chave);
+      else marcas.delete(chave);
+    }
+    for (const registro of registros) {
+      const leituras = [...marcas].filter(chave => chave.startsWith(registro.prefixo)).sort();
+      const n = leituras.length;
+      registro.ultima = leituras[n - 1];
+      registro.total.textContent = n === 1 ? "1 leitura" : n + " leituras";
+      if (registro.desfazer) registro.desfazer.disabled = !n;
+      registro.grupo.hidden = !registro.desfazer && !n;
+    }
+  }
+
+  function guardar(chave, ativa) {
+    pendentes.set(chave, ativa);
+    try {
+      for (const [id, marcada] of pendentes) {
+        if (marcada) window.localStorage.setItem(id, "1");
+        else window.localStorage.removeItem(id);
+        if (marcada) gravadas.add(id);
+        else gravadas.delete(id);
+        pendentes.delete(id);
+      }
+    } catch { avisar(); }
+    atualizar();
+  }
+
+  for (const grupo of document.querySelectorAll("[data-leituras-de]")) {
+    const contar = grupo.querySelector("[data-marcar-leitura]");
+    const desfazer = grupo.querySelector("[data-desfazer-leitura]");
+    const registro = {grupo, desfazer, total: grupo.querySelector("[data-total-leituras]"),
+      prefixo: prefixo + grupo.getAttribute("data-leituras-de") + ":"};
+    registros.push(registro);
+    if (contar) contar.addEventListener("click", () => {
+      const id = window.crypto.getRandomValues(new Uint32Array(4)).join("-");
+      guardar(registro.prefixo + Date.now() + "-" + id, true);
+    });
+    if (desfazer) desfazer.addEventListener("click", () => {
+      if (registro.ultima) guardar(registro.ultima, false);
+    });
+  }
+  window.addEventListener("storage", evento => {
+    if (evento.key === null || evento.key.startsWith(prefixo)) atualizar();
+  });
+  window.addEventListener("pageshow", atualizar);
+  atualizar();
+})();
+</script>
+</body>
+</html>

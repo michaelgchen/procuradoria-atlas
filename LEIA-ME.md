@@ -6,6 +6,7 @@ Os capítulos são rascunhos. As regras remetem a fatos conferidos contra textos
 
 ## Revisão do texto
 
+- [Capítulo 1 de 1](previdencia-curitiba-essencial.html) — Um segundo leitor conferiu os oito fatos e a aplicação ao caso nos dispositivos municipais. O recorte está nos limites do capítulo.
 - [Capítulo 1 de 3](processo-federal-1.html) — O verificador do Codex leu o capítulo inteiro. Em 30/11/2026, outro leitor do Codex conferiu as correções. O alcance da revisão está nos limites do capítulo.
 - [Capítulo 2 de 3](processo-federal-2.html) — O verificador do Codex leu o capítulo inteiro. Em 30/11/2026, outro leitor do Codex conferiu as correções. O alcance da revisão está nos limites do capítulo.
 - [Capítulo 3 de 3](processo-federal-3.html) — O Codex fez a leitura independente deste capítulo em 30/11/2026.
